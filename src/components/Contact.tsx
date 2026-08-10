@@ -70,7 +70,7 @@ export default function Contact() {
             Get Started
           </h2>
           <p className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            Join Techden Lab
+            Join TechDenLab
           </p>
           <p className="mt-4 text-slate-400 font-sans">
             Start your customized learning track with direct industry mentorship.

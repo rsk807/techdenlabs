@@ -4,8 +4,7 @@ import type { NextRequest } from "next/server";
 export function proxy(request: NextRequest) {
   const response = NextResponse.next();
 
-  // Strict CSP configuration allowing self-hosted scripts, styles, and fonts
-  // Allows Next.js HMR/Dev server (ws/wss and unsafe-eval) while keeping standard execution safe
+  // Strict CSP configuration allowing self-hosted scripts, styles, fonts, and PDF objects/frames
   const cspHeader = `
     default-src 'self';
     script-src 'self' 'unsafe-eval' 'unsafe-inline';
@@ -13,17 +12,17 @@ export function proxy(request: NextRequest) {
     img-src 'self' data: https://images.unsplash.com;
     font-src 'self' data: https://fonts.gstatic.com;
     connect-src 'self' ws: wss:;
-    frame-src 'self';
-    object-src 'none';
+    frame-src 'self' data: blob:;
+    object-src 'self' data: blob:;
     base-uri 'self';
     form-action 'self' https://forms.gle https://docs.google.com;
-    frame-ancestors 'none';
+    frame-ancestors 'self';
     upgrade-insecure-requests;
   `.replace(/\s{2,}/g, " ").trim();
 
-  // Set response security headers
+  // Set response security headers (Allow SAMEORIGIN for modal PDF preview)
   response.headers.set("Content-Security-Policy", cspHeader);
-  response.headers.set("X-Frame-Options", "DENY");
+  response.headers.set("X-Frame-Options", "SAMEORIGIN");
   response.headers.set("X-Content-Type-Options", "nosniff");
   response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
@@ -44,7 +43,8 @@ export const config = {
      * - _next/static (static files)
      * - _next/image (image optimization files)
      * - favicon.ico (favicon file)
+     * - brochures (PDF brochure files)
      */
-    "/((?!api|_next/static|_next/image|favicon.ico).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|brochures).*)",
   ],
 };

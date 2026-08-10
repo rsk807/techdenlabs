@@ -1,0 +1,334 @@
+"use client";
+
+import { useEffect, useState, useRef } from "react";
+import { ArrowLeft, FileText, Send, ChevronDown } from "lucide-react";
+import Link from "next/link";
+
+interface NavLink {
+  label: string;
+  targetId: string;
+}
+
+const navLinks: NavLink[] = [
+  { label: "Overview", targetId: "overview" },
+  { label: "Roadmap", targetId: "roadmap" },
+  { label: "What You'll Build", targetId: "build" },
+  { label: "Outcomes", targetId: "outcomes" },
+  { label: "Curriculum", targetId: "curriculum" },
+  { label: "Tools", targetId: "tools" },
+  { label: "Projects", targetId: "projects" },
+];
+
+interface ProgramGroup {
+  category: string;
+  programs: {
+    label: string;
+    slug: string;
+  }[];
+}
+
+const programGroups: ProgramGroup[] = [
+  {
+    category: "Cloud & Infrastructure",
+    programs: [
+      { label: "AWS Cloud Computing", slug: "aws-cloud" },
+      { label: "DevOps Engineering", slug: "devops" },
+    ],
+  },
+  {
+    category: "Security",
+    programs: [
+      { label: "Cyber Security & SOC", slug: "cyber-security" },
+      { label: "Digital Forensics", slug: "digital-forensics" },
+    ],
+  },
+  {
+    category: "Data & AI",
+    programs: [
+      { label: "AI & Machine Learning", slug: "artificial-intelligence" },
+      { label: "Big Data Technologies", slug: "big-data" },
+      { label: "DBMS & SQL", slug: "dbms" },
+    ],
+  },
+  {
+    category: "Systems",
+    programs: [
+      { label: "Computer Networks", slug: "computer-networking" },
+      { label: "Operating Systems", slug: "operating-systems" },
+    ],
+  },
+];
+
+interface DomainStickyNavProps {
+  onPreviewBrochure: () => void;
+  domainTitle: string;
+  currentSlug: string;
+}
+
+export default function DomainStickyNav({
+  onPreviewBrochure,
+  domainTitle,
+  currentSlug,
+}: DomainStickyNavProps) {
+  const [activeSection, setActiveSection] = useState<string>("overview");
+  const [isScrolled, setIsScrolled] = useState<boolean>(false);
+  const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // Track scrolling to adjust navigation blur, contrast, and active tab highlights
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 40);
+
+      // ScrollSpy logic: highlight link based on viewport scroll position
+      const scrollPosition = window.scrollY + 200; // Offset for header + safety margin
+      let active = "overview";
+
+      for (const link of navLinks) {
+        const el = document.getElementById(link.targetId);
+        if (el) {
+          const top = el.offsetTop;
+          if (scrollPosition >= top - 10) {
+            active = link.targetId;
+          }
+        }
+      }
+      setActiveSection(active);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+    e.preventDefault();
+    const el = document.getElementById(targetId);
+    if (el) {
+      const yOffset = -120; // Exact offset matching the sticky navigation bar
+      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: "smooth" });
+      setActiveSection(targetId);
+    }
+  };
+
+  return (
+    <header className="sticky top-4 z-50 w-full px-4 sm:px-6 pointer-events-none transition-all duration-300">
+      <div
+        className={`max-w-7xl mx-auto pointer-events-auto rounded-[32px] md:rounded-full transition-all duration-300 ${
+          isScrolled
+            ? "bg-white/[0.03] backdrop-blur-[24px] border border-white/[0.08] shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_0_20px_rgba(0,0,0,0.45),inset_0_1px_0_0_rgba(255,255,255,0.06)] py-2.5 px-6 md:px-8 lg:px-9"
+            : "bg-white/[0.04] backdrop-blur-[20px] border border-white/[0.08] shadow-[0_8px_32_0_rgba(0,0,0,0.36),inset_0_1px_0_0_rgba(255,255,255,0.08)] py-3 px-7 md:px-9 lg:px-10"
+        }`}
+      >
+        {/* Desktop Layout — Clean Enterprise Header Row */}
+        <div className="hidden md:flex items-center justify-between gap-2 lg:gap-4">
+          {/* Left Column: Brand Navigation & Switcher */}
+          <div className="flex items-center gap-2 lg:gap-3 shrink-0">
+            <Link
+              href="/#domains"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-350 hover:text-white transition-all py-1.5 px-3 lg:px-3.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] hover:border-white/15 active:scale-95"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 text-accent-sky" />
+              <span>Back to Domains</span>
+            </Link>
+            <span className="text-slate-650 font-light select-none">|</span>
+            
+            {/* Program Navigator Dropdown */}
+            <div className="relative flex flex-col items-start leading-none gap-1" ref={dropdownRef}>
+              <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest block scale-90 origin-left select-none">
+                Program Navigator
+              </span>
+              <button
+                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                className="inline-flex items-center gap-1 text-[11px] font-bold text-white hover:text-accent-sky transition-colors cursor-pointer select-none active:scale-95"
+              >
+                <span>{domainTitle}</span>
+                <ChevronDown className="w-3 h-3 text-slate-400 group-hover:text-white transition-transform duration-200" style={{ transform: isDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)' }} />
+              </button>
+
+              {/* Logically Grouped Glassmorphic Dropdown */}
+              {isDropdownOpen && (
+                <div className="absolute top-full left-0 mt-3 rounded-2xl bg-[#090d16]/95 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-4 w-64 z-50 flex flex-col gap-4 animate-fade-in pointer-events-auto">
+                  {programGroups.map((group) => (
+                    <div key={group.category} className="space-y-1.5">
+                      <span className="text-[9px] font-bold text-slate-500 uppercase tracking-[0.15em] block select-none">
+                        {group.category}
+                      </span>
+                      <div className="flex flex-col gap-1">
+                        {group.programs.map((prog) => {
+                          const isCurrent = prog.slug === currentSlug;
+                          return (
+                            <Link
+                              key={prog.slug}
+                              href={`/domains/${prog.slug}`}
+                              onClick={() => setIsDropdownOpen(false)}
+                              className={`text-[11px] py-1 px-2 rounded-lg font-medium transition-colors block ${
+                                isCurrent
+                                  ? "bg-primary-blue/20 text-accent-sky border border-primary-blue/30 font-semibold"
+                                  : "text-slate-350 hover:text-white hover:bg-white/[0.05]"
+                              }`}
+                            >
+                              {prog.label}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Center Column: Navigation links */}
+          <nav className="flex items-center space-x-1 lg:space-x-1.5 py-0.5 overflow-x-auto no-scrollbar max-w-[45%] lg:max-w-none">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.targetId;
+              return (
+                <a
+                  key={link.targetId}
+                  href={`#${link.targetId}`}
+                  onClick={(e) => handleScrollTo(e, link.targetId)}
+                  className={`whitespace-nowrap px-2.5 lg:px-3.5 py-1.5 rounded-full transition-all text-[11px] lg:text-xs font-medium border ${
+                    isActive
+                      ? "bg-gradient-to-b from-white/[0.12] to-white/[0.05] text-white border-white/[0.08] shadow-[0_0_20px_rgba(59,130,246,0.15)] font-semibold"
+                      : "text-slate-400 hover:text-slate-100 hover:bg-white/[0.05] border-transparent"
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
+          </nav>
+
+          {/* Right Column: CTA Buttons */}
+          <div className="flex items-center gap-1.5 lg:gap-2 shrink-0">
+            <button
+              onClick={onPreviewBrochure}
+              className="inline-flex items-center gap-1.5 px-3 lg:px-4 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] hover:bg-white/[0.08] text-slate-200 hover:text-white border border-white/[0.06] hover:border-white/15 transition-all cursor-pointer active:scale-95"
+            >
+              <FileText className="w-3.5 h-3.5 text-accent-sky" />
+              <span>Brochure</span>
+            </button>
+            <a
+              href="#enquiry"
+              onClick={(e) => handleScrollTo(e, "enquiry")}
+              className="inline-flex items-center gap-1.5 px-4 lg:px-4.5 py-1.5 rounded-full text-xs font-semibold liquid-glass-btn text-white transition-all active:scale-95"
+            >
+              <Send className="w-3 h-3" />
+              <span>Enquire</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Mobile & Tablet Layout — Multi-Row Transform */}
+        <div className="md:hidden flex flex-col gap-3">
+          {/* Mobile Top Row: Back link, Brand Title, Action CTAs */}
+          <div className="flex items-center justify-between gap-2">
+            <Link
+              href="/#domains"
+              className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-350 bg-white/[0.04] py-1 px-2.5 rounded-full border border-white/[0.06]"
+            >
+              <ArrowLeft className="w-3 h-3 text-accent-sky" />
+              <span>Back</span>
+            </Link>
+
+            {/* Mobile Dropdown Swticher Trigger */}
+            <div className="relative flex-1 text-center" ref={dropdownRef}>
+              <button
+                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                className="inline-flex items-center gap-1.5 text-[11px] font-bold text-white uppercase tracking-wider mx-auto"
+              >
+                <span>{domainTitle}</span>
+                <ChevronDown className="w-3 h-3 text-slate-400" />
+              </button>
+
+              {isDropdownOpen && (
+                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 rounded-2xl bg-[#090d16]/98 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-4 w-56 z-50 flex flex-col gap-3.5 text-left animate-fade-in pointer-events-auto">
+                  {programGroups.map((group) => (
+                    <div key={group.category} className="space-y-1">
+                      <span className="text-[8px] font-bold text-slate-500 uppercase tracking-[0.15em] block select-none">
+                        {group.category}
+                      </span>
+                      <div className="flex flex-col gap-0.5">
+                        {group.programs.map((prog) => {
+                          const isCurrent = prog.slug === currentSlug;
+                          return (
+                            <Link
+                              key={prog.slug}
+                              href={`/domains/${prog.slug}`}
+                              onClick={() => setIsDropdownOpen(false)}
+                              className={`text-[10px] py-1 px-2 rounded-lg font-medium transition-colors block ${
+                                isCurrent
+                                  ? "bg-primary-blue/20 text-accent-sky border border-primary-blue/30 font-semibold"
+                                  : "text-slate-350 hover:text-white"
+                              }`}
+                            >
+                              {prog.label}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Compact Action Items */}
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                onClick={onPreviewBrochure}
+                className="w-7 h-7 rounded-full bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-slate-300 hover:text-white active:scale-90 transition-all"
+                aria-label="Preview Brochure"
+              >
+                <FileText className="w-3.5 h-3.5 text-accent-sky" />
+              </button>
+              <a
+                href="#enquiry"
+                onClick={(e) => handleScrollTo(e, "enquiry")}
+                className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary-blue text-white active:scale-90 transition-all"
+                aria-label="Enquire Now"
+              >
+                <Send className="w-3 h-3" />
+              </a>
+            </div>
+          </div>
+
+          {/* Mobile Bottom Row: Scrollable Tabs */}
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 -mx-1 px-1">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.targetId;
+              return (
+                <a
+                  key={link.targetId}
+                  href={`#${link.targetId}`}
+                  onClick={(e) => handleScrollTo(e, link.targetId)}
+                  className={`whitespace-nowrap px-3 py-1.5 rounded-full transition-all text-[11px] font-medium border ${
+                    isActive
+                      ? "bg-gradient-to-b from-white/[0.12] to-white/[0.05] text-white border-white/[0.08] shadow-[0_0_15px_rgba(59,130,246,0.12)] font-semibold"
+                      : "text-slate-400 hover:text-slate-100 hover:bg-white/[0.05] border-transparent"
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}

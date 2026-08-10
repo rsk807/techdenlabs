@@ -56,7 +56,7 @@ const teamMembers: TeamMember[] = [
       "SecOps Strategy",
     ],
     description:
-      "Founder of Techden Lab and a Cybersecurity Engineer focused on Artificial Intelligence, Digital Forensics, Cloud Security, and practical education. Passionate about bridging academic foundations with enterprise environments through real-world deployment projects and secure system architectures.",
+      "Founder of TechDenLab and a Cybersecurity Engineer focused on Artificial Intelligence, Digital Forensics, Cloud Security, and practical education. Passionate about bridging academic foundations with enterprise environments through real-world deployment projects and secure system architectures.",
     image: "/sushant.jpeg",
     linkedin: "https://www.linkedin.com/in/sushant-kumar-csf/",
     objectPosition: "50% 15%",
@@ -101,7 +101,7 @@ const teamMembers: TeamMember[] = [
       "Systems Scaling",
     ],
     description:
-      "Co-Founder of Techden Lab with extensive industry experience in AWS Cloud Solutions, DevOps platforms, and Enterprise Infrastructure. Dedicated to building outcome-based training systems that equip learners with validated operational skills for real-world enterprise careers.",
+      "Co-Founder of TechDenLab with extensive industry experience in AWS Cloud Solutions, DevOps platforms, and Enterprise Infrastructure. Dedicated to building outcome-based training systems that equip learners with validated operational skills for real-world enterprise careers.",
     image: "/nishant_new.png",
     linkedin: "https://www.linkedin.com/in/nishant-kumar-59203a77/",
     objectPosition: "50% 15%",
@@ -146,7 +146,7 @@ const teamMembers: TeamMember[] = [
       "Data Engineering",
     ],
     description:
-      "Cloud Transformation Leader at Techden Lab with extensive expertise in VMware virtualization, Nutanix HCI, and hybrid cloud migrations. Specializing in DevSecOps pipelines and platform engineering to guide organizations through secure enterprise cloud transformation.",
+      "Cloud Transformation Leader at TechDenLab with extensive expertise in VMware virtualization, Nutanix HCI, and hybrid cloud migrations. Specializing in DevSecOps pipelines and platform engineering to guide organizations through secure enterprise cloud transformation.",
     image: "/chetan_updated.jpeg",
     linkedin: "https://www.linkedin.com/in/chetan-shardul-4702041b3/",
     objectPosition: "50% 15%",
@@ -191,7 +191,7 @@ const teamMembers: TeamMember[] = [
       "Academic Research",
     ],
     description:
-      "Chief Operating Officer of Techden Lab with a background in engineering education and cloud solutions. Specializing in operations management, program delivery, and cloud governance, she coordinates training initiatives to bridge academic learning with enterprise operations.",
+      "Chief Operating Officer of TechDenLab with a background in engineering education and cloud solutions. Specializing in operations management, program delivery, and cloud governance, she coordinates training initiatives to bridge academic learning with enterprise operations.",
     image: "/ruchi_new.png",
     linkedin: "https://www.linkedin.com/in/ruchi-dave-16600a168/",
     objectPosition: "50% 15%",
@@ -279,7 +279,7 @@ export default function AboutMentor() {
   const member = teamMembers[activeIndex];
 
   return (
-    <section id="about" className="py-24 bg-transparent relative overflow-hidden border-t border-white/5">
+    <section id="leadership" className="py-24 bg-transparent relative overflow-hidden border-t border-white/5">
       {/* Background decoration */}
       <div className="absolute top-1/2 left-0 w-72 h-72 bg-primary-blue/5 rounded-full filter blur-3xl pointer-events-none" />
 
@@ -290,7 +290,7 @@ export default function AboutMentor() {
             Leadership Team
           </h2>
           <p className="font-display text-sm sm:text-base text-slate-400 leading-relaxed">
-            Meet the professionals driving Techden Lab's mission to deliver industry-focused education, hands-on training and real-world technical expertise across multiple domains.
+            Meet the professionals driving TechDenLab's mission to deliver industry-focused education, hands-on training and real-world technical expertise across multiple domains.
           </p>
         </div>
 

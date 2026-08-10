@@ -12,10 +12,10 @@ export default function About() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
           
-          {/* Left Column: Why Techden Lab Exists */}
+          {/* Left Column: Why TechDenLab Exists */}
           <div className="lg:col-span-6 space-y-6">
             <h2 className="font-display text-base font-semibold text-accent-sky uppercase tracking-wider">
-              About Techden Lab
+              About TechDenLab
             </h2>
             <p className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
               Bridging the Gap Between Academy and Enterprise
@@ -25,7 +25,7 @@ export default function About() {
                 Traditional computing education and video-on-demand tutorials focus heavily on theoretical concepts and basic syntax, leaving graduates underprepared for the operational complexities of production environments.
               </p>
               <p>
-                Techden Lab was established to address this gap. We provide live-laboratory training modeled around actual enterprise layouts, preparing students to confidently operate systems, automate infrastructure, and secure networks at scale.
+                TechDenLab was established to address this gap. We provide live-laboratory training modeled around actual enterprise layouts, preparing students to confidently operate systems, automate infrastructure, and secure networks at scale.
               </p>
             </div>
           </div>

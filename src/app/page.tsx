@@ -5,7 +5,7 @@ import AboutMentor from "@/components/AboutMentor";
 import Domains from "@/components/Domains";
 import Success from "@/components/Success";
 import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
+import MarketingFooter from "@/components/MarketingFooter";
 import BackgroundParticles from "@/components/BackgroundParticles";
 
 export default function Home() {
@@ -21,7 +21,7 @@ export default function Home() {
         <Success />
         <Contact />
       </main>
-      <Footer />
+      <MarketingFooter />
     </>
   );
 }
