@@ -518,20 +518,20 @@ function renderBlueprint(slug: string) {
             <animateMotion path="M 435 360 C 370 360, 350 240, 315 240" dur="1.8s" repeatCount="indefinite" begin="0.2s" />
           </circle>
 
-          {/* Multi-Layered Central SOC Shield Core */}
+          {/* Multi-Layered Central SOC Cyber Command Vault & Core Entity */}
           <g>
-            {/* Outer Shield: Perimeter Defense */}
+            {/* Outer Cyber Vault Chamfered Octagon */}
             <polygon
-              points="300,95 390,145 390,270 300,360 210,270 210,145"
+              points="250,110 350,110 395,155 395,325 350,370 250,370 205,325 205,155"
               fill="url(#shield-outer-grad)"
               stroke="#00F2FE"
               strokeWidth="2.5"
               filter="url(#soc-glow-cyan)"
             />
 
-            {/* Pulsing Outer Shield Border Accent */}
+            {/* Pulsing Outer Vault Accent */}
             <polygon
-              points="300,95 390,145 390,270 300,360 210,270 210,145"
+              points="250,110 350,110 395,155 395,325 350,370 250,370 205,325 205,155"
               fill="none"
               stroke="#60A5FA"
               strokeWidth="1"
@@ -540,43 +540,60 @@ function renderBlueprint(slug: string) {
               <animate attributeName="stroke-opacity" values="0.4;1;0.4" dur="3s" repeatCount="indefinite" />
             </polygon>
 
-            {/* Middle Shield: Operations Layer */}
+            {/* Middle Operations Layer Octagon */}
             <polygon
-              points="300,122 368,160 368,255 300,330 232,255 232,160"
+              points="260,125 340,125 378,165 378,315 340,355 260,355 222,315 222,165"
               fill="url(#shield-mid-grad)"
               stroke="#38BDF8"
               strokeWidth="1.8"
             />
 
-            {/* Inner Core: Protected Assets Layer */}
-            <polygon
-              points="300,146 348,173 348,243 300,298 252,243 252,173"
-              fill="#0F172A"
-              stroke="#2563EB"
-              strokeWidth="1.5"
-            />
+            {/* Tech Corner Bracket Nodes */}
+            <circle cx="250" cy="110" r="3.5" fill="#00F2FE" />
+            <circle cx="350" cy="110" r="3.5" fill="#00F2FE" />
+            <circle cx="395" cy="155" r="3.5" fill="#00F2FE" />
+            <circle cx="395" cy="325" r="3.5" fill="#00F2FE" />
+            <circle cx="350" cy="370" r="3.5" fill="#00F2FE" />
+            <circle cx="250" cy="370" r="3.5" fill="#00F2FE" />
+            <circle cx="205" cy="325" r="3.5" fill="#00F2FE" />
+            <circle cx="205" cy="155" r="3.5" fill="#00F2FE" />
 
-            {/* Core Cybersecurity Symbol: Shield + Digital Keylock */}
+            {/* Inner Circular Vault Portal Frame */}
+            <circle cx="300" cy="240" r="58" fill="#0F172A" stroke="#2563EB" strokeWidth="2" />
+            
+            {/* Rotating Tech Ring Surrounding Lock */}
+            <circle cx="300" cy="240" r="52" fill="none" stroke="#00F2FE" strokeWidth="1.5" strokeDasharray="8 6">
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                from="0 300 240"
+                to="360 300 240"
+                dur="16s"
+                repeatCount="indefinite"
+              />
+            </circle>
+
+            {/* Core Cybersecurity Symbol: Digital Keylock (Centered at 300, 240) */}
             <g>
               {/* Lock Shackle */}
-              <path d="M 292 230 V 218 C 292 213, 308 213, 308 218 V 230" stroke="#00F2FE" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+              <path d="M 291 230 V 217 C 291 211, 309 211, 309 217 V 230" stroke="#00F2FE" strokeWidth="2.5" fill="none" strokeLinecap="round" />
               {/* Lock Body */}
-              <rect x="285" y="230" width="30" height="24" rx="5" fill="#1E293B" stroke="#00F2FE" strokeWidth="2" filter="url(#soc-glow-cyan)" />
+              <rect x="283" y="230" width="34" height="26" rx="6" fill="#1E293B" stroke="#00F2FE" strokeWidth="2" filter="url(#soc-glow-cyan)" />
               {/* Keyhole Node */}
-              <circle cx="300" cy="240" r="3" fill="#00F2FE" />
-              <line x1="300" y1="242" x2="300" y2="248" stroke="#00F2FE" strokeWidth="2" />
+              <circle cx="300" cy="241" r="3.5" fill="#00F2FE" />
+              <line x1="300" y1="243" x2="300" y2="250" stroke="#00F2FE" strokeWidth="2" />
             </g>
 
-            {/* Shield Core Breathing Glow Pulse */}
-            <circle cx="300" cy="240" r="42" fill="#00F2FE" opacity="0.08" filter="blur(15px)">
-              <animate attributeName="r" values="36;48;36" dur="3.5s" repeatCount="indefinite" />
-              <animate attributeName="opacity" values="0.05;0.18;0.05" dur="3.5s" repeatCount="indefinite" />
+            {/* Core Breathing Glow Pulse */}
+            <circle cx="300" cy="240" r="45" fill="#00F2FE" opacity="0.08" filter="blur(16px)">
+              <animate attributeName="r" values="38;52;38" dur="3.5s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0.05;0.2;0.05" dur="3.5s" repeatCount="indefinite" />
             </circle>
 
             {/* Defense Status Callout Badge */}
-            <rect x="230" y="375" width="140" height="22" rx="6" fill="#0F172A" stroke="#10B981" strokeWidth="1" opacity="0.9" />
-            <circle cx="242" cy="386" r="3.5" fill="#10B981" />
-            <text x="252" y="390" fill="#FFFFFF" fontSize="9" fontFamily="sans-serif" fontWeight="bold" letterSpacing="0.06em">
+            <rect x="230" y="388" width="140" height="22" rx="6" fill="#0F172A" stroke="#10B981" strokeWidth="1" opacity="0.9" />
+            <circle cx="242" cy="399" r="3.5" fill="#10B981" />
+            <text x="252" y="403" fill="#FFFFFF" fontSize="9" fontFamily="sans-serif" fontWeight="bold" letterSpacing="0.06em">
               24/7 SOC PROTECTED
             </text>
           </g>
