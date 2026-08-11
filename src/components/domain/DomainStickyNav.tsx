@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef } from "react";
 import { ArrowLeft, FileText, Send, ChevronDown } from "lucide-react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { getDomainBySlug } from "@/data/domains";
 
 interface NavLink {
@@ -89,7 +89,6 @@ export default function DomainStickyNav({
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
-  const router = useRouter();
 
   const activeDomain = getDomainBySlug(currentSlug);
   const currentProgram = programGroups
@@ -99,27 +98,20 @@ export default function DomainStickyNav({
       return p.slug === activeDomain.slug || activeDomain.aliases.includes(p.slug);
     });
 
-  const handleProgramClick = (progSlug: string) => {
-    const route = PROGRAM_ROUTES[progSlug] || `/domains/${progSlug}`;
-    setIsDropdownOpen(false);
-    router.push(route);
-  };
-
   // Close dropdown reactively when route changes
   useEffect(() => {
     setIsDropdownOpen(false);
   }, [pathname]);
 
-  // Close dropdown when clicking outside (deferred to next tick to allow
-  // Link click events inside the dropdown to fire before unmount)
+  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setIsDropdownOpen(false);
       }
     };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("click", handleClickOutside);
+    return () => document.removeEventListener("click", handleClickOutside);
   }, []);
 
   // Track scrolling to adjust navigation blur, contrast, and active tab highlights
@@ -196,7 +188,7 @@ export default function DomainStickyNav({
 
               {/* Logically Grouped Glassmorphic Dropdown */}
               {isDropdownOpen && (
-                <div onMouseDown={(e) => e.stopPropagation()} className="absolute top-full left-0 mt-3 rounded-2xl bg-[#090d16]/95 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-4.5 w-68 z-50 flex flex-col gap-4.5 animate-fade-in pointer-events-auto max-h-[85vh] overflow-y-auto custom-scrollbar">
+                <div className="absolute top-full left-0 mt-3 rounded-2xl bg-[#090d16]/95 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-4.5 w-68 z-50 flex flex-col gap-4.5 animate-fade-in pointer-events-auto max-h-[85vh] overflow-y-auto custom-scrollbar">
                   {/* Current Program Section */}
                   <div className="space-y-2 pb-3 border-b border-white/10">
                     <span className="text-[9px] font-bold text-slate-500 uppercase tracking-[0.15em] block select-none">
@@ -229,15 +221,14 @@ export default function DomainStickyNav({
                           </span>
                           <div className="flex flex-col gap-0.5">
                             {availableProgs.map((prog) => (
-                              <button
+                              <Link
                                 key={prog.slug}
-                                type="button"
-                                onClick={() => handleProgramClick(prog.slug)}
-                                className="text-[11px] py-1.5 px-2 rounded-lg font-medium text-slate-350 hover:text-white focus:text-white hover:bg-white/[0.05] focus:bg-white/[0.05] outline-none transition-all duration-200 block w-full text-left border border-transparent hover:border-white/5 focus:border-white/10 cursor-pointer"
+                                href={PROGRAM_ROUTES[prog.slug] || `/domains/${prog.slug}`}
+                                className="text-[11px] py-1.5 px-2 rounded-lg font-medium text-slate-350 hover:text-white focus:text-white hover:bg-white/[0.05] focus:bg-white/[0.05] outline-none transition-all duration-200 block border border-transparent hover:border-white/5 focus:border-white/10"
                                 tabIndex={0}
                               >
                                 {prog.label}
-                              </button>
+                              </Link>
                             ))}
                           </div>
                         </div>
@@ -313,7 +304,7 @@ export default function DomainStickyNav({
               </button>
 
               {isDropdownOpen && (
-                <div onMouseDown={(e) => e.stopPropagation()} className="absolute top-full left-1/2 -translate-x-1/2 mt-3 rounded-2xl bg-[#090d16]/98 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-4 w-60 z-50 flex flex-col gap-4 text-left animate-fade-in pointer-events-auto max-h-[70vh] overflow-y-auto custom-scrollbar">
+                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 rounded-2xl bg-[#090d16]/98 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-4 w-60 z-50 flex flex-col gap-4 text-left animate-fade-in pointer-events-auto max-h-[70vh] overflow-y-auto custom-scrollbar">
                   {/* Current Program Section */}
                   <div className="space-y-1.5 pb-2.5 border-b border-white/10">
                     <span className="text-[8px] font-bold text-slate-500 uppercase tracking-[0.15em] block select-none">
@@ -346,15 +337,14 @@ export default function DomainStickyNav({
                           </span>
                           <div className="flex flex-col gap-0.5">
                             {availableProgs.map((prog) => (
-                              <button
+                              <Link
                                 key={prog.slug}
-                                type="button"
-                                onClick={() => handleProgramClick(prog.slug)}
-                                className="text-[10.5px] py-1.5 px-2 rounded-lg font-medium text-slate-350 hover:text-white hover:bg-white/[0.05] transition-all duration-200 block w-full text-left border border-transparent cursor-pointer"
+                                href={PROGRAM_ROUTES[prog.slug] || `/domains/${prog.slug}`}
+                                className="text-[10.5px] py-1.5 px-2 rounded-lg font-medium text-slate-350 hover:text-white hover:bg-white/[0.05] transition-all duration-200 block border border-transparent"
                                 tabIndex={0}
                               >
                                 {prog.label}
-                              </button>
+                              </Link>
                             ))}
                           </div>
                         </div>
