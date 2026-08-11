@@ -278,7 +278,7 @@ function renderBlueprint(slug: string) {
             <text x="120" y="244" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="end">PLAN</text>
             <text x="165" y="158" fill="#38BDF8" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="end">CODE</text>
             <text x="250" y="172" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="end">BUILD</text>
-            <text x="235" y="305" fill="#38BDF8" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="end">TEST</text>
+            <text x="165" y="325" fill="#38BDF8" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="end">TEST</text>
 
             {/* Right Loop: Operations Lifecycle */}
             <text x="350" y="172" fill="#60A5FA" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="start">RELEASE</text>
