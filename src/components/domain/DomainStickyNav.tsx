@@ -75,6 +75,10 @@ export default function DomainStickyNav({
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
+  const currentProgram = programGroups
+    .flatMap((g) => g.programs)
+    .find((p) => p.slug === currentSlug);
+
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -160,33 +164,54 @@ export default function DomainStickyNav({
 
               {/* Logically Grouped Glassmorphic Dropdown */}
               {isDropdownOpen && (
-                <div className="absolute top-full left-0 mt-3 rounded-2xl bg-[#090d16]/95 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-4 w-64 z-50 flex flex-col gap-4 animate-fade-in pointer-events-auto">
-                  {programGroups.map((group) => (
-                    <div key={group.category} className="space-y-1.5">
-                      <span className="text-[9px] font-bold text-slate-500 uppercase tracking-[0.15em] block select-none">
-                        {group.category}
-                      </span>
-                      <div className="flex flex-col gap-1">
-                        {group.programs.map((prog) => {
-                          const isCurrent = prog.slug === currentSlug;
-                          return (
-                            <Link
-                              key={prog.slug}
-                              href={`/domains/${prog.slug}`}
-                              onClick={() => setIsDropdownOpen(false)}
-                              className={`text-[11px] py-1 px-2 rounded-lg font-medium transition-colors block ${
-                                isCurrent
-                                  ? "bg-primary-blue/20 text-accent-sky border border-primary-blue/30 font-semibold"
-                                  : "text-slate-350 hover:text-white hover:bg-white/[0.05]"
-                              }`}
-                            >
-                              {prog.label}
-                            </Link>
-                          );
-                        })}
-                      </div>
+                <div className="absolute top-full left-0 mt-3 rounded-2xl bg-[#090d16]/95 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-4.5 w-68 z-50 flex flex-col gap-4.5 animate-fade-in pointer-events-auto max-h-[85vh] overflow-y-auto custom-scrollbar">
+                  {/* Current Program Section */}
+                  <div className="space-y-2 pb-3 border-b border-white/10">
+                    <span className="text-[9px] font-bold text-slate-500 uppercase tracking-[0.15em] block select-none">
+                      CURRENT PROGRAM
+                    </span>
+                    <div className="flex items-center gap-2.5 text-[11.5px] py-2 px-3 rounded-lg font-bold text-accent-sky bg-accent-sky/10 border border-accent-sky/30 shadow-[0_0_12px_rgba(6,182,212,0.12)] cursor-default select-none">
+                      <svg className="w-3.5 h-3.5 text-accent-sky shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                      </svg>
+                      <span>{currentProgram?.label || domainTitle}</span>
                     </div>
-                  ))}
+                  </div>
+
+                  {/* Available Programs Section */}
+                  <div className="space-y-3.5">
+                    <span className="text-[9px] font-bold text-slate-500 uppercase tracking-[0.15em] block select-none">
+                      AVAILABLE PROGRAMS
+                    </span>
+                    {programGroups.map((group) => {
+                      const availableProgs = group.programs.filter((p) => p.slug !== currentSlug);
+                      if (availableProgs.length === 0) return null;
+
+                      return (
+                        <div key={group.category} className="space-y-1.5">
+                          <span className="text-[8.5px] font-bold text-slate-550 uppercase tracking-[0.12em] block select-none pl-1">
+                            {group.category}
+                          </span>
+                          <div className="flex flex-col gap-0.5">
+                            {availableProgs.map((prog) => (
+                              <Link
+                                key={prog.slug}
+                                href={`/domains/${prog.slug}`}
+                                onClick={() => {
+                                  setIsDropdownOpen(false);
+                                  window.scrollTo({ top: 0 });
+                                }}
+                                className="text-[11px] py-1.5 px-2 rounded-lg font-medium text-slate-350 hover:text-white focus:text-white hover:bg-white/[0.05] focus:bg-white/[0.05] outline-none transition-all duration-200 block border border-transparent hover:border-white/5 focus:border-white/10"
+                                tabIndex={0}
+                              >
+                                {prog.label}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
               )}
             </div>
@@ -256,33 +281,54 @@ export default function DomainStickyNav({
               </button>
 
               {isDropdownOpen && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 rounded-2xl bg-[#090d16]/98 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-4 w-60 z-50 flex flex-col gap-3.5 text-left animate-fade-in pointer-events-auto max-h-[70vh] overflow-y-auto">
-                  {programGroups.map((group) => (
-                    <div key={group.category} className="space-y-1">
-                      <span className="text-[8px] font-bold text-slate-500 uppercase tracking-[0.15em] block select-none">
-                        {group.category}
-                      </span>
-                      <div className="flex flex-col gap-1">
-                        {group.programs.map((prog) => {
-                          const isCurrent = prog.slug === currentSlug;
-                          return (
-                            <Link
-                              key={prog.slug}
-                              href={`/domains/${prog.slug}`}
-                              onClick={() => setIsDropdownOpen(false)}
-                              className={`text-[11px] py-2 px-2.5 rounded-lg font-medium transition-colors block min-h-[38px] flex items-center ${
-                                isCurrent
-                                  ? "bg-primary-blue/20 text-accent-sky border border-primary-blue/30 font-semibold"
-                                  : "text-slate-350 hover:text-white"
-                              }`}
-                            >
-                              {prog.label}
-                            </Link>
-                          );
-                        })}
-                      </div>
+                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 rounded-2xl bg-[#090d16]/98 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-4 w-60 z-50 flex flex-col gap-4 text-left animate-fade-in pointer-events-auto max-h-[70vh] overflow-y-auto custom-scrollbar">
+                  {/* Current Program Section */}
+                  <div className="space-y-1.5 pb-2.5 border-b border-white/10">
+                    <span className="text-[8px] font-bold text-slate-500 uppercase tracking-[0.15em] block select-none">
+                      CURRENT PROGRAM
+                    </span>
+                    <div className="flex items-center gap-2 text-[10.5px] py-1.5 px-2.5 rounded-lg font-bold text-accent-sky bg-accent-sky/10 border border-accent-sky/30 shadow-[0_0_10px_rgba(6,182,212,0.1)] cursor-default select-none">
+                      <svg className="w-3 h-3 text-accent-sky shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                      </svg>
+                      <span>{currentProgram?.label || domainTitle}</span>
                     </div>
-                  ))}
+                  </div>
+
+                  {/* Available Programs Section */}
+                  <div className="space-y-3">
+                    <span className="text-[8px] font-bold text-slate-500 uppercase tracking-[0.15em] block select-none">
+                      AVAILABLE PROGRAMS
+                    </span>
+                    {programGroups.map((group) => {
+                      const availableProgs = group.programs.filter((p) => p.slug !== currentSlug);
+                      if (availableProgs.length === 0) return null;
+
+                      return (
+                        <div key={group.category} className="space-y-1">
+                          <span className="text-[8px] font-bold text-slate-550 uppercase tracking-[0.1em] block select-none pl-1">
+                            {group.category}
+                          </span>
+                          <div className="flex flex-col gap-0.5">
+                            {availableProgs.map((prog) => (
+                              <Link
+                                key={prog.slug}
+                                href={`/domains/${prog.slug}`}
+                                onClick={() => {
+                                  setIsDropdownOpen(false);
+                                  window.scrollTo({ top: 0 });
+                                }}
+                                className="text-[10.5px] py-1.5 px-2 rounded-lg font-medium text-slate-350 hover:text-white hover:bg-white/[0.05] transition-all duration-200 block border border-transparent"
+                                tabIndex={0}
+                              >
+                                {prog.label}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
               )}
             </div>
