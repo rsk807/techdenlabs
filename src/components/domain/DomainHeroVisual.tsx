@@ -842,66 +842,239 @@ function renderBlueprint(slug: string) {
         </svg>
       );
 
-    // 5. AI / ML: Enterprise AI Robot Head & Deep Neural Network Matrix
+    // 5. AI / ML: Enterprise AI Processing Pipeline (Dataset Ingestion -> Feature Extraction Core -> Deep Neural Network -> Prediction Output)
     case "artificial-intelligence":
     case "ai-ml":
     case "aiml":
       return (
-        <svg viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full max-h-[440px] object-contain">
-          {/* Cybernetic AI Head Contour Profile */}
-          <path
-            d="M 220 120 C 300 90, 360 110, 380 170 C 400 230, 390 280, 350 330 C 320 370, 270 380, 240 380 L 220 330 L 240 300 L 210 260 L 240 210 Z"
-            fill="#0F172A"
-            fillOpacity="0.7"
-            stroke="#2563EB"
-            strokeWidth="2"
-          />
+        <svg viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full max-h-[440px] object-contain drop-shadow-[0_0_35px_rgba(6,182,212,0.3)]">
+          <defs>
+            {/* Enterprise AI Glow & Depth Filters */}
+            <filter id="ai-glow-cyan" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <filter id="ai-glow-blue" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <filter id="ai-glow-green" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
 
-          {/* AI Eye / Vision Tensor Lens */}
-          <circle cx="320" cy="190" r="16" fill="#1E293B" stroke="#38BDF8" strokeWidth="2" />
-          <circle cx="320" cy="190" r="6" fill="#38BDF8" className="animate-pulse" />
+            {/* Faint Neural Lattice Environment */}
+            <pattern id="ai-neural-grid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#38BDF8" strokeWidth="0.8" opacity="0.06" />
+            </pattern>
 
-          {/* Neural Synapse Mesh on Forehead */}
-          <circle cx="280" cy="140" r="5" fill="#38BDF8" />
-          <circle cx="320" cy="130" r="5" fill="#38BDF8" />
-          <circle cx="350" cy="150" r="5" fill="#38BDF8" />
-          <line x1="280" y1="140" x2="320" y2="130" stroke="#38BDF8" strokeWidth="1" />
-          <line x1="320" y1="130" x2="350" y2="150" stroke="#38BDF8" strokeWidth="1" />
-          <line x1="320" y1="130" x2="320" y2="190" stroke="#38BDF8" strokeWidth="1" strokeDasharray="3 3" />
+            <linearGradient id="ai-card-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#1E293B" stopOpacity="0.92" />
+              <stop offset="100%" stopColor="#0F172A" stopOpacity="0.96" />
+            </linearGradient>
+          </defs>
 
-          {/* Deep Learning Feedforward Layers (Right) */}
+          {/* Faint Neural Lattice Grid Background */}
+          <rect width="600" height="500" fill="url(#ai-neural-grid)" rx="16" opacity="0.8" />
+
+          {/* Ambient AI Core Spotlight */}
+          <circle cx="300" cy="240" r="230" fill="#06B6D4" opacity="0.06" filter="blur(75px)" />
+
+          {/* Pipeline Data Stream Traces (Dataset -> AI Core -> Neural Network) */}
+          <path d="M 165 240 L 235 240" stroke="#00F2FE" strokeWidth="2" strokeDasharray="6 4" filter="url(#ai-glow-cyan)" />
+          <path d="M 365 240 L 405 240" stroke="#38BDF8" strokeWidth="2" strokeDasharray="6 4" filter="url(#ai-glow-blue)" />
+
+          {/* Continuous Flow Data Packets */}
+          <circle r="3" fill="#00F2FE" filter="url(#ai-glow-cyan)">
+            <animateMotion path="M 165 240 L 235 240" dur="2s" repeatCount="indefinite" />
+          </circle>
+          <circle r="3" fill="#38BDF8" filter="url(#ai-glow-blue)">
+            <animateMotion path="M 365 240 L 405 240" dur="2s" begin="0.5s" repeatCount="indefinite" />
+          </circle>
+
+          {/* 1. Left Section: Multi-Modal Dataset Module */}
           <g>
-            {/* Input Nodes */}
-            {[140, 200, 260, 320].map((y, i) => (
-              <circle key={`in-${i}`} cx="440" cy={y} r="8" fill="#0F172A" stroke="#2563EB" strokeWidth="1.5" />
-            ))}
-            {/* Hidden Nodes */}
-            {[160, 230, 300].map((y, i) => (
-              <circle key={`hid-${i}`} cx="500" cy={y} r="8" fill="#1E293B" stroke="#38BDF8" strokeWidth="1.5" />
-            ))}
-            {/* Output Node */}
-            <circle cx="550" cy="230" r="10" fill="#0F172A" stroke="#10B981" strokeWidth="2" />
+            <rect x="35" y="130" width="130" height="220" rx="14" fill="url(#ai-card-bg)" stroke="#38BDF8" strokeWidth="1.8" filter="url(#ai-glow-blue)" />
+            <text x="100" y="152" fill="#FFFFFF" fontSize="10.5" fontFamily="sans-serif" fontWeight="800" textAnchor="middle" letterSpacing="0.06em">DATASET INPUT</text>
+            <text x="100" y="165" fill="#38BDF8" fontSize="8" fontFamily="monospace" textAnchor="middle">Multi-Modal Ingestion</text>
 
-            {/* Connecting Weights */}
-            {[140, 200, 260, 320].map((y1) =>
-              [160, 230, 300].map((y2, idx) => (
-                <line key={`w1-${y1}-${y2}-${idx}`} x1="448" y1={y1} x2="492" y2={y2} stroke="#38BDF8" strokeWidth="0.8" opacity="0.3" />
-              ))
-            )}
-            {[160, 230, 300].map((y1, idx) => (
-              <line key={`w2-${y1}-${idx}`} x1="508" y1={y1} x2="540" y2="230" stroke="#10B981" strokeWidth="1" opacity="0.4" />
-            ))}
+            {/* Modality Card 1: Computer Vision / Images */}
+            <g transform="translate(48, 175)">
+              <rect width="104" height="42" rx="8" fill="#0F172A" stroke="#00F2FE" strokeWidth="1" opacity="0.9" />
+              {/* 3x3 Pixel Tensor Icon */}
+              <rect x="10" y="11" width="6" height="6" fill="#00F2FE" />
+              <rect x="18" y="11" width="6" height="6" fill="#38BDF8" />
+              <rect x="26" y="11" width="6" height="6" fill="#00F2FE" />
+              <rect x="10" y="19" width="6" height="6" fill="#38BDF8" />
+              <rect x="18" y="19" width="6" height="6" fill="#FFFFFF" />
+              <rect x="26" y="19" width="6" height="6" fill="#38BDF8" />
+              <rect x="10" y="27" width="6" height="6" fill="#00F2FE" />
+              <rect x="18" y="27" width="6" height="6" fill="#38BDF8" />
+              <rect x="26" y="27" width="6" height="6" fill="#00F2FE" />
+              <text x="40" y="22" fill="#FFFFFF" fontSize="9" fontFamily="sans-serif" fontWeight="bold">Vision Tensors</text>
+              <text x="40" y="32" fill="#38BDF8" fontSize="7.5" fontFamily="monospace">Images &amp; Video</text>
+            </g>
+
+            {/* Modality Card 2: NLP / Language */}
+            <g transform="translate(48, 225)">
+              <rect width="104" height="42" rx="8" fill="#0F172A" stroke="#38BDF8" strokeWidth="1" opacity="0.9" />
+              <line x1="10" y1="16" x2="30" y2="16" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" />
+              <line x1="10" y1="22" x2="26" y2="22" stroke="#00F2FE" strokeWidth="2" strokeLinecap="round" />
+              <line x1="10" y1="28" x2="22" y2="28" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" />
+              <text x="40" y="22" fill="#FFFFFF" fontSize="9" fontFamily="sans-serif" fontWeight="bold">Text Tokens</text>
+              <text x="40" y="32" fill="#38BDF8" fontSize="7.5" fontFamily="monospace">LLM Sequences</text>
+            </g>
+
+            {/* Modality Card 3: Sensor / Tabular */}
+            <g transform="translate(48, 275)">
+              <rect width="104" height="42" rx="8" fill="#0F172A" stroke="#00F2FE" strokeWidth="1" opacity="0.9" />
+              <path d="M 10 28 L 15 20 L 20 25 L 25 14 L 30 22" stroke="#00F2FE" strokeWidth="1.5" fill="none" />
+              <text x="40" y="22" fill="#FFFFFF" fontSize="9" fontFamily="sans-serif" fontWeight="bold">Sensor Signals</text>
+              <text x="40" y="32" fill="#38BDF8" fontSize="7.5" fontFamily="monospace">Telemetry Stream</text>
+            </g>
           </g>
 
-          {/* CNN Convolution Filter Pattern Box */}
-          <rect x="100" y="200" width="70" height="70" rx="6" fill="#0F172A" stroke="#38BDF8" strokeWidth="1.2" />
-          <rect x="108" y="208" width="16" height="16" fill="#2563EB" opacity="0.6" />
-          <rect x="126" y="208" width="16" height="16" fill="#38BDF8" opacity="0.6" />
-          <rect x="144" y="208" width="16" height="16" fill="#2563EB" opacity="0.6" />
-          <rect x="108" y="226" width="16" height="16" fill="#38BDF8" opacity="0.6" />
-          <rect x="126" y="226" width="16" height="16" fill="#2563EB" opacity="0.8" />
-          <rect x="144" y="226" width="16" height="16" fill="#38BDF8" opacity="0.6" />
-          <text x="108" y="285" fill="#94A3B8" fontSize="8" fontFamily="monospace">CNN Tensor 3x3</text>
+          {/* 2. Center Section: AI Feature Extraction Processing Core */}
+          <g>
+            {/* Outer Soft Radiating Pulse Chamber */}
+            <circle cx="300" cy="240" r="62" fill="none" stroke="#00F2FE" strokeWidth="1.2" opacity="0.6">
+              <animate attributeName="r" values="54;74;54" dur="4s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0.7;0;0.7" dur="4s" repeatCount="indefinite" />
+            </circle>
+
+            {/* Solid Glass Feature Extraction Base */}
+            <circle cx="300" cy="240" r="54" fill="#0F172A" stroke="#00F2FE" strokeWidth="2.5" filter="url(#ai-glow-cyan)" />
+
+            {/* Counter-Rotating Tech Ring */}
+            <circle cx="300" cy="240" r="46" fill="none" stroke="#38BDF8" strokeWidth="1.5" strokeDasharray="8 6">
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                from="360 300 240"
+                to="0 300 240"
+                dur="14s"
+                repeatCount="indefinite"
+              />
+            </circle>
+
+            {/* 3x3 Feature Extraction Convolution Kernel Inside Core */}
+            <g transform="translate(276, 216)">
+              <rect width="48" height="48" rx="6" fill="#1E293B" stroke="#38BDF8" strokeWidth="1.2" />
+              {/* Feature Grid Cells */}
+              <rect x="4" y="4" width="10" height="10" rx="2" fill="#00F2FE" opacity="0.8" />
+              <rect x="19" y="4" width="10" height="10" rx="2" fill="#38BDF8" opacity="0.5" />
+              <rect x="34" y="4" width="10" height="10" rx="2" fill="#00F2FE" opacity="0.8" />
+              <rect x="4" y="19" width="10" height="10" rx="2" fill="#38BDF8" opacity="0.5" />
+              <rect x="19" y="19" width="10" height="10" rx="2" fill="#FFFFFF" filter="url(#ai-glow-cyan)" />
+              <rect x="34" y="19" width="10" height="10" rx="2" fill="#38BDF8" opacity="0.5" />
+              <rect x="4" y="34" width="10" height="10" rx="2" fill="#00F2FE" opacity="0.8" />
+              <rect x="19" y="34" width="10" height="10" rx="2" fill="#38BDF8" opacity="0.5" />
+              <rect x="34" y="34" width="10" height="10" rx="2" fill="#00F2FE" opacity="0.8" />
+            </g>
+
+            {/* Core Labels */}
+            <text x="300" y="312" fill="#00F2FE" fontSize="10" fontFamily="sans-serif" fontWeight="800" textAnchor="middle" letterSpacing="0.06em">FEATURE EXTRACTION</text>
+            <text x="300" y="324" fill="#94A3B8" fontSize="8" fontFamily="monospace" textAnchor="middle">Convolution &amp; Embeddings</text>
+          </g>
+
+          {/* 3. Right Section: Deep Neural Network & Inference Engine */}
+          <g>
+            {/* Layer Connection Lines */}
+
+            {/* Input -> Hidden 1 Connections */}
+            {[140, 205, 275, 340].map((y1) =>
+              [160, 240, 320].map((y2, i) => (
+                <line key={`l1-${y1}-${y2}-${i}`} x1="415" y1={y1} x2="475" y2={y2} stroke="#38BDF8" strokeWidth="1" opacity="0.35" />
+              ))
+            )}
+
+            {/* Hidden 1 -> Hidden 2 Connections */}
+            {[160, 240, 320].map((y1) =>
+              [190, 290].map((y2, i) => (
+                <line key={`l2-${y1}-${y2}-${i}`} x1="475" y1={y1} x2="525" y2={y2} stroke="#00F2FE" strokeWidth="1.2" opacity="0.45" />
+              ))
+            )}
+
+            {/* Hidden 2 -> Output Node Connections */}
+            {[190, 290].map((y1, i) => (
+              <line key={`l3-${y1}-${i}`} x1="525" y1={y1} x2="565" y2="240" stroke="#10B981" strokeWidth="1.8" opacity="0.65" />
+            ))}
+
+            {/* Animated Signal Packets Traveling Synapses */}
+            <circle r="2.5" fill="#00F2FE" filter="url(#ai-glow-cyan)">
+              <animateMotion path="M 415 140 L 475 160 L 525 190 L 565 240" dur="2.4s" repeatCount="indefinite" />
+            </circle>
+            <circle r="2.5" fill="#38BDF8" filter="url(#ai-glow-blue)">
+              <animateMotion path="M 415 275 L 475 240 L 525 290 L 565 240" dur="2.4s" begin="0.8s" repeatCount="indefinite" />
+            </circle>
+
+            {/* Layer Nodes */}
+
+            {/* Input Layer (x=415) */}
+            {[140, 205, 275, 340].map((y, i) => (
+              <circle key={`in-node-${i}`} cx="415" cy={y} r="7.5" fill="#0F172A" stroke="#38BDF8" strokeWidth="1.8" />
+            ))}
+
+            {/* Hidden Layer 1 (x=475) */}
+            {[160, 240, 320].map((y, i) => (
+              <g key={`h1-node-${i}`}>
+                <circle cx="475" cy={y} r="8" fill="#1E293B" stroke="#00F2FE" strokeWidth="2" filter="url(#ai-glow-cyan)" />
+                <circle cx="475" cy={y} r="3" fill="#00F2FE" />
+              </g>
+            ))}
+
+            {/* Hidden Layer 2 (x=525) */}
+            {[190, 290].map((y, i) => (
+              <g key={`h2-node-${i}`}>
+                <circle cx="525" cy={y} r="8.5" fill="#1E293B" stroke="#38BDF8" strokeWidth="2" filter="url(#ai-glow-blue)" />
+                <circle cx="525" cy={y} r="3.5" fill="#38BDF8" />
+              </g>
+            ))}
+
+            {/* Output Node (Prediction Output, x=565, y=240) */}
+            <g>
+              <circle cx="565" cy="240" r="14" fill="none" stroke="#10B981" strokeWidth="1.5" opacity="0.8">
+                <animate attributeName="r" values="12;22;12" dur="3s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.8;0;0.8" dur="3s" repeatCount="indefinite" />
+              </circle>
+              <circle cx="565" cy="240" r="11" fill="#0F172A" stroke="#10B981" strokeWidth="2.5" filter="url(#ai-glow-green)" />
+              <circle cx="565" cy="240" r="4.5" fill="#34D399" />
+            </g>
+
+            {/* Section Label */}
+            <text x="490" y="372" fill="#FFFFFF" fontSize="10" fontFamily="sans-serif" fontWeight="800" textAnchor="middle" letterSpacing="0.06em">DEEP NEURAL NETWORK</text>
+            <text x="490" y="384" fill="#10B981" fontSize="8" fontFamily="monospace" textAnchor="middle">Inference &amp; Prediction</text>
+          </g>
+
+          {/* 4. AI Capability Glass Badges (Bottom Row) */}
+          <g>
+            {/* Capability 1: Computer Vision (x=50, y=410) */}
+            <g transform="translate(50, 410)">
+              <rect x="-42" y="-12" width="84" height="24" rx="6" fill="#0F172A" stroke="#38BDF8" strokeWidth="1.2" filter="url(#ai-glow-blue)" opacity="0.9" />
+              <text x="0" y="4" fill="#FFFFFF" fontSize="8" fontFamily="sans-serif" fontWeight="bold" textAnchor="middle">Computer Vision</text>
+            </g>
+
+            {/* Capability 2: NLP & LLMs (x=300, y=410) */}
+            <g transform="translate(300, 410)">
+              <rect x="-42" y="-12" width="84" height="24" rx="6" fill="#0F172A" stroke="#00F2FE" strokeWidth="1.2" filter="url(#ai-glow-cyan)" opacity="0.9" />
+              <text x="0" y="4" fill="#00F2FE" fontSize="8" fontFamily="sans-serif" fontWeight="bold" textAnchor="middle">NLP &amp; LLMs</text>
+            </g>
+
+            {/* Capability 3: Predictive Analytics (x=530, y=410) */}
+            <g transform="translate(530, 410)">
+              <rect x="-48" y="-12" width="96" height="24" rx="6" fill="#0F172A" stroke="#10B981" strokeWidth="1.2" filter="url(#ai-glow-green)" opacity="0.9" />
+              <text x="0" y="4" fill="#34D399" fontSize="8" fontFamily="sans-serif" fontWeight="bold" textAnchor="middle">Predictive Analytics</text>
+            </g>
+          </g>
         </svg>
       );
 
