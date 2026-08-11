@@ -227,29 +227,15 @@ function renderBlueprint(slug: string) {
           {/* Ambient Background Radial Spotlight */}
           <circle cx="300" cy="240" r="220" fill="#06B6D4" opacity="0.05" filter="blur(65px)" />
 
-          {/* 100% Straight Vertical Architectural Grid Connectors (Tool Cards -> Pipeline Stages) */}
-          {/* Git SCM (x=137) -> Code Stage */}
-          <path d="M 137 105 V 150" stroke="#38BDF8" strokeWidth="1.8" strokeDasharray="4 4" opacity="0.7" />
-          {/* Docker (x=260) -> Build Stage */}
-          <path d="M 260 90 V 175" stroke="#38BDF8" strokeWidth="1.8" strokeDasharray="4 4" opacity="0.7" />
-          {/* Kubernetes (x=425) -> Deploy Stage */}
-          <path d="M 425 105 V 150" stroke="#38BDF8" strokeWidth="1.8" strokeDasharray="4 4" opacity="0.7" />
-          {/* Telemetry (x=300) -> Central Automation Flow */}
-          <path d="M 300 370 V 315" stroke="#38BDF8" strokeWidth="1.8" strokeDasharray="4 4" opacity="0.7" />
-
-          {/* Synchronous Data Stream Packets Flowing Along Connectors (cx=0, cy=0 prevents offset artifacts) */}
-          <circle cx="0" cy="0" r="3.5" fill="#00F2FE" filter="url(#glow-cyan)">
-            <animateMotion path="M 137 105 V 150" dur="1.5s" repeatCount="indefinite" />
-          </circle>
-          <circle cx="0" cy="0" r="3.5" fill="#00F2FE" filter="url(#glow-cyan)">
-            <animateMotion path="M 260 90 V 175" dur="1.5s" repeatCount="indefinite" />
-          </circle>
-          <circle cx="0" cy="0" r="3.5" fill="#00F2FE" filter="url(#glow-cyan)">
-            <animateMotion path="M 425 105 V 150" dur="1.5s" repeatCount="indefinite" />
-          </circle>
-          <circle cx="0" cy="0" r="3.5" fill="#38BDF8" filter="url(#glow-cyan)">
-            <animateMotion path="M 300 370 V 315" dur="1.5s" repeatCount="indefinite" />
-          </circle>
+          {/* Precision Connector Lines (Clean Dashed Channels - Zero Floating Packet Dots) */}
+          {/* Git SCM (Center x=137.5, y=98) -> Left Loop Crossover */}
+          <path d="M 137.5 98 L 180 160" stroke="#38BDF8" strokeWidth="1.8" strokeDasharray="4 4" opacity="0.75" />
+          {/* Docker (Center x=300, y=98) -> Hub / Top Crossover (Perfectly Vertical) */}
+          <path d="M 300 98 V 160" stroke="#38BDF8" strokeWidth="1.8" strokeDasharray="4 4" opacity="0.75" />
+          {/* Kubernetes (Center x=462.5, y=98) -> Right Loop Crossover */}
+          <path d="M 462.5 98 L 420 160" stroke="#38BDF8" strokeWidth="1.8" strokeDasharray="4 4" opacity="0.75" />
+          {/* Telemetry (Center x=300, y=362) -> Hub / Bottom Crossover (Perfectly Vertical) */}
+          <path d="M 300 362 V 320" stroke="#38BDF8" strokeWidth="1.8" strokeDasharray="4 4" opacity="0.75" />
 
           {/* 1. Engineered Base Channel Track */}
           <path
@@ -284,22 +270,22 @@ function renderBlueprint(slug: string) {
             <animate attributeName="stroke-dashoffset" from="0" to="-128" dur="6s" repeatCount="indefinite" />
           </path>
 
-          {/* High-Readability 8-Stage Enterprise DevOps Pipeline Stage Labels */}
+          {/* High-Readability 8-Stage Enterprise DevOps Pipeline Stage Labels (Positioned Outside Loop Lines) */}
           <g opacity="1.0">
             {/* Left Loop: Development Lifecycle */}
-            <text x="115" y="245" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.1em" textAnchor="middle">PLAN</text>
-            <text x="175" y="152" fill="#38BDF8" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.1em" textAnchor="middle">CODE</text>
-            <text x="250" y="188" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.1em" textAnchor="middle">BUILD</text>
-            <text x="250" y="295" fill="#38BDF8" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.1em" textAnchor="middle">TEST</text>
+            <text x="95" y="244" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.1em" textAnchor="end">PLAN</text>
+            <text x="150" y="145" fill="#38BDF8" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.1em" textAnchor="end">CODE</text>
+            <text x="245" y="170" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.1em" textAnchor="end">BUILD</text>
+            <text x="245" y="310" fill="#38BDF8" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.1em" textAnchor="end">TEST</text>
 
             {/* Right Loop: Operations Lifecycle */}
-            <text x="350" y="188" fill="#60A5FA" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.1em" textAnchor="middle">RELEASE</text>
-            <text x="425" y="152" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.1em" textAnchor="middle">DEPLOY</text>
-            <text x="485" y="245" fill="#38BDF8" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.1em" textAnchor="middle">OPERATE</text>
-            <text x="425" y="328" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.1em" textAnchor="middle">MONITOR</text>
+            <text x="355" y="170" fill="#60A5FA" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.1em" textAnchor="start">RELEASE</text>
+            <text x="450" y="145" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.1em" textAnchor="start">DEPLOY</text>
+            <text x="505" y="244" fill="#38BDF8" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.1em" textAnchor="start">OPERATE</text>
+            <text x="450" y="335" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.1em" textAnchor="start">MONITOR</text>
           </g>
 
-          {/* Continuous Flow Data Packets Travelling Infinity Loop (cx=0, cy=0 ensures 100% path accuracy) */}
+          {/* Continuous Flow Data Packets Travelling Infinity Loop Path Only */}
           <circle cx="0" cy="0" r="4.5" fill="#00F2FE" filter="url(#glow-cyan)">
             <animateMotion
               path="M 180 240 C 180 160, 260 160, 300 240 C 340 320, 420 320, 420 240 C 420 160, 340 160, 300 240 C 260 320, 180 320, 180 240 Z"
@@ -315,66 +301,66 @@ function renderBlueprint(slug: string) {
             />
           </circle>
 
-          {/* Symmetrical Tool Nodes (Aligned to Vertical Grid Lines) */}
+          {/* Perfectly Aligned Ecosystem Tool Cards (Y-Level = 40) */}
 
-          {/* Tool Node 1: GIT SCM (Top Left, x=75..200, center x=137) */}
+          {/* Tool Node 1: GIT SCM (Top Left, x=75..200, center x=137.5, y=40) */}
           <g>
-            <rect x="75" y="45" width="125" height="60" rx="12" fill="url(#devops-card-bg)" stroke="#38BDF8" strokeWidth="1.8" filter="url(#glow-cyan)" />
-            <circle cx="97" cy="75" r="12" fill="#1E293B" stroke="#00F2FE" strokeWidth="1.5" />
-            <circle cx="93" cy="70" r="2.5" fill="#00F2FE" />
-            <circle cx="101" cy="70" r="2.5" fill="#00F2FE" />
-            <circle cx="97" cy="80" r="2.5" fill="#00F2FE" />
-            <path d="M 93 70 V 76 A 4 4 0 0 0 97 80 V 70" stroke="#00F2FE" strokeWidth="1.2" />
-            <text x="117" y="73" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="bold">Git SCM</text>
-            <text x="117" y="85" fill="#38BDF8" fontSize="8" fontFamily="monospace">Source Code</text>
+            <rect x="75" y="40" width="125" height="58" rx="12" fill="url(#devops-card-bg)" stroke="#38BDF8" strokeWidth="1.8" filter="url(#glow-cyan)" />
+            <circle cx="97" cy="69" r="12" fill="#1E293B" stroke="#00F2FE" strokeWidth="1.5" />
+            <circle cx="93" cy="64" r="2.5" fill="#00F2FE" />
+            <circle cx="101" cy="64" r="2.5" fill="#00F2FE" />
+            <circle cx="97" cy="74" r="2.5" fill="#00F2FE" />
+            <path d="M 93 64 V 70 A 4 4 0 0 0 97 74 V 64" stroke="#00F2FE" strokeWidth="1.2" />
+            <text x="117" y="67" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="bold">Git SCM</text>
+            <text x="117" y="79" fill="#38BDF8" fontSize="8" fontFamily="monospace">Source Code</text>
           </g>
 
-          {/* Tool Node 2: DOCKER (Top Center, x=197.5..322.5, aligned x=260 for vertical drop) */}
+          {/* Tool Node 2: DOCKER (Top Center, x=237.5..362.5, center x=300, y=40) */}
           <g>
-            <rect x="197" y="30" width="125" height="60" rx="12" fill="url(#devops-card-bg)" stroke="#00F2FE" strokeWidth="1.8" filter="url(#glow-cyan)" />
-            <rect x="209" y="45" width="18" height="14" rx="3" fill="#06B6D4" />
-            <rect x="212" y="48" width="4" height="3" fill="#FFFFFF" />
-            <rect x="217" y="48" width="4" height="3" fill="#FFFFFF" />
-            <rect x="222" y="48" width="4" height="3" fill="#FFFFFF" />
-            <rect x="217" y="53" width="4" height="3" fill="#FFFFFF" />
-            <text x="233" y="56" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="bold">Docker</text>
-            <text x="233" y="68" fill="#00F2FE" fontSize="8" fontFamily="monospace">Containers</text>
+            <rect x="237.5" y="40" width="125" height="58" rx="12" fill="url(#devops-card-bg)" stroke="#00F2FE" strokeWidth="1.8" filter="url(#glow-cyan)" />
+            <rect x="249.5" y="55" width="18" height="14" rx="3" fill="#06B6D4" />
+            <rect x="252.5" y="58" width="4" height="3" fill="#FFFFFF" />
+            <rect x="257.5" y="58" width="4" height="3" fill="#FFFFFF" />
+            <rect x="262.5" y="58" width="4" height="3" fill="#FFFFFF" />
+            <rect x="257.5" y="63" width="4" height="3" fill="#FFFFFF" />
+            <text x="273.5" y="66" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="bold">Docker</text>
+            <text x="273.5" y="78" fill="#00F2FE" fontSize="8" fontFamily="monospace">Containers</text>
           </g>
 
-          {/* Tool Node 3: KUBERNETES (Top Right, x=362.5..487.5, center x=425 for vertical drop) */}
+          {/* Tool Node 3: KUBERNETES (Top Right, x=400..525, center x=462.5, y=40) */}
           <g>
-            <rect x="362" y="45" width="125" height="60" rx="12" fill="url(#devops-card-bg)" stroke="#38BDF8" strokeWidth="1.8" filter="url(#glow-cyan)" />
-            <circle cx="384" cy="75" r="13" fill="#1E293B" stroke="#38BDF8" strokeWidth="1.5" />
-            <circle cx="384" cy="75" r="4" stroke="#00F2FE" strokeWidth="1.2" />
-            <line x1="384" y1="64" x2="384" y2="86" stroke="#38BDF8" strokeWidth="1.2" />
-            <line x1="374" y1="70" x2="394" y2="80" stroke="#38BDF8" strokeWidth="1.2" />
-            <line x1="374" y1="80" x2="394" y2="70" stroke="#38BDF8" strokeWidth="1.2" />
-            <text x="403" y="73" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="bold">Kubernetes</text>
-            <text x="403" y="85" fill="#38BDF8" fontSize="8" fontFamily="monospace">Cluster Ops</text>
+            <rect x="400" y="40" width="125" height="58" rx="12" fill="url(#devops-card-bg)" stroke="#38BDF8" strokeWidth="1.8" filter="url(#glow-cyan)" />
+            <circle cx="422" cy="69" r="13" fill="#1E293B" stroke="#38BDF8" strokeWidth="1.5" />
+            <circle cx="422" cy="69" r="4" stroke="#00F2FE" strokeWidth="1.2" />
+            <line x1="422" y1="58" x2="422" y2="80" stroke="#38BDF8" strokeWidth="1.2" />
+            <line x1="412" y1="64" x2="432" y2="74" stroke="#38BDF8" strokeWidth="1.2" />
+            <line x1="412" y1="74" x2="432" y2="64" stroke="#38BDF8" strokeWidth="1.2" />
+            <text x="441" y="67" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="bold">Kubernetes</text>
+            <text x="441" y="79" fill="#38BDF8" fontSize="8" fontFamily="monospace">Cluster Ops</text>
           </g>
 
-          {/* Tool Node 4: TELEMETRY (Bottom Center, x=237..362, center x=300) */}
+          {/* Tool Node 4: TELEMETRY (Bottom Center, x=237.5..362.5, center x=300, y=362) */}
           <g>
-            <rect x="237" y="370" width="125" height="60" rx="12" fill="url(#devops-card-bg)" stroke="#00F2FE" strokeWidth="1.8" filter="url(#glow-cyan)" />
-            <rect x="249" y="384" width="22" height="18" rx="3" fill="#0F172A" stroke="#38BDF8" strokeWidth="1" />
-            <path d="M 252 397 L 256 391 L 260 395 L 264 388 L 268 393" stroke="#00F2FE" strokeWidth="1.5" strokeLinecap="round" />
-            <text x="277" y="398" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="bold">Telemetry</text>
-            <text x="277" y="410" fill="#38BDF8" fontSize="8" fontFamily="monospace">Metrics &amp; Logs</text>
+            <rect x="237.5" y="362" width="125" height="58" rx="12" fill="url(#devops-card-bg)" stroke="#00F2FE" strokeWidth="1.8" filter="url(#glow-cyan)" />
+            <rect x="249.5" y="376" width="22" height="18" rx="3" fill="#0F172A" stroke="#38BDF8" strokeWidth="1" />
+            <path d="M 252.5 389 L 256.5 383 L 260.5 387 L 264.5 380 L 268.5 385" stroke="#00F2FE" strokeWidth="1.5" strokeLinecap="round" />
+            <text x="277.5" y="390" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="bold">Telemetry</text>
+            <text x="277.5" y="402" fill="#38BDF8" fontSize="8" fontFamily="monospace">Metrics &amp; Logs</text>
           </g>
 
-          {/* Central Enterprise Orchestration Engine Hub */}
+          {/* Central Orchestration Hub */}
           <g>
             {/* Outer Radiating Pulse Ring */}
-            <circle cx="300" cy="240" r="36" fill="none" stroke="#00F2FE" strokeWidth="1" opacity="0.6">
-              <animate attributeName="r" values="26;50;26" dur="4s" repeatCount="indefinite" />
+            <circle cx="300" cy="240" r="34" fill="none" stroke="#00F2FE" strokeWidth="1" opacity="0.6">
+              <animate attributeName="r" values="26;48;26" dur="4s" repeatCount="indefinite" />
               <animate attributeName="opacity" values="0.8;0;0.8" dur="4s" repeatCount="indefinite" />
             </circle>
 
             {/* Solid Glass Base Ring */}
-            <circle cx="300" cy="240" r="30" fill="#0F172A" stroke="#38BDF8" strokeWidth="2.5" filter="url(#glow-hub)" />
+            <circle cx="300" cy="240" r="28" fill="#0F172A" stroke="#38BDF8" strokeWidth="2.5" filter="url(#glow-hub)" />
 
-            {/* Rotating Inner Gear / Dash Ring */}
-            <circle cx="300" cy="240" r="22" fill="none" stroke="#00F2FE" strokeWidth="1.8" strokeDasharray="6 4">
+            {/* Rotating Inner Gear Ring */}
+            <circle cx="300" cy="240" r="20" fill="none" stroke="#00F2FE" strokeWidth="1.8" strokeDasharray="6 4">
               <animateTransform
                 attributeName="transform"
                 type="rotate"
@@ -386,12 +372,12 @@ function renderBlueprint(slug: string) {
             </circle>
 
             {/* Central Core Breathing Node */}
-            <circle cx="300" cy="240" r="10" fill="url(#hub-grad)" filter="url(#glow-cyan)">
-              <animate attributeName="r" values="8;11;8" dur="2.5s" repeatCount="indefinite" />
+            <circle cx="300" cy="240" r="9" fill="url(#hub-grad)" filter="url(#glow-cyan)">
+              <animate attributeName="r" values="7;10;7" dur="2.5s" repeatCount="indefinite" />
             </circle>
-            <circle cx="300" cy="240" r="3.5" fill="#FFFFFF" />
+            <circle cx="300" cy="240" r="3" fill="#FFFFFF" />
 
-            {/* High-Readability Hub Callout Badge Below */}
+            {/* Hub Callout Badge Below */}
             <rect x="200" y="278" width="200" height="22" rx="6" fill="#0F172A" stroke="#00F2FE" strokeWidth="1.2" filter="url(#glow-cyan)" />
             <text x="300" y="293" fill="#00F2FE" fontSize="9.5" fontFamily="sans-serif" fontWeight="bold" textAnchor="middle" letterSpacing="0.12em">
               CICD AUTOMATION HUB
