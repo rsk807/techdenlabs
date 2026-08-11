@@ -194,67 +194,233 @@ function renderBlueprint(slug: string) {
         </svg>
       );
 
-    // 2. DevOps: Enterprise CI/CD Pipeline (Git -> Build -> Test -> Docker -> K8s -> Deploy -> Monitor)
+    // 2. DevOps: Enterprise CI/CD Pipeline (Git -> Docker -> K8s -> Observability & Automation)
     case "devops":
       return (
-        <svg viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full max-h-[440px] object-contain">
-          {/* Continuous Loop Track */}
+        <svg viewBox="0 0 600 460" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full max-h-[440px] object-contain drop-shadow-[0_0_25px_rgba(6,182,212,0.25)]">
+          <defs>
+            {/* High-Contrast Filters */}
+            <filter id="glow-cyan" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <filter id="glow-hub" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+
+            {/* Cyan to Azure Gradients */}
+            <linearGradient id="infinity-track-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#00F2FE" />
+              <stop offset="50%" stopColor="#38BDF8" />
+              <stop offset="100%" stopColor="#2563EB" />
+            </linearGradient>
+            <linearGradient id="hub-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#06B6D4" />
+              <stop offset="100%" stopColor="#1E4ED8" />
+            </linearGradient>
+            <linearGradient id="devops-card-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#1E293B" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#0F172A" stopOpacity="0.98" />
+            </linearGradient>
+            <pattern id="infra-dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1" fill="#38BDF8" opacity="0.12" />
+            </pattern>
+          </defs>
+
+          {/* Dotted Infrastructure Pattern Background */}
+          <rect width="600" height="460" fill="url(#infra-dots)" rx="20" opacity="0.7" />
+
+          {/* Ambient Background Radial Glow */}
+          <circle cx="300" cy="240" r="220" fill="#06B6D4" opacity="0.07" filter="blur(60px)" />
+
+          {/* Background Network Topology Rays */}
+          <line x1="300" y1="240" x2="150" y2="145" stroke="#38BDF8" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+          <line x1="300" y1="240" x2="225" y2="105" stroke="#38BDF8" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+          <line x1="300" y1="240" x2="450" y2="145" stroke="#38BDF8" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+          <line x1="300" y1="240" x2="365" y2="340" stroke="#38BDF8" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+
+          {/* 1. Engineered Base Track (Deep Dark Channel) */}
           <path
-            d="M 180 250 C 180 170, 260 170, 300 250 C 340 330, 420 330, 420 250 C 420 170, 340 170, 300 250 C 260 330, 180 330, 180 250 Z"
+            d="M 180 240 C 180 160, 260 160, 300 240 C 340 320, 420 320, 420 240 C 420 160, 340 160, 300 240 C 260 320, 180 320, 180 240 Z"
+            stroke="#090D1A"
+            strokeWidth="22"
+            strokeLinecap="round"
+          />
+          <path
+            d="M 180 240 C 180 160, 260 160, 300 240 C 340 320, 420 320, 420 240 C 420 160, 340 160, 300 240 C 260 320, 180 320, 180 240 Z"
             stroke="#1E293B"
-            strokeWidth="10"
+            strokeWidth="12"
+            strokeLinecap="round"
           />
-          <motion.path
-            d="M 180 250 C 180 170, 260 170, 300 250 C 340 330, 420 330, 420 250 C 420 170, 340 170, 300 250 C 260 330, 180 330, 180 250 Z"
-            stroke="#38BDF8"
+
+          {/* 2. Outer Glowing Cyan Border Rail */}
+          <path
+            d="M 180 240 C 180 160, 260 160, 300 240 C 340 320, 420 320, 420 240 C 420 160, 340 160, 300 240 C 260 320, 180 320, 180 240 Z"
+            stroke="url(#infinity-track-grad)"
+            strokeWidth="3"
+            filter="url(#glow-cyan)"
+          />
+
+          {/* 3. Animated High-Visibility Dash Track (Continuous Flow) */}
+          <path
+            d="M 180 240 C 180 160, 260 160, 300 240 C 340 320, 420 320, 420 240 C 420 160, 340 160, 300 240 C 260 320, 180 320, 180 240 Z"
+            stroke="#FFFFFF"
             strokeWidth="2"
-            strokeDasharray="14 14"
-            animate={{ strokeDashoffset: -120 }}
-            transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-          />
+            strokeDasharray="12 16"
+            opacity="0.9"
+          >
+            <animate attributeName="stroke-dashoffset" from="0" to="-112" dur="6s" repeatCount="indefinite" />
+          </path>
 
-          {/* Pipeline Stage Badges & Nodes */}
-          {/* Git */}
-          <g>
-            <circle cx="180" cy="185" r="22" fill="#0F172A" stroke="#2563EB" strokeWidth="1.5" />
-            <circle cx="174" cy="180" r="3" fill="#38BDF8" />
-            <circle cx="186" cy="180" r="3" fill="#38BDF8" />
-            <circle cx="180" cy="192" r="3" fill="#38BDF8" />
-            <path d="M 174 180 V 188 A 6 6 0 0 0 180 192 V 180" stroke="#38BDF8" strokeWidth="1.2" />
-            <text x="168" y="220" fill="#94A3B8" fontSize="9" fontWeight="bold">GIT</text>
+          {/* Embedded Directional CI/CD Lifecycle Stage Indicators */}
+          <g opacity="0.8">
+            <text x="145" y="244" fill="#38BDF8" fontSize="9" fontFamily="sans-serif" fontWeight="bold" letterSpacing="0.08em">PLAN</text>
+            <text x="215" y="172" fill="#00F2FE" fontSize="9" fontFamily="sans-serif" fontWeight="bold" letterSpacing="0.08em">CODE</text>
+            <text x="270" y="195" fill="#38BDF8" fontSize="9" fontFamily="sans-serif" fontWeight="bold" letterSpacing="0.08em">BUILD</text>
+            <text x="330" y="285" fill="#60A5FA" fontSize="9" fontFamily="sans-serif" fontWeight="bold" letterSpacing="0.08em">DEPLOY</text>
+            <text x="430" y="244" fill="#00F2FE" fontSize="9" fontFamily="sans-serif" fontWeight="bold" letterSpacing="0.08em">OPERATE</text>
+            <text x="270" y="285" fill="#38BDF8" fontSize="9" fontFamily="sans-serif" fontWeight="bold" letterSpacing="0.08em">TEST</text>
           </g>
 
-          {/* Docker Build */}
+          {/* Continuous Data Flow Packets Travelling Loop */}
+          <circle r="4.5" fill="#00F2FE" filter="url(#glow-cyan)">
+            <animateMotion
+              path="M 180 240 C 180 160, 260 160, 300 240 C 340 320, 420 320, 420 240 C 420 160, 340 160, 300 240 C 260 320, 180 320, 180 240 Z"
+              dur="5s"
+              repeatCount="indefinite"
+            />
+          </circle>
+
+          <circle r="4" fill="#38BDF8" filter="url(#glow-cyan)">
+            <animateMotion
+              path="M 180 240 C 180 160, 260 160, 300 240 C 340 320, 420 320, 420 240 C 420 160, 340 160, 300 240 C 260 320, 180 320, 180 240 Z"
+              dur="5s"
+              begin="1.25s"
+              repeatCount="indefinite"
+            />
+          </circle>
+
+          <circle r="4" fill="#60A5FA" filter="url(#glow-cyan)">
+            <animateMotion
+              path="M 180 240 C 180 160, 260 160, 300 240 C 340 320, 420 320, 420 240 C 420 160, 340 160, 300 240 C 260 320, 180 320, 180 240 Z"
+              dur="5s"
+              begin="2.5s"
+              repeatCount="indefinite"
+            />
+          </circle>
+
+          <circle r="3.5" fill="#34D399" filter="url(#glow-cyan)">
+            <animateMotion
+              path="M 180 240 C 180 160, 260 160, 300 240 C 340 320, 420 320, 420 240 C 420 160, 340 160, 300 240 C 260 320, 180 320, 180 240 Z"
+              dur="5s"
+              begin="3.75s"
+              repeatCount="indefinite"
+            />
+          </circle>
+
+          {/* Tool Node 1: GIT (Source Control) */}
           <g>
-            <rect x="215" y="130" width="46" height="30" rx="6" fill="#0F172A" stroke="#38BDF8" strokeWidth="1.5" />
-            <rect x="221" y="138" width="6" height="5" fill="#38BDF8" />
-            <rect x="229" y="138" width="6" height="5" fill="#38BDF8" />
-            <rect x="237" y="138" width="6" height="5" fill="#38BDF8" />
-            <rect x="229" y="145" width="6" height="5" fill="#38BDF8" />
-            <text x="216" y="172" fill="#94A3B8" fontSize="9" fontWeight="bold">DOCKER</text>
+            <rect x="105" y="115" width="110" height="60" rx="12" fill="url(#devops-card-bg)" stroke="#38BDF8" strokeWidth="1.8" filter="url(#glow-cyan)" />
+            {/* Git Branch Icon */}
+            <circle cx="125" cy="145" r="12" fill="#1E293B" stroke="#00F2FE" strokeWidth="1.5" />
+            <circle cx="121" cy="140" r="2.5" fill="#00F2FE" />
+            <circle cx="129" cy="140" r="2.5" fill="#00F2FE" />
+            <circle cx="125" cy="150" r="2.5" fill="#00F2FE" />
+            <path d="M 121 140 V 146 A 4 4 0 0 0 125 150 V 140" stroke="#00F2FE" strokeWidth="1.2" />
+            <text x="145" y="143" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="bold">Git SCM</text>
+            <text x="145" y="155" fill="#38BDF8" fontSize="8" fontFamily="monospace">Source Code</text>
+            <circle cx="205" cy="125" r="3" fill="#10B981" />
           </g>
 
-          {/* Kubernetes Deploy */}
+          {/* Tool Node 2: DOCKER (Containerization) */}
           <g>
-            <circle cx="420" cy="185" r="24" fill="#0F172A" stroke="#38BDF8" strokeWidth="2" />
-            {/* Helm Wheel */}
-            <circle cx="420" cy="185" r="7" stroke="#38BDF8" strokeWidth="1.5" />
-            <line x1="420" y1="168" x2="420" y2="202" stroke="#38BDF8" strokeWidth="1.5" />
-            <line x1="405" y1="177" x2="435" y2="193" stroke="#38BDF8" strokeWidth="1.5" />
-            <line x1="405" y1="193" x2="435" y2="177" stroke="#38BDF8" strokeWidth="1.5" />
-            <text x="412" y="222" fill="#94A3B8" fontSize="9" fontWeight="bold">K8S</text>
+            <rect x="225" y="55" width="115" height="58" rx="12" fill="url(#devops-card-bg)" stroke="#00F2FE" strokeWidth="1.8" filter="url(#glow-cyan)" />
+            {/* Docker Containers Icon */}
+            <rect x="237" y="70" width="18" height="14" rx="3" fill="#06B6D4" />
+            <rect x="240" y="73" width="4" height="3" fill="#FFFFFF" />
+            <rect x="245" y="73" width="4" height="3" fill="#FFFFFF" />
+            <rect x="250" y="73" width="4" height="3" fill="#FFFFFF" />
+            <rect x="245" y="78" width="4" height="3" fill="#FFFFFF" />
+            <text x="261" y="81" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="bold">Docker</text>
+            <text x="261" y="93" fill="#00F2FE" fontSize="8" fontFamily="monospace">Containers</text>
+            <circle cx="330" cy="65" r="3" fill="#10B981" />
           </g>
 
-          {/* Monitoring / Prometheus Telemetry */}
+          {/* Tool Node 3: KUBERNETES (Orchestration) */}
           <g>
-            <rect x="335" y="325" width="50" height="32" rx="6" fill="#0F172A" stroke="#2563EB" strokeWidth="1.5" />
-            <path d="M 342 345 L 350 338 L 358 344 L 368 335 L 378 342" stroke="#38BDF8" strokeWidth="1.5" />
-            <text x="332" y="370" fill="#94A3B8" fontSize="9" fontWeight="bold">MONITOR</text>
+            <rect x="420" y="115" width="120" height="60" rx="12" fill="url(#devops-card-bg)" stroke="#38BDF8" strokeWidth="1.8" filter="url(#glow-cyan)" />
+            {/* K8s Helm Wheel Icon */}
+            <circle cx="442" cy="145" r="13" fill="#1E293B" stroke="#38BDF8" strokeWidth="1.5" />
+            <circle cx="442" cy="145" r="4" stroke="#00F2FE" strokeWidth="1.2" />
+            <line x1="442" y1="134" x2="442" y2="156" stroke="#38BDF8" strokeWidth="1.2" />
+            <line x1="432" y1="140" x2="452" y2="150" stroke="#38BDF8" strokeWidth="1.2" />
+            <line x1="432" y1="150" x2="452" y2="140" stroke="#38BDF8" strokeWidth="1.2" />
+            <text x="461" y="143" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="bold">Kubernetes</text>
+            <text x="461" y="155" fill="#38BDF8" fontSize="8" fontFamily="monospace">Cluster Ops</text>
+            <circle cx="530" cy="125" r="3" fill="#10B981" />
           </g>
 
-          {/* Center Orchestrator Nexus */}
-          <circle cx="300" cy="250" r="16" fill="#0F172A" stroke="#38BDF8" strokeWidth="2" />
-          <circle cx="300" cy="250" r="5" fill="#38BDF8" className="animate-pulse" />
+          {/* Tool Node 4: OBSERVABILITY (Prometheus / Grafana) */}
+          <g>
+            <rect x="345" y="340" width="130" height="60" rx="12" fill="url(#devops-card-bg)" stroke="#00F2FE" strokeWidth="1.8" filter="url(#glow-cyan)" />
+            {/* Monitor Waveform Graph Icon */}
+            <rect x="357" y="354" width="22" height="18" rx="3" fill="#0F172A" stroke="#38BDF8" strokeWidth="1" />
+            <path d="M 360 367 L 364 361 L 368 365 L 372 358 L 376 363" stroke="#00F2FE" strokeWidth="1.5" strokeLinecap="round" />
+            <text x="385" y="368" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="bold">Telemetry</text>
+            <text x="385" y="380" fill="#38BDF8" fontSize="8" fontFamily="monospace">Metrics &amp; Logs</text>
+            <circle cx="465" cy="350" r="3" fill="#10B981" />
+          </g>
+
+          {/* Central Enterprise Orchestration Hub */}
+          <g>
+            {/* Outer Radiating Pulse Ring */}
+            <circle cx="300" cy="240" r="34" fill="none" stroke="#00F2FE" strokeWidth="1" opacity="0.6">
+              <animate attributeName="r" values="24;48;24" dur="4s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0.8;0;0.8" dur="4s" repeatCount="indefinite" />
+            </circle>
+
+            {/* Solid Glass Base Ring */}
+            <circle cx="300" cy="240" r="28" fill="#0F172A" stroke="#38BDF8" strokeWidth="2.5" filter="url(#glow-hub)" />
+
+            {/* Rotating Inner Gear / Dash Ring */}
+            <circle cx="300" cy="240" r="21" fill="none" stroke="#00F2FE" strokeWidth="1.8" strokeDasharray="6 4">
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                from="0 300 240"
+                to="360 300 240"
+                dur="16s"
+                repeatCount="indefinite"
+              />
+            </circle>
+
+            {/* Central Core Breathing Node */}
+            <circle cx="300" cy="240" r="9" fill="url(#hub-grad)" filter="url(#glow-cyan)">
+              <animate attributeName="r" values="7;10;7" dur="2.5s" repeatCount="indefinite" />
+            </circle>
+            <circle cx="300" cy="240" r="3" fill="#FFFFFF" />
+
+            {/* Hub Callout Badge Below */}
+            <rect x="215" y="278" width="170" height="20" rx="6" fill="#0F172A" stroke="#00F2FE" strokeWidth="1" opacity="0.9" />
+            <text x="300" y="291" fill="#FFFFFF" fontSize="8" fontFamily="sans-serif" fontWeight="bold" textAnchor="middle" letterSpacing="0.08em">
+              CI/CD AUTOMATION HUB
+            </text>
+          </g>
+
+          {/* Architecture Bottom Legend */}
+          <g>
+            <rect x="60" y="420" fill="#0F172A" width="480" height="24" rx="6" stroke="#38BDF8" strokeWidth="1" opacity="0.8" />
+            <text x="300" y="436" fill="#94A3B8" fontSize="9" fontFamily="sans-serif" textAnchor="middle" letterSpacing="0.05em">
+              ENTERPRISE DEVOPS PIPELINE <tspan fill="#00F2FE">• SCM</tspan> <tspan fill="#38BDF8">• CONTAINER BUILD</tspan> <tspan fill="#FFFFFF">• K8S ORCHESTRATION</tspan> <tspan fill="#00F2FE">• TELEMETRY</tspan>
+            </text>
+          </g>
         </svg>
       );
 
