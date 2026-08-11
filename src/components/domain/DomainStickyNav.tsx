@@ -3,6 +3,7 @@
 import { useEffect, useState, useRef } from "react";
 import { ArrowLeft, FileText, Send, ChevronDown } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { getDomainBySlug } from "@/data/domains";
 
 interface NavLink {
@@ -36,7 +37,7 @@ const PROGRAM_ROUTES: Record<string, string> = {
   aiml: "/domains/ai-ml",
   bigdata: "/domains/big-data",
   dbms: "/domains/dbms",
-  networks: "/domains/networks",
+  networks: "/domains/computer-networking",
   os: "/domains/os"
 };
 
@@ -87,6 +88,7 @@ export default function DomainStickyNav({
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
 
   const activeDomain = getDomainBySlug(currentSlug);
   const currentProgram = programGroups
@@ -96,7 +98,10 @@ export default function DomainStickyNav({
       return p.slug === activeDomain.slug || activeDomain.aliases.includes(p.slug);
     });
 
-  const closeDropdown = () => setIsDropdownOpen(false);
+  // Close dropdown reactively when route changes (after Link navigation completes)
+  useEffect(() => {
+    setIsDropdownOpen(false);
+  }, [pathname]);
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -219,7 +224,6 @@ export default function DomainStickyNav({
                               <Link
                                 key={prog.slug}
                                 href={PROGRAM_ROUTES[prog.slug] || `/domains/${prog.slug}`}
-                                onClick={closeDropdown}
                                 className="text-[11px] py-1.5 px-2 rounded-lg font-medium text-slate-350 hover:text-white focus:text-white hover:bg-white/[0.05] focus:bg-white/[0.05] outline-none transition-all duration-200 block border border-transparent hover:border-white/5 focus:border-white/10"
                                 tabIndex={0}
                               >
@@ -336,7 +340,6 @@ export default function DomainStickyNav({
                               <Link
                                 key={prog.slug}
                                 href={PROGRAM_ROUTES[prog.slug] || `/domains/${prog.slug}`}
-                                onClick={closeDropdown}
                                 className="text-[10.5px] py-1.5 px-2 rounded-lg font-medium text-slate-350 hover:text-white hover:bg-white/[0.05] transition-all duration-200 block border border-transparent"
                                 tabIndex={0}
                               >
