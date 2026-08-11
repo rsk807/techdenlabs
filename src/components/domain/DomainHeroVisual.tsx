@@ -184,13 +184,6 @@ function renderBlueprint(slug: string) {
             <animateMotion path="M 445 297 H 465" dur="1.4s" repeatCount="indefinite" begin="0.5s" />
           </circle>
 
-          {/* Architecture Callout Legend Bar (Bottom) */}
-          <g>
-            <rect x="60" y="386" fill="#0F172A" width="480" height="26" rx="6" stroke="#38BDF8" strokeWidth="1" opacity="0.8" />
-            <text x="300" y="403" fill="#94A3B8" fontSize="9" fontFamily="sans-serif" textAnchor="middle" letterSpacing="0.05em">
-              ENTERPRISE MULTI-TIER STACK <tspan fill="#38BDF8">• ALB</tspan> <tspan fill="#FFFFFF">• EC2 AUTO SCALING</tspan> <tspan fill="#FF9900">• S3</tspan> <tspan fill="#38BDF8">• AURORA DB</tspan>
-            </text>
-          </g>
         </svg>
       );
 
@@ -414,13 +407,6 @@ function renderBlueprint(slug: string) {
             </text>
           </g>
 
-          {/* Architecture Bottom Legend */}
-          <g>
-            <rect x="60" y="420" fill="#0F172A" width="480" height="24" rx="6" stroke="#38BDF8" strokeWidth="1" opacity="0.8" />
-            <text x="300" y="436" fill="#94A3B8" fontSize="9" fontFamily="sans-serif" textAnchor="middle" letterSpacing="0.05em">
-              ENTERPRISE DEVOPS PIPELINE <tspan fill="#00F2FE">• SCM</tspan> <tspan fill="#38BDF8">• CONTAINER BUILD</tspan> <tspan fill="#FFFFFF">• K8S ORCHESTRATION</tspan> <tspan fill="#00F2FE">• TELEMETRY</tspan>
-            </text>
-          </g>
         </svg>
       );
 
