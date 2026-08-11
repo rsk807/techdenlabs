@@ -1518,7 +1518,7 @@ function renderBlueprint(slug: string) {
 
             {/* Faint Topology Grid */}
             <pattern id="os-topology-grid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
-              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#2563EB" strokeWidth="0.8" opacity="0.05" />
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#2563EB" strokeWidth="0.8" opacity="0.04" />
             </pattern>
 
             <linearGradient id="os-card-bg" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -1531,172 +1531,182 @@ function renderBlueprint(slug: string) {
           <rect width="600" height="420" fill="url(#os-topology-grid)" rx="16" opacity="0.8" />
 
           {/* Core Kernel Spotlight Glow */}
-          <circle cx="300" cy="210" r="160" fill="#2563EB" opacity="0.04" filter="blur(65px)" />
+          <circle cx="300" cy="210" r="170" fill="#2563EB" opacity="0.04" filter="blur(65px)" />
 
-          {/* CONCENTRIC ARCHITECTURE RINGS */}
-          <g opacity="0.45">
+          {/* CONCENTRIC ARCHITECTURE RINGS (ILLUMINATED LAYERS) */}
+          <g>
             {/* Outer Ring: User Space Boundary */}
-            <circle cx="300" cy="210" r="165" fill="none" stroke="#2563EB" strokeWidth="1" strokeDasharray="6 6" />
-            <text x="300" y="52" fill="#94A3B8" fontSize="8.5" fontFamily="monospace" fontWeight="600" textAnchor="middle" letterSpacing="0.05em">USER SPACE (RING 3)</text>
+            <circle cx="300" cy="210" r="165" fill="none" stroke="#2563EB" strokeWidth="1" strokeDasharray="6 6" opacity="0.25">
+              <animate attributeName="opacity" values="0.25;0.6;0.25" dur="4.5s" repeatCount="indefinite" />
+            </circle>
+            <text x="300" y="52" fill="#94A3B8" fontSize="8" fontFamily="monospace" fontWeight="600" textAnchor="middle" letterSpacing="0.05em" opacity="0.5">USER SPACE</text>
 
             {/* Middle Ring: System Call Interface Boundary */}
-            <circle cx="300" cy="210" r="115" fill="none" stroke="#38BDF8" strokeWidth="1.2" strokeDasharray="4 4" />
-            <text x="300" y="103" fill="#38BDF8" fontSize="8" fontFamily="monospace" fontWeight="600" textAnchor="middle" letterSpacing="0.05em">SYSTEM CALL INTERFACE (POSIX)</text>
+            <circle cx="300" cy="210" r="115" fill="none" stroke="#38BDF8" strokeWidth="1.2" strokeDasharray="4 4" opacity="0.35">
+              <animate attributeName="opacity" values="0.35;0.7;0.35" dur="4.5s" begin="1.5s" repeatCount="indefinite" />
+            </circle>
+            <text x="300" y="103" fill="#38BDF8" fontSize="7.5" fontFamily="monospace" fontWeight="600" textAnchor="middle" letterSpacing="0.05em" opacity="0.6">SYSTEM CALL INTERFACE</text>
 
             {/* Inner Ring: Kernel Space Boundary */}
-            <circle cx="300" cy="210" r="62" fill="none" stroke="#00F2FE" strokeWidth="1.5" opacity="0.6" />
+            <circle cx="300" cy="210" r="64" fill="none" stroke="#00F2FE" strokeWidth="1.5" opacity="0.5">
+              <animate attributeName="opacity" values="0.5;0.9;0.5" dur="4.5s" begin="3s" repeatCount="indefinite" />
+            </circle>
           </g>
 
-          {/* KERNEL INCOMING SYS-CALL PULSE */}
-          <circle cx="300" cy="210" r="62" fill="none" stroke="#00F2FE" strokeWidth="2" opacity="0">
-            <animate attributeName="r" values="62;115;165" dur="4s" repeatCount="indefinite" />
-            <animate attributeName="opacity" values="0.8;0.3;0" dur="4s" repeatCount="indefinite" />
+          {/* MODULE CONCURRENT DATA CHANNELS (Soft Curved Lines with Pulse Particles) */}
+          <g stroke="#38BDF8" strokeWidth="1.5" opacity="0.25" fill="none">
+            <path d="M 300 210 Q 200 150, 135 100" />  {/* Kernel to CPU Cores */}
+            <path d="M 300 210 Q 200 270, 135 320" />  {/* Kernel to Scheduler */}
+            <path d="M 300 210 Q 400 150, 465 100" />  {/* Kernel to Memory */}
+            <path d="M 300 210 Q 400 270, 465 320" />  {/* Kernel to VFS */}
+          </g>
+
+          {/* DATA CHANNEL PULSES (Occasional, subtle data travel) */}
+          <circle r="2.5" fill="#38BDF8" filter="url(#os-glow-blue)">
+            <animateMotion path="M 300 210 Q 200 150, 135 100" dur="4s" repeatCount="indefinite" />
           </circle>
-
-          {/* MODULES CONNECTIVITY PATHS */}
-          <g stroke="#38BDF8" strokeWidth="1" opacity="0.3" strokeDasharray="3 3">
-            <line x1="300" y1="210" x2="110" y2="92" />   {/* Kernel to CPU Cores */}
-            <line x1="300" y1="210" x2="110" y2="337" />  {/* Kernel to CPU Scheduler */}
-            <line x1="300" y1="210" x2="490" y2="92" />   {/* Kernel to Memory Manager */}
-            <line x1="300" y1="210" x2="490" y2="337" />  {/* Kernel to VFS */}
-          </g>
+          <circle r="2.5" fill="#10B981" filter="url(#os-glow-green)">
+            <animateMotion path="M 300 210 Q 400 270, 465 320" dur="4.8s" begin="1s" repeatCount="indefinite" />
+          </circle>
 
           {/* 1. TOP-LEFT: CPU CORES */}
           <g>
-            <rect x="50" y="55" width="120" height="74" rx="8" fill="url(#os-card-bg)" stroke="#38BDF8" strokeWidth="1.2" />
-            <text x="60" y="70" fill="#FFFFFF" fontSize="9" fontFamily="sans-serif" fontWeight="bold">CPU CORES</text>
-            <text x="60" y="80" fill="#38BDF8" fontSize="7" fontFamily="monospace" opacity="0.8">x86_64 SMP</text>
+            <rect x="80" y="65" width="110" height="70" rx="6" fill="url(#os-card-bg)" stroke="#38BDF8" strokeWidth="1.2" />
+            <text x="90" y="81" fill="#FFFFFF" fontSize="8.5" fontFamily="sans-serif" fontWeight="bold">CPU CORES</text>
 
-            {/* Core 0 Load bar */}
-            <text x="60" y="96" fill="#94A3B8" fontSize="7.5" fontFamily="monospace">Core 0</text>
-            <rect x="92" y="91" width="68" height="6" rx="2" fill="#1E293B" />
-            <rect x="92" y="91" height="6" rx="2" fill="#38BDF8">
-              <animate attributeName="width" values="15;55;35;48;15" dur="4.2s" repeatCount="indefinite" />
-            </rect>
+            {/* Alternating Core Activity Indicators */}
+            <g transform="translate(90, 88)">
+              {/* Core 0 */}
+              <rect x="0" y="5" width="42" height="18" rx="3" fill="#1E293B" stroke="#38BDF8" strokeWidth="0.8">
+                <animate attributeName="stroke" values="#38BDF8;#1E293B;#38BDF8" dur="3s" repeatCount="indefinite" />
+              </rect>
+              <text x="21" y="16" fill="#94A3B8" fontSize="7" fontFamily="monospace" textAnchor="middle">CORE 0</text>
+              <circle cx="35" cy="14" r="2.5" fill="#38BDF8">
+                <animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite" />
+              </circle>
 
-            {/* Core 1 Load bar */}
-            <text x="60" y="112" fill="#94A3B8" fontSize="7.5" fontFamily="monospace">Core 1</text>
-            <rect x="92" y="107" width="68" height="6" rx="2" fill="#1E293B" />
-            <rect x="92" y="107" height="6" rx="2" fill="#10B981">
-              <animate attributeName="width" values="45;20;60;10;45" dur="3.8s" repeatCount="indefinite" />
-            </rect>
+              {/* Core 1 */}
+              <rect x="48" y="5" width="42" height="18" rx="3" fill="#1E293B" stroke="#10B981" strokeWidth="0.8">
+                <animate attributeName="stroke" values="#1E293B;#10B981;#1E293B" dur="3s" repeatCount="indefinite" />
+              </rect>
+              <text x="69" y="16" fill="#94A3B8" fontSize="7" fontFamily="monospace" textAnchor="middle">CORE 1</text>
+              <circle cx="83" cy="14" r="2.5" fill="#10B981">
+                <animate attributeName="opacity" values="1;0.3;1" dur="3s" repeatCount="indefinite" />
+              </circle>
+            </g>
           </g>
 
           {/* 2. BOTTOM-LEFT: CPU SCHEDULER */}
           <g>
-            <rect x="50" y="300" width="120" height="74" rx="8" fill="url(#os-card-bg)" stroke="#2563EB" strokeWidth="1.2" />
-            <text x="60" y="315" fill="#FFFFFF" fontSize="9" fontFamily="sans-serif" fontWeight="bold">CPU SCHEDULER</text>
-            <text x="60" y="325" fill="#2563EB" fontSize="7" fontFamily="monospace" opacity="0.8">CFS Active</text>
+            <rect x="80" y="285" width="110" height="70" rx="6" fill="url(#os-card-bg)" stroke="#38BDF8" strokeWidth="1.2" />
+            <text x="90" y="301" fill="#FFFFFF" fontSize="8.5" fontFamily="sans-serif" fontWeight="bold">SCHEDULER</text>
 
-            {/* Ready Queue Visualizer */}
-            <text x="60" y="342" fill="#94A3B8" fontSize="7" fontFamily="monospace">Ready Queue</text>
-            <g transform="translate(60, 348)">
-              {/* Sliding Task Block Queue */}
-              <rect x="0" y="0" width="12" height="12" rx="2" fill="#38BDF8" opacity="0.9">
-                <animate attributeName="x" values="0;20;40;0" dur="3.5s" repeatCount="indefinite" />
-              </rect>
-              <rect x="20" y="0" width="12" height="12" rx="2" fill="#00F2FE" opacity="0.9">
-                <animate attributeName="x" values="20;40;0;20" dur="3.5s" repeatCount="indefinite" />
-              </rect>
-              <rect x="40" y="0" width="12" height="12" rx="2" fill="#10B981" opacity="0.9">
-                <animate attributeName="x" values="40;0;20;40" dur="3.5s" repeatCount="indefinite" />
-              </rect>
+            {/* Ready to Running queue movement */}
+            <g transform="translate(90, 312)">
+              {/* Ready Area */}
+              <text x="0" y="8" fill="#64748B" fontSize="6.5" fontFamily="monospace">READY</text>
+              <rect x="0" y="12" width="40" height="16" rx="2.5" fill="#1E293B" stroke="#38BDF8" strokeWidth="0.5" />
+              
+              {/* Running Slot */}
+              <text x="52" y="8" fill="#64748B" fontSize="6.5" fontFamily="monospace">RUNNING</text>
+              <rect x="50" y="12" width="40" height="16" rx="2.5" fill="#1E293B" stroke="#10B981" strokeWidth="0.5" />
+
+              {/* Task queue sliding particle (Ready -> Running) */}
+              <circle r="3.5" fill="#00F2FE" filter="url(#os-glow-cyan)">
+                <animateMotion path="M 12 20 L 70 20 Z" dur="2.5s" repeatCount="indefinite" />
+              </circle>
             </g>
           </g>
 
           {/* 3. TOP-RIGHT: MEMORY MANAGER */}
           <g>
-            <rect x="430" y="55" width="120" height="74" rx="8" fill="url(#os-card-bg)" stroke="#38BDF8" strokeWidth="1.2" />
-            <text x="440" y="70" fill="#FFFFFF" fontSize="9" fontFamily="sans-serif" fontWeight="bold">MEMORY MANAGER</text>
-            <text x="440" y="80" fill="#38BDF8" fontSize="7" fontFamily="monospace" opacity="0.8">Virtual Paging</text>
+            <rect x="410" y="65" width="110" height="70" rx="6" fill="url(#os-card-bg)" stroke="#38BDF8" strokeWidth="1.2" />
+            <text x="420" y="81" fill="#FFFFFF" fontSize="8.5" fontFamily="sans-serif" fontWeight="bold">MEMORY</text>
 
-            {/* Memory Page Allocation Matrix */}
-            <g transform="translate(440, 90)">
-              {/* Row 0 */}
-              <rect x="0" y="0" width="14" height="10" rx="1.5" fill="#1E293B">
-                <animate attributeName="fill" values="#1E293B;#38BDF8;#1E293B" dur="3s" repeatCount="indefinite" />
+            {/* Page block state transitions: Alloc (Cyan) -> Active (Green) -> Release (Slate) */}
+            <g transform="translate(420, 92)">
+              {/* Page 0 */}
+              <rect x="0" y="4" width="14" height="10" rx="2" fill="#1E293B">
+                <animate attributeName="fill" values="#1E293B;#00F2FE;#10B981;#1E293B" dur="3.8s" repeatCount="indefinite" />
               </rect>
-              <rect x="18" y="0" width="14" height="10" rx="1.5" fill="#1E293B">
-                <animate attributeName="fill" values="#1E293B;#10B981;#1E293B" dur="2.4s" begin="0.8s" repeatCount="indefinite" />
+              {/* Page 1 */}
+              <rect x="18" y="4" width="14" height="10" rx="2" fill="#1E293B">
+                <animate attributeName="fill" values="#00F2FE;#10B981;#1E293B;#00F2FE" dur="3.2s" begin="0.6s" repeatCount="indefinite" />
               </rect>
-              <rect x="36" y="0" width="14" height="10" rx="1.5" fill="#1E293B">
-                <animate attributeName="fill" values="#1E293B;#00F2FE;#1E293B" dur="4.2s" begin="0.4s" repeatCount="indefinite" />
-              </rect>
-              <rect x="54" y="0" width="14" height="10" rx="1.5" fill="#38BDF8" />
-              <rect x="72" y="0" width="14" height="10" rx="1.5" fill="#1E293B">
-                <animate attributeName="fill" values="#1E293B;#38BDF8;#1E293B" dur="3.5s" begin="1.2s" repeatCount="indefinite" />
+              {/* Page 2 */}
+              <rect x="36" y="4" width="14" height="10" rx="2" fill="#10B981">
+                <animate attributeName="fill" values="#10B981;#1E293B;#00F2FE;#10B981" dur="3.5s" begin="1.2s" repeatCount="indefinite" />
               </rect>
 
-              {/* Row 1 */}
-              <rect x="0" y="14" width="14" height="10" rx="1.5" fill="#10B981" />
-              <rect x="18" y="14" width="14" height="10" rx="1.5" fill="#1E293B">
-                <animate attributeName="fill" values="#1E293B;#00F2FE;#1E293B" dur="3.1s" begin="0.2s" repeatCount="indefinite" />
+              {/* Page 3 */}
+              <rect x="0" y="18" width="14" height="10" rx="2" fill="#00F2FE">
+                <animate attributeName="fill" values="#00F2FE;#10B981;#1E293B;#00F2FE" dur="4.2s" begin="0.3s" repeatCount="indefinite" />
               </rect>
-              <rect x="36" y="14" width="14" height="10" rx="1.5" fill="#1E293B" />
-              <rect x="54" y="14" width="14" height="10" rx="1.5" fill="#1E293B">
-                <animate attributeName="fill" values="#1E293B;#10B981;#1E293B" dur="2.8s" begin="1.5s" repeatCount="indefinite" />
+              {/* Page 4 */}
+              <rect x="18" y="18" width="14" height="10" rx="2" fill="#1E293B">
+                <animate attributeName="fill" values="#1E293B;#00F2FE;#10B981;#1E293B" dur="3.6s" begin="1.8s" repeatCount="indefinite" />
               </rect>
-              <rect x="72" y="14" width="14" height="10" rx="1.5" fill="#00F2FE" />
+              {/* Page 5 */}
+              <rect x="36" y="18" width="14" height="10" rx="2" fill="#1E293B" />
             </g>
           </g>
 
           {/* 4. BOTTOM-RIGHT: VFS / INODES */}
           <g>
-            <rect x="430" y="300" width="120" height="74" rx="8" fill="url(#os-card-bg)" stroke="#2563EB" strokeWidth="1.2" />
-            <text x="440" y="315" fill="#FFFFFF" fontSize="9" fontFamily="sans-serif" fontWeight="bold">VFS / INODES</text>
-            <text x="440" y="325" fill="#2563EB" fontSize="7" fontFamily="monospace" opacity="0.8">Ext4 / sysfs</text>
+            <rect x="410" y="285" width="110" height="70" rx="6" fill="url(#os-card-bg)" stroke="#38BDF8" strokeWidth="1.2" />
+            <text x="420" y="301" fill="#FFFFFF" fontSize="8.5" fontFamily="sans-serif" fontWeight="bold">VFS / INODES</text>
 
-            {/* Syscall operations activity indicator */}
-            <g transform="translate(440, 338)">
-              <text x="0" y="8" fill="#94A3B8" fontSize="7.5" fontFamily="monospace">open()</text>
-              <circle cx="50" cy="5" r="3" fill="#1E293B">
-                <animate attributeName="fill" values="#1E293B;#38BDF8;#1E293B" dur="1.8s" repeatCount="indefinite" />
+            {/* Alternating Highlights of active syscalls */}
+            <g transform="translate(420, 311)">
+              <text x="0" y="8" fill="#64748B" fontSize="7.5" fontFamily="monospace">open()</text>
+              <circle cx="48" cy="5" r="2.5" fill="#1E293B">
+                <animate attributeName="fill" values="#1E293B;#38BDF8;#1E293B" dur="3.6s" repeatCount="indefinite" />
               </circle>
 
-              <text x="0" y="21" fill="#94A3B8" fontSize="7.5" fontFamily="monospace">read()</text>
-              <circle cx="50" cy="18" r="3" fill="#1E293B">
-                <animate attributeName="fill" values="#1E293B;#10B981;#1E293B" dur="2.2s" begin="0.4s" repeatCount="indefinite" />
+              <text x="0" y="20" fill="#64748B" fontSize="7.5" fontFamily="monospace">read()</text>
+              <circle cx="48" cy="17" r="2.5" fill="#1E293B">
+                <animate attributeName="fill" values="#1E293B;#10B981;#1E293B" dur="3.6s" begin="1.2s" repeatCount="indefinite" />
               </circle>
 
-              <text x="0" y="34" fill="#94A3B8" fontSize="7.5" fontFamily="monospace">write()</text>
-              <circle cx="50" cy="31" r="3" fill="#1E293B">
-                <animate attributeName="fill" values="#1E293B;#00F2FE;#1E293B" dur="2.6s" begin="0.8s" repeatCount="indefinite" />
+              <text x="0" y="32" fill="#64748B" fontSize="7.5" fontFamily="monospace">write()</text>
+              <circle cx="48" cy="29" r="2.5" fill="#1E293B">
+                <animate attributeName="fill" values="#1E293B;#00F2FE;#1E293B" dur="3.6s" begin="2.4s" repeatCount="indefinite" />
               </circle>
             </g>
           </g>
 
-          {/* 5. CENTER: KERNEL SPACIAL CORE (Center X=300, Center Y=210, Area = 40%) */}
+          {/* 5. CENTER: STRENGTHENED KERNEL SPACE CORE (15-20% Larger) */}
           <g>
-            <circle cx="300" cy="210" r="54" fill="#0F172A" stroke="#2563EB" strokeWidth="2.2" filter="url(#os-glow-blue)" />
+            {/* Outer Slow Pulse/Heartbeat Ring */}
+            <circle cx="300" cy="210" r="74" fill="none" stroke="#2563EB" strokeWidth="1.2" opacity="0.3">
+              <animate attributeName="r" values="70;78;70" dur="3.2s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0.1;0.4;0.1" dur="3.2s" repeatCount="indefinite" />
+            </circle>
 
-            {/* Rotating Kernel Engine Ring */}
-            <circle cx="300" cy="210" r="45" fill="none" stroke="#00F2FE" strokeWidth="1.2" strokeDasharray="5 5" opacity="0.7">
+            {/* Main Kernel Boundary (r=64px) */}
+            <circle cx="300" cy="210" r="64" fill="#0F172A" stroke="#2563EB" strokeWidth="2.2" filter="url(#os-glow-blue)">
+              <animate attributeName="strokeWidth" values="2.2;3;2.2" dur="3.2s" repeatCount="indefinite" />
+            </circle>
+
+            {/* Rotating Inner Ring */}
+            <circle cx="300" cy="210" r="54" fill="none" stroke="#00F2FE" strokeWidth="1.2" strokeDasharray="4 4" opacity="0.7">
               <animateTransform
                 attributeName="transform"
                 type="rotate"
                 from="0 300 210"
                 to="360 300 210"
-                dur="15s"
+                dur="16s"
                 repeatCount="indefinite"
               />
             </circle>
 
-            {/* Central Context-Switch Activity Ring */}
-            <circle cx="300" cy="210" r="34" fill="none" stroke="#38BDF8" strokeWidth="1" strokeDasharray="3 3" opacity="0.5">
-              <animateTransform
-                attributeName="transform"
-                type="rotate"
-                from="360 300 210"
-                to="0 300 210"
-                dur="8s"
-                repeatCount="indefinite"
-              />
-            </circle>
+            {/* Heartbeat pulse inner ring */}
+            <circle cx="300" cy="210" r="42" fill="none" stroke="#38BDF8" strokeWidth="1" strokeDasharray="3 3" opacity="0.4" />
 
-            {/* Dynamic Center Pulse */}
-            <circle cx="300" cy="210" r="4" fill="none" stroke="#00F2FE" strokeWidth="1.5">
-              <animate attributeName="r" values="4;15;4" dur="3s" repeatCount="indefinite" />
-              <animate attributeName="opacity" values="0.8;0;0.8" dur="3s" repeatCount="indefinite" />
+            {/* Dynamic Core Indicator */}
+            <circle cx="300" cy="210" r="4.5" fill="none" stroke="#00F2FE" strokeWidth="1.5">
+              <animate attributeName="r" values="4.5;14;4.5" dur="3.2s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0.8;0;0.8" dur="3.2s" repeatCount="indefinite" />
             </circle>
 
             {/* Embedded Kernel Label */}
@@ -1704,39 +1714,38 @@ function renderBlueprint(slug: string) {
             <text x="300" y="218" fill="#00F2FE" fontSize="8" fontFamily="monospace" fontWeight="600" textAnchor="middle" opacity="0.85">Ring 0 Core</text>
           </g>
 
-          {/* PROCESS LIFECYCLE PATH TRAVERSALS (User Space -> Syscall -> Kernel -> Scheduler -> CPU) */}
-          {/* Path: Start at Top (User space X=300, Y=35) -> Syscall (X=300, Y=103) -> Kernel (X=300, Y=210) -> Scheduler (X=110, Y=300) -> CPU (X=110, Y=129) */}
+          {/* PROCESS FLOW TRAVERSAL (User Space -> Syscall -> Kernel -> Scheduler -> CPU -> User Space Loop) */}
           
           {/* P1 Process Token (Cyan) */}
           <g>
             <circle r="6" fill="#0F172A" stroke="#00F2FE" strokeWidth="1.2" filter="url(#os-glow-cyan)">
-              <animateMotion path="M 300 35 L 300 103 L 300 210 L 110 300 L 110 129" dur="5s" repeatCount="indefinite" />
+              <animateMotion path="M 300 35 C 300 80, 300 120, 300 210 C 220 260, 160 280, 135 320 C 135 250, 135 170, 135 100 C 135 60, 200 35, 300 35" dur="6.2s" repeatCount="indefinite" />
             </circle>
-            <text fill="#00F2FE" fontSize="6.5" fontFamily="monospace" fontWeight="bold" textAnchor="middle" y="2">
+            <text fill="#00F2FE" fontSize="6.5" fontFamily="monospace" fontWeight="bold" textAnchor="middle" y="2.5">
               P1
-              <animateMotion path="M 300 35 L 300 103 L 300 210 L 110 300 L 110 129" dur="5s" repeatCount="indefinite" />
+              <animateMotion path="M 300 35 C 300 80, 300 120, 300 210 C 220 260, 160 280, 135 320 C 135 250, 135 170, 135 100 C 135 60, 200 35, 300 35" dur="6.2s" repeatCount="indefinite" />
             </text>
           </g>
 
           {/* P2 Process Token (Emerald Green) */}
           <g>
             <circle r="6" fill="#0F172A" stroke="#10B981" strokeWidth="1.2" filter="url(#os-glow-green)">
-              <animateMotion path="M 300 35 L 300 103 L 300 210 L 110 300 L 110 129" dur="5s" begin="1.6s" repeatCount="indefinite" />
+              <animateMotion path="M 300 35 C 300 80, 300 120, 300 210 C 220 260, 160 280, 135 320 C 135 250, 135 170, 135 100 C 135 60, 200 35, 300 35" dur="6.2s" begin="2.1s" repeatCount="indefinite" />
             </circle>
-            <text fill="#34D399" fontSize="6.5" fontFamily="monospace" fontWeight="bold" textAnchor="middle" y="2">
+            <text fill="#34D399" fontSize="6.5" fontFamily="monospace" fontWeight="bold" textAnchor="middle" y="2.5">
               P2
-              <animateMotion path="M 300 35 L 300 103 L 300 210 L 110 300 L 110 129" dur="5s" begin="1.6s" repeatCount="indefinite" />
+              <animateMotion path="M 300 35 C 300 80, 300 120, 300 210 C 220 260, 160 280, 135 320 C 135 250, 135 170, 135 100 C 135 60, 200 35, 300 35" dur="6.2s" begin="2.1s" repeatCount="indefinite" />
             </text>
           </g>
 
           {/* P3 Process Token (Sky Blue) */}
           <g>
             <circle r="6" fill="#0F172A" stroke="#38BDF8" strokeWidth="1.2" filter="url(#os-glow-blue)">
-              <animateMotion path="M 300 35 L 300 103 L 300 210 L 110 300 L 110 129" dur="5s" begin="3.2s" repeatCount="indefinite" />
+              <animateMotion path="M 300 35 C 300 80, 300 120, 300 210 C 220 260, 160 280, 135 320 C 135 250, 135 170, 135 100 C 135 60, 200 35, 300 35" dur="6.2s" begin="4.2s" repeatCount="indefinite" />
             </circle>
-            <text fill="#38BDF8" fontSize="6.5" fontFamily="monospace" fontWeight="bold" textAnchor="middle" y="2">
+            <text fill="#38BDF8" fontSize="6.5" fontFamily="monospace" fontWeight="bold" textAnchor="middle" y="2.5">
               P3
-              <animateMotion path="M 300 35 L 300 103 L 300 210 L 110 300 L 110 129" dur="5s" begin="3.2s" repeatCount="indefinite" />
+              <animateMotion path="M 300 35 C 300 80, 300 120, 300 210 C 220 260, 160 280, 135 320 C 135 250, 135 170, 135 100 C 135 60, 200 35, 300 35" dur="6.2s" begin="4.2s" repeatCount="indefinite" />
             </text>
           </g>
         </svg>
