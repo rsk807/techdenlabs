@@ -410,72 +410,221 @@ function renderBlueprint(slug: string) {
         </svg>
       );
 
-    // 3. Cyber Security: Enterprise SOC Defense Architecture (Shield, SIEM, Threat Radar, Telemetry)
+    // 3. Cyber Security: Enterprise 24/7 SOC Operations Architecture (Multi-Layer Shield, SIEM, EDR, Firewall, VAPT)
     case "cyber-security":
     case "cybersec":
     case "security":
       return (
-        <svg viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full max-h-[440px] object-contain">
-          {/* Concentric SOC Radar Sweep Rings */}
-          <circle cx="300" cy="250" r="190" stroke="#2563EB" strokeWidth="1" strokeDasharray="6 8" opacity="0.3" />
-          <circle cx="300" cy="250" r="130" stroke="#38BDF8" strokeWidth="1" strokeDasharray="4 6" opacity="0.4" />
-          <line x1="300" y1="60" x2="300" y2="440" stroke="#2563EB" strokeWidth="1" strokeDasharray="4 4" opacity="0.3" />
-          <line x1="110" y1="250" x2="490" y2="250" stroke="#2563EB" strokeWidth="1" strokeDasharray="4 4" opacity="0.3" />
+        <svg viewBox="0 0 600 460" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full max-h-[440px] object-contain drop-shadow-[0_0_25px_rgba(0,242,254,0.25)]">
+          <defs>
+            {/* High-Contrast Cyber Glow Filters */}
+            <filter id="soc-glow-cyan" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <filter id="soc-glow-blue" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
 
-          {/* Central Enterprise Shield Geometry */}
-          <motion.g animate={{ scale: [1, 1.015, 1] }} transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}>
+            {/* Glassmorphic Cyber Gradients */}
+            <linearGradient id="shield-outer-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#0B132B" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#060913" stopOpacity="0.98" />
+            </linearGradient>
+            <linearGradient id="shield-mid-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#1E293B" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#0F172A" stopOpacity="0.95" />
+            </linearGradient>
+            <linearGradient id="soc-card-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#1E293B" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#0F172A" stopOpacity="0.98" />
+            </linearGradient>
+
+            {/* Hexagonal Mesh Background Pattern */}
+            <pattern id="soc-hex-grid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 12 0 L 24 6 L 24 18 L 12 24 L 0 18 L 0 6 Z" fill="none" stroke="#38BDF8" strokeWidth="0.8" opacity="0.08" />
+            </pattern>
+          </defs>
+
+          {/* Dotted Infrastructure & Hex Pattern Background */}
+          <rect width="600" height="460" fill="url(#soc-hex-grid)" rx="20" opacity="0.8" />
+
+          {/* Ambient Radial Spotlight */}
+          <circle cx="300" cy="240" r="210" fill="#00F2FE" opacity="0.06" filter="blur(65px)" />
+
+          {/* Concentric SOC Radar Sweep Rings */}
+          <circle cx="300" cy="240" r="195" stroke="#2563EB" strokeWidth="1" strokeDasharray="6 8" opacity="0.3" />
+          <circle cx="300" cy="240" r="135" stroke="#00F2FE" strokeWidth="1" strokeDasharray="4 6" opacity="0.35" />
+          <circle cx="300" cy="240" r="75" stroke="#38BDF8" strokeWidth="1" strokeDasharray="3 4" opacity="0.4" />
+          
+          {/* Radar Sweep Rotating Line */}
+          <g>
+            <line x1="300" y1="240" x2="495" y2="240" stroke="#00F2FE" strokeWidth="1.5" opacity="0.5">
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                from="0 300 240"
+                to="360 300 240"
+                dur="12s"
+                repeatCount="indefinite"
+              />
+            </line>
+          </g>
+
+          {/* Crosshair Telemetry Grid Axes */}
+          <line x1="300" y1="45" x2="300" y2="435" stroke="#38BDF8" strokeWidth="1" strokeDasharray="4 4" opacity="0.25" />
+          <line x1="105" y1="240" x2="495" y2="240" stroke="#38BDF8" strokeWidth="1" strokeDasharray="4 4" opacity="0.25" />
+
+          {/* High-Visibility Connecting Telemetry Paths (Cards to Shield) */}
+          {/* Top-Left: SIEM -> Shield */}
+          <path d="M 215 145 L 250 170" stroke="#00F2FE" strokeWidth="2.5" filter="url(#soc-glow-cyan)" />
+          {/* Top-Right: EDR -> Shield */}
+          <path d="M 385 145 L 350 170" stroke="#00F2FE" strokeWidth="2.5" filter="url(#soc-glow-cyan)" />
+          {/* Bottom-Left: Firewall -> Shield */}
+          <path d="M 215 355 L 250 310" stroke="#38BDF8" strokeWidth="2.5" filter="url(#soc-glow-blue)" />
+          {/* Bottom-Right: VAPT -> Shield */}
+          <path d="M 385 355 L 350 310" stroke="#38BDF8" strokeWidth="2.5" filter="url(#soc-glow-blue)" />
+
+          {/* Animated Security Telemetry Packets Flowing to Shield */}
+          <circle r="3.5" fill="#00F2FE" filter="url(#soc-glow-cyan)">
+            <animateMotion path="M 215 145 L 250 170" dur="1.5s" repeatCount="indefinite" />
+          </circle>
+          <circle r="3.5" fill="#00F2FE" filter="url(#soc-glow-cyan)">
+            <animateMotion path="M 385 145 L 350 170" dur="1.5s" repeatCount="indefinite" begin="0.4s" />
+          </circle>
+          <circle r="3.5" fill="#38BDF8" filter="url(#soc-glow-blue)">
+            <animateMotion path="M 215 355 L 250 310" dur="1.5s" repeatCount="indefinite" begin="0.8s" />
+          </circle>
+          <circle r="3.5" fill="#38BDF8" filter="url(#soc-glow-blue)">
+            <animateMotion path="M 385 355 L 350 310" dur="1.5s" repeatCount="indefinite" begin="0.2s" />
+          </circle>
+
+          {/* Multi-Layered Central SOC Shield Core */}
+          <g>
+            {/* Outer Shield: Perimeter Defense */}
             <polygon
-              points="300,105 410,160 410,290 300,380 190,290 190,160"
-              fill="#0F172A"
-              fillOpacity="0.85"
-              stroke="#2563EB"
+              points="300,100 405,152 405,275 300,365 195,275 195,152"
+              fill="url(#shield-outer-grad)"
+              stroke="#00F2FE"
               strokeWidth="2.5"
+              filter="url(#soc-glow-cyan)"
             />
+
+            {/* Pulsing Outer Shield Border Accent */}
             <polygon
-              points="300,135 385,178 385,275 300,345 215,275 215,178"
-              fill="#1E293B"
-              fillOpacity="0.6"
+              points="300,100 405,152 405,275 300,365 195,275 195,152"
+              fill="none"
+              stroke="#60A5FA"
+              strokeWidth="1"
+              opacity="0.8"
+            >
+              <animate attributeName="stroke-opacity" values="0.4;1;0.4" dur="3s" repeatCount="indefinite" />
+            </polygon>
+
+            {/* Middle Shield: Operations Layer */}
+            <polygon
+              points="300,126 380,165 380,260 300,335 220,260 220,165"
+              fill="url(#shield-mid-grad)"
               stroke="#38BDF8"
+              strokeWidth="1.8"
+            />
+
+            {/* Inner Core: Protected Assets Layer */}
+            <polygon
+              points="300,150 355,178 355,248 300,305 245,248 245,178"
+              fill="#0F172A"
+              stroke="#2563EB"
               strokeWidth="1.5"
             />
-            {/* Core Lock Symbol */}
-            <rect x="286" y="235" width="28" height="22" rx="4" fill="#0F172A" stroke="#38BDF8" strokeWidth="1.5" />
-            <path d="M 292 235 V 224 A 8 8 0 0 1 308 224 V 235" stroke="#38BDF8" strokeWidth="2" fill="none" />
-            <circle cx="300" cy="245" r="2.5" fill="#38BDF8" />
-          </motion.g>
 
-          {/* SOC SIEM Telemetry Dashboard Nodes */}
-          <g>
-            <rect x="100" y="130" width="80" height="46" rx="6" fill="#0F172A" stroke="#38BDF8" strokeWidth="1.2" />
-            <text x="110" y="148" fill="#38BDF8" fontSize="9" fontWeight="bold">SIEM / Splunk</text>
-            <line x1="110" y1="158" x2="160" y2="158" stroke="#2563EB" strokeWidth="2" />
-            <line x1="110" y1="165" x2="145" y2="165" stroke="#38BDF8" strokeWidth="2" />
-            <line x1="180" y1="153" x2="230" y2="185" stroke="#38BDF8" strokeWidth="1" strokeDasharray="3 3" />
+            {/* Core Cybersecurity Symbol: Shield + Digital Keylock */}
+            <g>
+              {/* Lock Shackle */}
+              <path d="M 292 230 V 218 C 292 213, 308 213, 308 218 V 230" stroke="#00F2FE" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+              {/* Lock Body */}
+              <rect x="285" y="230" width="30" height="24" rx="5" fill="#1E293B" stroke="#00F2FE" strokeWidth="2" filter="url(#soc-glow-cyan)" />
+              {/* Keyhole Node */}
+              <circle cx="300" cy="240" r="3" fill="#00F2FE" />
+              <line x1="300" y1="242" x2="300" y2="248" stroke="#00F2FE" strokeWidth="2" />
+            </g>
+
+            {/* Shield Core Breathing Glow Pulse */}
+            <circle cx="300" cy="240" r="42" fill="#00F2FE" opacity="0.08" filter="blur(15px)">
+              <animate attributeName="r" values="36;48;36" dur="3.5s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0.05;0.18;0.05" dur="3.5s" repeatCount="indefinite" />
+            </circle>
+
+            {/* Defense Status Callout Badge */}
+            <rect x="230" y="380" width="140" height="22" rx="6" fill="#0F172A" stroke="#10B981" strokeWidth="1" opacity="0.9" />
+            <circle cx="242" cy="391" r="3.5" fill="#10B981" />
+            <text x="252" y="395" fill="#FFFFFF" fontSize="9" fontFamily="sans-serif" fontWeight="bold" letterSpacing="0.06em">
+              24/7 SOC PROTECTED
+            </text>
           </g>
 
-          {/* Threat Hunting / EDR Node */}
+          {/* Module 1: SIEM / Splunk (Top Left) */}
           <g>
-            <rect x="420" y="130" width="85" height="46" rx="6" fill="#0F172A" stroke="#38BDF8" strokeWidth="1.2" />
-            <text x="430" y="148" fill="#38BDF8" fontSize="9" fontWeight="bold">EDR / Telemetry</text>
-            <circle cx="440" cy="162" r="3" fill="#10B981" />
-            <text x="448" y="165" fill="#94A3B8" fontSize="8">Active</text>
-            <line x1="420" y1="153" x2="370" y2="185" stroke="#38BDF8" strokeWidth="1" strokeDasharray="3 3" />
+            <rect x="90" y="110" width="125" height="70" rx="12" fill="url(#soc-card-bg)" stroke="#00F2FE" strokeWidth="1.8" filter="url(#soc-glow-cyan)" />
+            {/* SIEM Analytics Bar Chart Icon */}
+            <rect x="102" y="125" width="4" height="12" rx="1" fill="#00F2FE" />
+            <rect x="108" y="121" width="4" height="16" rx="1" fill="#38BDF8" />
+            <rect x="114" y="129" width="4" height="8" rx="1" fill="#60A5FA" />
+            <text x="126" y="132" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="bold">SIEM / Splunk</text>
+            <text x="126" y="145" fill="#00F2FE" fontSize="8" fontFamily="monospace">Log Correlation</text>
+            {/* Animated Log Stream Lines */}
+            <line x1="102" y1="158" x2="160" y2="158" stroke="#38BDF8" strokeWidth="2" strokeDasharray="6 4">
+              <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="2s" repeatCount="indefinite" />
+            </line>
+            <circle cx="203" cy="120" r="3" fill="#10B981" />
           </g>
 
-          {/* Firewall / Network Perimeter */}
+          {/* Module 2: EDR / Telemetry (Top Right) */}
           <g>
-            <rect x="100" y="325" width="80" height="44" rx="6" fill="#0F172A" stroke="#2563EB" strokeWidth="1.2" />
-            <text x="110" y="343" fill="#FFFFFF" fontSize="9" fontWeight="bold">Firewall IDS</text>
-            <text x="110" y="357" fill="#94A3B8" fontSize="8" fontFamily="monospace">Blocked: 99.8%</text>
-            <line x1="180" y1="347" x2="230" y2="310" stroke="#2563EB" strokeWidth="1" strokeDasharray="3 3" />
+            <rect x="385" y="110" width="125" height="70" rx="12" fill="url(#soc-card-bg)" stroke="#00F2FE" strokeWidth="1.8" filter="url(#soc-glow-cyan)" />
+            {/* EDR Endpoint Radar Icon */}
+            <circle cx="402" cy="130" r="9" fill="none" stroke="#00F2FE" strokeWidth="1.2" />
+            <circle cx="402" cy="130" r="4" fill="#00F2FE" />
+            <text x="418" y="132" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="bold">EDR / Telemetry</text>
+            <text x="418" y="145" fill="#38BDF8" fontSize="8" fontFamily="monospace">Active Monitoring</text>
+            <rect x="418" y="153" width="76" height="14" rx="4" fill="#10B981" fillOpacity="0.15" stroke="#10B981" strokeWidth="0.8" />
+            <text x="456" y="163" fill="#34D399" fontSize="8" fontFamily="sans-serif" fontWeight="bold" textAnchor="middle">1,420 Endpoints</text>
+            <circle cx="498" cy="120" r="3" fill="#10B981" />
           </g>
 
-          {/* Vulnerability Scanning Node */}
+          {/* Module 3: Firewall & IDS (Bottom Left) */}
           <g>
-            <rect x="420" y="325" width="85" height="44" rx="6" fill="#0F172A" stroke="#2563EB" strokeWidth="1.2" />
-            <text x="430" y="343" fill="#FFFFFF" fontSize="9" fontWeight="bold">VAPT Scanning</text>
-            <text x="430" y="357" fill="#94A3B8" fontSize="8" fontFamily="monospace">CVE-2026-OK</text>
-            <line x1="420" y1="347" x2="370" y2="310" stroke="#2563EB" strokeWidth="1" strokeDasharray="3 3" />
+            <rect x="90" y="320" width="125" height="70" rx="12" fill="url(#soc-card-bg)" stroke="#38BDF8" strokeWidth="1.8" filter="url(#soc-glow-blue)" />
+            {/* Firewall Wall Icon */}
+            <rect x="102" y="333" width="16" height="14" rx="2" fill="none" stroke="#38BDF8" strokeWidth="1.2" />
+            <line x1="102" y1="340" x2="118" y2="340" stroke="#38BDF8" strokeWidth="1" />
+            <line x1="110" y1="333" x2="110" y2="340" stroke="#38BDF8" strokeWidth="1" />
+            <text x="126" y="342" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="bold">Firewall / IDS</text>
+            <text x="126" y="355" fill="#38BDF8" fontSize="8" fontFamily="monospace">Packet Filtering</text>
+            {/* Threat Mitigation Status */}
+            <rect x="102" y="363" width="100" height="14" rx="4" fill="#0F172A" stroke="#38BDF8" strokeWidth="0.8" />
+            <text x="152" y="373" fill="#FFFFFF" fontSize="8" fontFamily="monospace" textAnchor="middle">Blocked: <tspan fill="#34D399" fontWeight="bold">99.9%</tspan></text>
+            <circle cx="203" cy="330" r="3" fill="#10B981" />
+          </g>
+
+          {/* Module 4: VAPT & Scanning (Bottom Right) */}
+          <g>
+            <rect x="385" y="320" width="125" height="70" rx="12" fill="url(#soc-card-bg)" stroke="#38BDF8" strokeWidth="1.8" filter="url(#soc-glow-blue)" />
+            {/* VAPT Target Reticle Icon */}
+            <circle cx="402" cy="340" r="8" fill="none" stroke="#00F2FE" strokeWidth="1.2" />
+            <line x1="402" y1="329" x2="402" y2="351" stroke="#00F2FE" strokeWidth="1" />
+            <line x1="391" y1="340" x2="413" y2="340" stroke="#00F2FE" strokeWidth="1" />
+            <text x="418" y="342" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="bold">VAPT Scanning</text>
+            <text x="418" y="355" fill="#38BDF8" fontSize="8" fontFamily="monospace">Risk Assessment</text>
+            <rect x="418" y="363" width="78" height="14" rx="4" fill="#0F172A" stroke="#38BDF8" strokeWidth="0.8" />
+            <text x="457" y="373" fill="#34D399" fontSize="8" fontFamily="monospace" textAnchor="middle">Zero Exploits</text>
+            <circle cx="498" cy="330" r="3" fill="#10B981" />
           </g>
         </svg>
       );
