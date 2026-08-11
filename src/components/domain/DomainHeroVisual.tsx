@@ -229,15 +229,22 @@ function renderBlueprint(slug: string) {
           {/* Ambient Background Radial Spotlight */}
           <circle cx="300" cy="240" r="220" fill="#06B6D4" opacity="0.05" filter="blur(65px)" />
 
-          {/* 100% Perfectly Vertical Connectors (Clean Dashed Channels) */}
-          {/* Git SCM (Center x=137.5, y=98) -> Code Stage */}
-          <path d="M 137.5 98 V 150" stroke="#38BDF8" strokeWidth="1.8" strokeDasharray="4 4" opacity="0.75" />
-          {/* Docker (Center x=300, y=98) -> Center Loop Intersection (Perfectly Vertical) */}
-          <path d="M 300 98 V 160" stroke="#38BDF8" strokeWidth="1.8" strokeDasharray="4 4" opacity="0.75" />
-          {/* Kubernetes (Center x=462.5, y=98) -> Deploy Stage */}
-          <path d="M 462.5 98 V 150" stroke="#38BDF8" strokeWidth="1.8" strokeDasharray="4 4" opacity="0.75" />
-          {/* Telemetry (Center x=300, y=362) -> Center Loop Intersection (Perfectly Vertical) */}
-          <path d="M 300 362 V 320" stroke="#38BDF8" strokeWidth="1.8" strokeDasharray="4 4" opacity="0.75" />
+          {/* 100% Perfectly Vertical Connectors with Target Terminal Dots */}
+          {/* Git SCM (Center x=137.5, y=98) -> Code Loop Point (137.5, 160) */}
+          <path d="M 137.5 98 V 160" stroke="#38BDF8" strokeWidth="1.8" strokeDasharray="4 4" opacity="0.75" />
+          <circle cx="137.5" cy="160" r="3" fill="#00F2FE" filter="url(#glow-cyan)" />
+
+          {/* Docker (Center x=300, y=98) -> Top Crossover Intersection Point (300, 175) */}
+          <path d="M 300 98 V 175" stroke="#38BDF8" strokeWidth="1.8" strokeDasharray="4 4" opacity="0.75" />
+          <circle cx="300" cy="175" r="3" fill="#00F2FE" filter="url(#glow-cyan)" />
+
+          {/* Kubernetes (Center x=462.5, y=98) -> Deploy Loop Point (462.5, 160) */}
+          <path d="M 462.5 98 V 160" stroke="#38BDF8" strokeWidth="1.8" strokeDasharray="4 4" opacity="0.75" />
+          <circle cx="462.5" cy="160" r="3" fill="#00F2FE" filter="url(#glow-cyan)" />
+
+          {/* Telemetry (Center x=300, y=362) -> Bottom Crossover Intersection Point (300, 305) */}
+          <path d="M 300 362 V 305" stroke="#38BDF8" strokeWidth="1.8" strokeDasharray="4 4" opacity="0.75" />
+          <circle cx="300" cy="305" r="3" fill="#00F2FE" filter="url(#glow-cyan)" />
 
           {/* 1. Engineered Base Channel Track */}
           <path
@@ -272,39 +279,22 @@ function renderBlueprint(slug: string) {
             <animate attributeName="stroke-dashoffset" from="0" to="-128" dur="6s" repeatCount="indefinite" />
           </path>
 
-          {/* Precision 8-Stage DevOps Lifecycle Labels Along Infinity Path */}
+          {/* Precision 8-Stage DevOps Lifecycle Labels Following Infinity Curve Path */}
           <g opacity="1.0">
             {/* Left Loop: Development Phase */}
-            <text x="115" y="245" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="end">PLAN</text>
-            <text x="165" y="155" fill="#38BDF8" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="end">CODE</text>
-            <text x="250" y="170" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="end">BUILD</text>
-            <text x="250" y="310" fill="#38BDF8" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="end">TEST</text>
+            <text x="82" y="244" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="end">PLAN</text>
+            <text x="120" y="165" fill="#38BDF8" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="end">CODE</text>
+            <text x="235" y="152" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="end">BUILD</text>
+            <text x="235" y="335" fill="#38BDF8" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="end">TEST</text>
 
-            {/* Center Intersection: Release Stage */}
-            <text x="300" y="180" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.1em" textAnchor="middle">RELEASE</text>
+            {/* Center Intersection: Release Stage (Directly at Gear Intersection) */}
+            <text x="300" y="195" fill="#FFFFFF" fontSize="11.5" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.1em" textAnchor="middle">RELEASE</text>
 
             {/* Right Loop: Operations Phase */}
-            <text x="435" y="155" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="start">DEPLOY</text>
-            <text x="485" y="245" fill="#38BDF8" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="start">OPERATE</text>
-            <text x="435" y="325" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="start">MONITOR</text>
+            <text x="365" y="152" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="start">DEPLOY</text>
+            <text x="518" y="244" fill="#38BDF8" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="start">OPERATE</text>
+            <text x="480" y="325" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="start">MONITOR</text>
           </g>
-
-          {/* 2 Moving Flow Particles (Particle A: Dev Flow, Particle B: Ops Flow) */}
-          <circle cx="0" cy="0" r="4.5" fill="#00F2FE" filter="url(#glow-cyan)">
-            <animateMotion
-              path="M 180 240 C 180 160, 260 160, 300 240 C 340 320, 420 320, 420 240 C 420 160, 340 160, 300 240 C 260 320, 180 320, 180 240 Z"
-              dur="5s"
-              repeatCount="indefinite"
-            />
-          </circle>
-          <circle cx="0" cy="0" r="4.5" fill="#38BDF8" filter="url(#glow-cyan)">
-            <animateMotion
-              path="M 180 240 C 180 160, 260 160, 300 240 C 340 320, 420 320, 420 240 C 420 160, 340 160, 300 240 C 260 320, 180 320, 180 240 Z"
-              dur="5s"
-              begin="2.5s"
-              repeatCount="indefinite"
-            />
-          </circle>
 
           {/* Perfectly Aligned Ecosystem Tool Cards (Y-Level = 40) */}
 
@@ -353,22 +343,41 @@ function renderBlueprint(slug: string) {
             <text x="277.5" y="402" fill="#38BDF8" fontSize="8" fontFamily="monospace">Metrics &amp; Logs</text>
           </g>
 
-          {/* Clean Central Orchestration Point */}
+          {/* Clean Central Orchestration Point with Moving Gear Icon */}
           <g>
-            {/* Outer Radiating Pulse Ring */}
+            {/* Outer Soft Pulse Ring */}
             <circle cx="300" cy="240" r="32" fill="none" stroke="#00F2FE" strokeWidth="1" opacity="0.5">
-              <animate attributeName="r" values="24;42;24" dur="4s" repeatCount="indefinite" />
+              <animate attributeName="r" values="24;40;24" dur="4s" repeatCount="indefinite" />
               <animate attributeName="opacity" values="0.7;0;0.7" dur="4s" repeatCount="indefinite" />
             </circle>
 
             {/* Primary Glass Base Ring */}
             <circle cx="300" cy="240" r="24" fill="#0F172A" stroke="#38BDF8" strokeWidth="2" filter="url(#glow-hub)" />
 
-            {/* Primary Glowing Center Core */}
-            <circle cx="300" cy="240" r="9" fill="url(#hub-grad)" filter="url(#glow-cyan)">
-              <animate attributeName="r" values="7;10;7" dur="2.5s" repeatCount="indefinite" />
-            </circle>
-            <circle cx="300" cy="240" r="3" fill="#FFFFFF" />
+            {/* Moving Gear Icon at Center Hub */}
+            <g transform="translate(300, 240)">
+              <g>
+                <animateTransform
+                  attributeName="transform"
+                  type="rotate"
+                  from="0"
+                  to="360"
+                  dur="10s"
+                  repeatCount="indefinite"
+                />
+                {/* 8 Precision Gear Teeth */}
+                <path
+                  d="M -2.5 -14 H 2.5 V -11 H -2.5 Z M -2.5 11 H 2.5 V 14 H -2.5 Z M -14 -2.5 V 2.5 H -11 V -2.5 Z M 11 -2.5 V 2.5 H 14 V -2.5 Z M -10 -10 L -7 -7 L -9 -5 L -12 -8 Z M 7 7 L 10 10 L 8 12 L 5 9 Z M 7 -7 L 10 -10 L 12 -8 L 9 -5 Z M -10 10 L -7 7 L -5 9 L -8 12 Z"
+                  fill="#00F2FE"
+                  filter="url(#glow-cyan)"
+                />
+                <circle r="11" fill="none" stroke="#00F2FE" strokeWidth="1.5" strokeDasharray="4 3" />
+                <circle r="6" fill="#0F172A" stroke="#38BDF8" strokeWidth="1.2" />
+              </g>
+            </g>
+
+            {/* Central Glowing Core Dot */}
+            <circle cx="300" cy="240" r="3" fill="#FFFFFF" filter="url(#glow-cyan)" />
           </g>
         </svg>
       );
