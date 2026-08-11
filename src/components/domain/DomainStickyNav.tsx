@@ -87,7 +87,8 @@ export default function DomainStickyNav({
   const [activeSection, setActiveSection] = useState<string>("overview");
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const desktopDropdownRef = useRef<HTMLDivElement>(null);
+  const mobileDropdownRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
   const activeDomain = getDomainBySlug(currentSlug);
@@ -106,12 +107,14 @@ export default function DomainStickyNav({
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      const isInsideDesktop = desktopDropdownRef.current?.contains(event.target as Node);
+      const isInsideMobile = mobileDropdownRef.current?.contains(event.target as Node);
+      if (!isInsideDesktop && !isInsideMobile) {
         setIsDropdownOpen(false);
       }
     };
-    document.addEventListener("click", handleClickOutside);
-    return () => document.removeEventListener("click", handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   // Track scrolling to adjust navigation blur, contrast, and active tab highlights
@@ -174,12 +177,12 @@ export default function DomainStickyNav({
             <span className="text-slate-650 font-light select-none">|</span>
             
             {/* Program Navigator Dropdown */}
-            <div className="relative flex flex-col items-start leading-none gap-1" ref={dropdownRef}>
+            <div className="relative flex flex-col items-start leading-none gap-1" ref={desktopDropdownRef}>
               <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest block scale-90 origin-left select-none">
                 Program Navigator
               </span>
               <button
-                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                onClick={() => setIsDropdownOpen((prev) => !prev)}
                 className="inline-flex items-center gap-1 text-[11px] font-bold text-white hover:text-accent-sky transition-colors cursor-pointer select-none active:scale-95"
               >
                 <span>{domainTitle}</span>
@@ -294,9 +297,9 @@ export default function DomainStickyNav({
             </Link>
 
             {/* Mobile Dropdown Switcher Trigger */}
-            <div className="relative flex-1 text-center min-w-0 px-1" ref={dropdownRef}>
+            <div className="relative flex-1 text-center min-w-0 px-1" ref={mobileDropdownRef}>
               <button
-                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                onClick={() => setIsDropdownOpen((prev) => !prev)}
                 className="inline-flex items-center gap-1.5 text-[11px] font-bold text-white uppercase tracking-wider mx-auto min-h-[40px] py-1 max-w-full truncate cursor-pointer active:scale-95"
               >
                 <span className="truncate">{domainTitle}</span>
