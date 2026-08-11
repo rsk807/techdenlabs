@@ -1083,62 +1083,206 @@ function renderBlueprint(slug: string) {
         </svg>
       );
 
-    // 6. Computer Networking: Professional Enterprise Network Topology (Routers, Switches, Firewalls, Packets, OSI)
+    // 6. Computer Networking: Enterprise Network Flow Architecture (VLAN Segments, Core Router, NGFW with Inspection, Vertical OSI 7-Layer Stack)
     case "computer-networking":
     case "cn":
     case "networking":
       return (
-        <svg viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full max-h-[440px] object-contain">
-          {/* Core Router (Central Hub with 4-Way Routing Arrows) */}
+        <svg viewBox="0 0 600 420" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full max-h-[420px] object-contain drop-shadow-[0_0_25px_rgba(6,182,212,0.2)]">
+          <defs>
+            {/* Enterprise Networking Glow Filters */}
+            <filter id="cn-glow-cyan" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="2.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <filter id="cn-glow-blue" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="2.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <filter id="cn-glow-green" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="2.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+
+            {/* Faint Network Topology Mesh Grid */}
+            <pattern id="cn-topology-grid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#38BDF8" strokeWidth="0.8" opacity="0.05" />
+            </pattern>
+
+            <linearGradient id="cn-card-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#1E293B" stopOpacity="0.94" />
+              <stop offset="100%" stopColor="#0F172A" stopOpacity="0.98" />
+            </linearGradient>
+          </defs>
+
+          {/* Faint Network Grid Background */}
+          <rect width="600" height="420" fill="url(#cn-topology-grid)" rx="16" opacity="0.8" />
+
+          {/* Ambient Core Router Spotlight */}
+          <circle cx="215" cy="200" r="170" fill="#06B6D4" opacity="0.04" filter="blur(65px)" />
+
+          {/* 1. TOP LAYER: VLAN SEGMENTS (VLAN 10 Workstations, VLAN 20 Servers, VLAN 30 IoT) */}
           <g>
-            <circle cx="300" cy="230" r="38" fill="#0F172A" stroke="#2563EB" strokeWidth="2.5" />
-            {/* Routing Arrows */}
-            <path d="M 285 220 L 315 220 M 305 212 L 315 220 L 305 228" stroke="#38BDF8" strokeWidth="1.5" />
-            <path d="M 315 240 L 285 240 M 295 232 L 285 240 L 295 248" stroke="#38BDF8" strokeWidth="1.5" />
-            <path d="M 292 210 L 292 250 M 284 220 L 292 210 L 300 220" stroke="#2563EB" strokeWidth="1.5" />
-            <path d="M 308 250 L 308 210 M 300 240 L 308 250 L 316 240" stroke="#2563EB" strokeWidth="1.5" />
-            <text x="264" y="282" fill="#FFFFFF" fontSize="10" fontWeight="bold">Core Router BGP</text>
+            {/* VLAN 10 Segment */}
+            <rect x="25" y="40" width="120" height="55" rx="8" fill="url(#cn-card-bg)" stroke="#38BDF8" strokeWidth="1.2" />
+            <text x="85" y="58" fill="#FFFFFF" fontSize="9" fontFamily="sans-serif" fontWeight="bold" textAnchor="middle">VLAN 10</text>
+            <text x="85" y="70" fill="#38BDF8" fontSize="7.5" fontFamily="monospace" textAnchor="middle">Workstations</text>
+            {/* Endpoint Indicators */}
+            <circle cx="50" cy="81" r="2.5" fill="#38BDF8" />
+            <circle cx="85" cy="81" r="2.5" fill="#38BDF8" />
+            <circle cx="120" cy="81" r="2.5" fill="#38BDF8" />
+
+            {/* VLAN 20 Segment */}
+            <rect x="160" y="40" width="120" height="55" rx="8" fill="url(#cn-card-bg)" stroke="#00F2FE" strokeWidth="1.2" />
+            <text x="220" y="58" fill="#FFFFFF" fontSize="9" fontFamily="sans-serif" fontWeight="bold" textAnchor="middle">VLAN 20</text>
+            <text x="220" y="70" fill="#00F2FE" fontSize="7.5" fontFamily="monospace" textAnchor="middle">App &amp; DB Servers</text>
+            <circle cx="185" cy="81" r="2.5" fill="#00F2FE" />
+            <circle cx="220" cy="81" r="2.5" fill="#00F2FE" />
+            <circle cx="255" cy="81" r="2.5" fill="#00F2FE" />
+
+            {/* VLAN 30 Segment */}
+            <rect x="295" y="40" width="120" height="55" rx="8" fill="url(#cn-card-bg)" stroke="#10B981" strokeWidth="1.2" />
+            <text x="355" y="58" fill="#FFFFFF" fontSize="9" fontFamily="sans-serif" fontWeight="bold" textAnchor="middle">VLAN 30</text>
+            <text x="355" y="70" fill="#10B981" fontSize="7.5" fontFamily="monospace" textAnchor="middle">IoT &amp; Wireless</text>
+            <circle cx="320" cy="81" r="2.5" fill="#10B981" />
+            <circle cx="355" cy="81" r="2.5" fill="#10B981" />
+            <circle cx="390" cy="81" r="2.5" fill="#10B981" />
           </g>
 
-          {/* Distribution Switch 1 (Top Left) */}
+          {/* Trunk Cabling Paths (VLANs -> Core Router) */}
+          <line x1="85" y1="95" x2="215" y2="162" stroke="#38BDF8" strokeWidth="1.5" strokeDasharray="4 3" opacity="0.6" />
+          <line x1="220" y1="95" x2="215" y2="162" stroke="#00F2FE" strokeWidth="1.5" strokeDasharray="4 3" opacity="0.6" />
+          <line x1="355" y1="95" x2="215" y2="162" stroke="#10B981" strokeWidth="1.5" strokeDasharray="4 3" opacity="0.6" />
+
+          {/* Incoming Packet Flow from VLAN 10 -> Router */}
+          <circle r="3" fill="#38BDF8" filter="url(#cn-glow-blue)">
+            <animateMotion path="M 85 95 L 215 162" dur="2s" repeatCount="indefinite" />
+          </circle>
+          {/* Incoming Packet Flow from VLAN 20 -> Router */}
+          <circle r="3" fill="#00F2FE" filter="url(#cn-glow-cyan)">
+            <animateMotion path="M 220 95 L 215 162" dur="2s" begin="0.6s" repeatCount="indefinite" />
+          </circle>
+
+          {/* 2. CENTER LAYER: CORE ROUTER (HERO NODE, Center X=215, Center Y=200) */}
           <g>
-            <rect x="120" y="100" width="85" height="42" rx="6" fill="#1E293B" stroke="#38BDF8" strokeWidth="1.5" />
-            {/* Port LED Arrays */}
-            {[130, 142, 154, 166, 178, 190].map((x, i) => (
-              <rect key={`sw1-${i}`} x={x} y="112" width="6" height="6" rx="1" fill="#10B981" />
-            ))}
-            <text x="125" y="134" fill="#94A3B8" fontSize="8" fontFamily="monospace">Switch L3 (VLAN 10)</text>
+            <circle cx="215" cy="200" r="42" fill="#0F172A" stroke="#00F2FE" strokeWidth="2" filter="url(#cn-glow-cyan)" />
+
+            {/* Rotating Routing Engine Ring */}
+            <circle cx="215" cy="200" r="34" fill="none" stroke="#38BDF8" strokeWidth="1.2" strokeDasharray="6 4" opacity="0.6">
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                from="360 215 200"
+                to="0 215 200"
+                dur="14s"
+                repeatCount="indefinite"
+              />
+            </circle>
+
+            {/* Central Route Lookup Energy Pulse */}
+            <circle cx="215" cy="200" r="5" fill="none" stroke="#00F2FE" strokeWidth="1.5">
+              <animate attributeName="r" values="5;14;5" dur="3s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0.8;0;0.8" dur="3s" repeatCount="indefinite" />
+            </circle>
+            <circle cx="215" cy="200" r="3.5" fill="#FFFFFF" filter="url(#cn-glow-cyan)" />
+
+            {/* Embedded Router Labels */}
+            <text x="215" y="254" fill="#00F2FE" fontSize="9.5" fontFamily="sans-serif" fontWeight="700" textAnchor="middle" letterSpacing="0.05em">CORE ROUTER</text>
+            <text x="215" y="266" fill="#94A3B8" fontSize="7.5" fontFamily="monospace" textAnchor="middle" opacity="0.75">OSPF / BGP Inter-VLAN</text>
           </g>
 
-          {/* Distribution Switch 2 (Top Right) */}
+          {/* Connection Trunk Line (Core Router -> NGFW) */}
+          <line x1="215" y1="242" x2="215" y2="290" stroke="#00F2FE" strokeWidth="1.8" strokeDasharray="4 3" opacity="0.8" />
+          
+          {/* Uninspected Packet Flow (Core Router -> NGFW) */}
+          <circle r="3" fill="#00F2FE" filter="url(#cn-glow-cyan)">
+            <animateMotion path="M 215 242 L 215 290" dur="1.4s" repeatCount="indefinite" />
+          </circle>
+
+          {/* 3. SECURITY LAYER: NEXT-GEN FIREWALL (NGFW, Center X=215, Center Y=320) */}
           <g>
-            <rect x="395" y="100" width="85" height="42" rx="6" fill="#1E293B" stroke="#38BDF8" strokeWidth="1.5" />
-            {[405, 417, 429, 441, 453, 465].map((x, i) => (
-              <rect key={`sw2-${i}`} x={x} y="112" width="6" height="6" rx="1" fill="#10B981" />
-            ))}
-            <text x="400" y="134" fill="#94A3B8" fontSize="8" fontFamily="monospace">Switch L3 (VLAN 20)</text>
+            <rect x="135" y="290" width="160" height="60" rx="8" fill="url(#cn-card-bg)" stroke="#00F2FE" strokeWidth="1.2" filter="url(#cn-glow-cyan)" />
+            <text x="215" y="310" fill="#FFFFFF" fontSize="9" fontFamily="sans-serif" fontWeight="bold" textAnchor="middle">NEXT-GEN FIREWALL</text>
+            <text x="215" y="322" fill="#00F2FE" fontSize="7.5" fontFamily="monospace" textAnchor="middle">Stateful Inspection &amp; ACL</text>
+
+            {/* Firewall Scanning Beam Line */}
+            <line x1="145" y1="334" x2="285" y2="334" stroke="#10B981" strokeWidth="1" strokeDasharray="3 3">
+              <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
+            </line>
+            <text x="215" y="343" fill="#10B981" fontSize="7" fontFamily="monospace" textAnchor="middle">Traffic Inspected: CLEAN</text>
           </g>
 
-          {/* Next-Gen Firewall Gateway (Bottom Center) */}
-          <g>
-            <rect x="250" y="340" width="100" height="48" rx="8" fill="#0F172A" stroke="#EF4444" strokeWidth="1.8" />
-            <text x="262" y="360" fill="#EF4444" fontSize="9" fontWeight="bold">NGFW Perimeter</text>
-            <text x="262" y="375" fill="#94A3B8" fontSize="8" fontFamily="monospace">Stateful Filter</text>
-          </g>
+          {/* Inspected Safe Packet Flow Exiting NGFW (Green Packet Color Transition!) */}
+          <line x1="295" y1="320" x2="430" y2="320" stroke="#10B981" strokeWidth="1.8" strokeDasharray="4 3" filter="url(#cn-glow-green)" />
+          <circle r="3" fill="#10B981" filter="url(#cn-glow-green)">
+            <animateMotion path="M 295 320 L 430 320" dur="2s" repeatCount="indefinite" />
+          </circle>
 
-          {/* Trunk & Backbone Cabling Lines */}
-          <line x1="180" y1="142" x2="270" y2="210" stroke="#38BDF8" strokeWidth="1.8" strokeDasharray="5 5" />
-          <line x1="420" y1="142" x2="330" y2="210" stroke="#38BDF8" strokeWidth="1.8" strokeDasharray="5 5" />
-          <line x1="300" y1="268" x2="300" y2="340" stroke="#2563EB" strokeWidth="2" strokeDasharray="4 4" />
+          {/* 4. RIGHT COLUMN: VERTICAL OSI MODEL 7-LAYER STACK (X=445 -> 575) */}
+          <g transform="translate(445, 40)">
+            <rect width="130" height="320" rx="10" fill="url(#cn-card-bg)" stroke="#38BDF8" strokeWidth="1.2" opacity="0.9" />
+            <text x="65" y="20" fill="#FFFFFF" fontSize="9" fontFamily="sans-serif" fontWeight="bold" textAnchor="middle">OSI 7-LAYER MODEL</text>
 
-          {/* OSI 7-Layer Stack Abstraction (Side badge) */}
-          <g>
-            <rect x="495" y="240" width="65" height="110" rx="6" fill="#0F172A" stroke="#2563EB" strokeWidth="1" />
-            <text x="502" y="256" fill="#38BDF8" fontSize="8" fontWeight="bold">L7 App</text>
-            <text x="502" y="272" fill="#94A3B8" fontSize="8">L4 TCP</text>
-            <text x="502" y="288" fill="#38BDF8" fontSize="8" fontWeight="bold">L3 IP</text>
-            <text x="502" y="304" fill="#94A3B8" fontSize="8">L2 Eth</text>
-            <text x="502" y="320" fill="#94A3B8" fontSize="8">L1 Phys</text>
+            {/* Layer 7: Application */}
+            <g transform="translate(10, 30)">
+              <rect width="110" height="35" rx="5" fill="#0F172A" stroke="#38BDF8" strokeWidth="1" opacity="0.8" />
+              <text x="10" y="16" fill="#38BDF8" fontSize="8" fontFamily="monospace" fontWeight="bold">L7 Application</text>
+              <text x="10" y="27" fill="#94A3B8" fontSize="7" fontFamily="sans-serif">HTTP / DNS / TLS</text>
+            </g>
+
+            {/* Layer 6: Presentation */}
+            <g transform="translate(10, 70)">
+              <rect width="110" height="35" rx="5" fill="#0F172A" stroke="#38BDF8" strokeWidth="1" opacity="0.7" />
+              <text x="10" y="16" fill="#94A3B8" fontSize="8" fontFamily="monospace" fontWeight="bold">L6 Presentation</text>
+              <text x="10" y="27" fill="#64748B" fontSize="7" fontFamily="sans-serif">SSL / Encryption</text>
+            </g>
+
+            {/* Layer 5: Session */}
+            <g transform="translate(10, 110)">
+              <rect width="110" height="35" rx="5" fill="#0F172A" stroke="#38BDF8" strokeWidth="1" opacity="0.7" />
+              <text x="10" y="16" fill="#94A3B8" fontSize="8" fontFamily="monospace" fontWeight="bold">L5 Session</text>
+              <text x="10" y="27" fill="#64748B" fontSize="7" fontFamily="sans-serif">RPC / Sockets</text>
+            </g>
+
+            {/* Layer 4: Transport */}
+            <g transform="translate(10, 150)">
+              <rect width="110" height="35" rx="5" fill="#0F172A" stroke="#00F2FE" strokeWidth="1.2" />
+              <text x="10" y="16" fill="#00F2FE" fontSize="8" fontFamily="monospace" fontWeight="bold">L4 Transport</text>
+              <text x="10" y="27" fill="#94A3B8" fontSize="7" fontFamily="sans-serif">TCP / UDP Ports</text>
+            </g>
+
+            {/* Layer 3: Network (Glows dynamically with Router!) */}
+            <g transform="translate(10, 190)">
+              <rect width="110" height="35" rx="5" fill="#0F172A" stroke="#00F2FE" strokeWidth="1.5" filter="url(#cn-glow-cyan)" />
+              <path d="M 0 0 H 110 V 35 H 0 Z" fill="#00F2FE" fillOpacity="0.1">
+                <animate attributeName="opacity" values="0.2;1;0.2" dur="3s" repeatCount="indefinite" />
+              </path>
+              <text x="10" y="16" fill="#00F2FE" fontSize="8" fontFamily="monospace" fontWeight="bold">L3 Network</text>
+              <text x="10" y="27" fill="#38BDF8" fontSize="7" fontFamily="sans-serif">IP / OSPF Routing</text>
+            </g>
+
+            {/* Layer 2: Data Link (Glows dynamically with VLAN Switches!) */}
+            <g transform="translate(10, 230)">
+              <rect width="110" height="35" rx="5" fill="#0F172A" stroke="#10B981" strokeWidth="1.2" />
+              <text x="10" y="16" fill="#34D399" fontSize="8" fontFamily="monospace" fontWeight="bold">L2 Data Link</text>
+              <text x="10" y="27" fill="#94A3B8" fontSize="7" fontFamily="sans-serif">Ethernet / VLANs</text>
+            </g>
+
+            {/* Layer 1: Physical */}
+            <g transform="translate(10, 270)">
+              <rect width="110" height="35" rx="5" fill="#0F172A" stroke="#38BDF8" strokeWidth="1" opacity="0.8" />
+              <text x="10" y="16" fill="#94A3B8" fontSize="8" fontFamily="monospace" fontWeight="bold">L1 Physical</text>
+              <text x="10" y="27" fill="#64748B" fontSize="7" fontFamily="sans-serif">Fiber / Cat6 / Bits</text>
+            </g>
           </g>
         </svg>
       );
