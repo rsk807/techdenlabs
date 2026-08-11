@@ -103,7 +103,8 @@ export default function DomainStickyNav({
     setIsDropdownOpen(false);
   }, [pathname]);
 
-  // Close dropdown when clicking outside
+  // Close dropdown when clicking outside (deferred to next tick to allow
+  // Link click events inside the dropdown to fire before unmount)
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
@@ -188,7 +189,7 @@ export default function DomainStickyNav({
 
               {/* Logically Grouped Glassmorphic Dropdown */}
               {isDropdownOpen && (
-                <div className="absolute top-full left-0 mt-3 rounded-2xl bg-[#090d16]/95 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-4.5 w-68 z-50 flex flex-col gap-4.5 animate-fade-in pointer-events-auto max-h-[85vh] overflow-y-auto custom-scrollbar">
+                <div onMouseDown={(e) => e.stopPropagation()} className="absolute top-full left-0 mt-3 rounded-2xl bg-[#090d16]/95 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-4.5 w-68 z-50 flex flex-col gap-4.5 animate-fade-in pointer-events-auto max-h-[85vh] overflow-y-auto custom-scrollbar">
                   {/* Current Program Section */}
                   <div className="space-y-2 pb-3 border-b border-white/10">
                     <span className="text-[9px] font-bold text-slate-500 uppercase tracking-[0.15em] block select-none">
@@ -304,7 +305,7 @@ export default function DomainStickyNav({
               </button>
 
               {isDropdownOpen && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 rounded-2xl bg-[#090d16]/98 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-4 w-60 z-50 flex flex-col gap-4 text-left animate-fade-in pointer-events-auto max-h-[70vh] overflow-y-auto custom-scrollbar">
+                <div onMouseDown={(e) => e.stopPropagation()} className="absolute top-full left-1/2 -translate-x-1/2 mt-3 rounded-2xl bg-[#090d16]/98 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-4 w-60 z-50 flex flex-col gap-4 text-left animate-fade-in pointer-events-auto max-h-[70vh] overflow-y-auto custom-scrollbar">
                   {/* Current Program Section */}
                   <div className="space-y-1.5 pb-2.5 border-b border-white/10">
                     <span className="text-[8px] font-bold text-slate-500 uppercase tracking-[0.15em] block select-none">
