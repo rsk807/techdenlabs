@@ -238,11 +238,11 @@ export default function DomainHero({ domain, onPreviewBrochure }: DomainHeroProp
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, delay: 0.12 }}
-            className="flex flex-wrap items-center gap-3 pt-1"
+            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1"
           >
             <button
               onClick={onPreviewBrochure}
-              className="h-10 sm:h-11 inline-flex items-center justify-center gap-2 px-5 rounded-full text-xs sm:text-sm font-semibold liquid-glass-btn text-white cursor-pointer shadow-md shadow-primary-blue/20 active:scale-95 transition-all"
+              className="h-11 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 rounded-full text-xs sm:text-sm font-semibold liquid-glass-btn text-white cursor-pointer shadow-md shadow-primary-blue/20 active:scale-95 transition-all min-h-[44px]"
             >
               <FileText className="w-4 h-4 text-sky-200" />
               <span>Preview Brochure</span>
@@ -252,7 +252,7 @@ export default function DomainHero({ domain, onPreviewBrochure }: DomainHeroProp
               href={domain.brochure.downloadPath}
               download
               onClick={handleDownloadClick}
-              className="h-10 sm:h-11 inline-flex items-center justify-center gap-2 px-5 rounded-full text-xs sm:text-sm font-medium bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 hover:border-white/20 text-slate-200 hover:text-white transition-all cursor-pointer active:scale-95"
+              className="h-11 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 rounded-full text-xs sm:text-sm font-medium bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 hover:border-white/20 text-slate-200 hover:text-white transition-all cursor-pointer active:scale-95 min-h-[44px]"
             >
               <Download className="w-4 h-4 text-accent-sky" />
               <span>Download PDF</span>
@@ -260,7 +260,7 @@ export default function DomainHero({ domain, onPreviewBrochure }: DomainHeroProp
 
             <button
               onClick={handleScrollToEnquiry}
-              className="h-10 sm:h-11 inline-flex items-center justify-center gap-1.5 px-4 rounded-full text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] border border-transparent hover:border-white/10 transition-all cursor-pointer active:scale-95"
+              className="h-11 w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 rounded-full text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] border border-transparent hover:border-white/10 transition-all cursor-pointer active:scale-95 min-h-[44px]"
             >
               <span>Enquire</span>
               <ArrowRight className="w-3.5 h-3.5 text-accent-sky" />
@@ -272,63 +272,63 @@ export default function DomainHero({ domain, onPreviewBrochure }: DomainHeroProp
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, delay: 0.18 }}
-            className="grid grid-cols-2 sm:grid-cols-[1fr_1fr_1fr_1.18fr] gap-2.5 sm:gap-3 pt-3 w-full max-w-full sm:max-w-[740px] xl:max-w-[780px]"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.18fr] gap-2.5 sm:gap-3 pt-3 w-full max-w-full sm:max-w-[740px] xl:max-w-[780px]"
           >
             {/* Card 1: Sessions */}
-            <div className="premium-glass-card h-[74px] sm:h-[78px] px-3 sm:px-3.5 py-2.5 rounded-xl flex items-center gap-2.5">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-primary-blue/15 border border-primary-blue/20 flex items-center justify-center shrink-0">
-                <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent-sky" />
+            <div className="premium-glass-card h-auto py-3 px-3.5 rounded-xl flex items-center gap-2.5 min-h-[74px]">
+              <div className="w-8 h-8 rounded-lg bg-primary-blue/15 border border-primary-blue/20 flex items-center justify-center shrink-0">
+                <Clock className="w-4 h-4 text-accent-sky" />
               </div>
               <div className="min-w-0 flex-1">
-                <div className="font-display text-xs sm:text-[13px] font-bold text-white whitespace-nowrap leading-tight">
+                <div className="font-display text-xs sm:text-[13px] font-bold text-white break-words sm:whitespace-nowrap leading-tight">
                   {domain.stats.duration}
                 </div>
-                <div className="text-[10px] sm:text-[11px] text-slate-400 whitespace-nowrap leading-tight mt-0.5">
+                <div className="text-[10px] sm:text-[11px] text-slate-400 break-words sm:whitespace-nowrap leading-tight mt-0.5">
                   Live Classes
                 </div>
               </div>
             </div>
 
             {/* Card 2: Modules */}
-            <div className="premium-glass-card h-[74px] sm:h-[78px] px-3 sm:px-3.5 py-2.5 rounded-xl flex items-center gap-2.5">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-primary-blue/15 border border-primary-blue/20 flex items-center justify-center shrink-0">
-                <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent-sky" />
+            <div className="premium-glass-card h-auto py-3 px-3.5 rounded-xl flex items-center gap-2.5 min-h-[74px]">
+              <div className="w-8 h-8 rounded-lg bg-primary-blue/15 border border-primary-blue/20 flex items-center justify-center shrink-0">
+                <BookOpen className="w-4 h-4 text-accent-sky" />
               </div>
               <div className="min-w-0 flex-1">
-                <div className="font-display text-xs sm:text-[13px] font-bold text-white whitespace-nowrap leading-tight">
+                <div className="font-display text-xs sm:text-[13px] font-bold text-white break-words sm:whitespace-nowrap leading-tight">
                   5 Modules
                 </div>
-                <div className="text-[10px] sm:text-[11px] text-slate-400 whitespace-nowrap leading-tight mt-0.5">
+                <div className="text-[10px] sm:text-[11px] text-slate-400 break-words sm:whitespace-nowrap leading-tight mt-0.5">
                   Full Syllabus
                 </div>
               </div>
             </div>
 
             {/* Card 3: Projects */}
-            <div className="premium-glass-card h-[74px] sm:h-[78px] px-3 sm:px-3.5 py-2.5 rounded-xl flex items-center gap-2.5">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-primary-blue/15 border border-primary-blue/20 flex items-center justify-center shrink-0">
-                <Briefcase className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent-sky" />
+            <div className="premium-glass-card h-auto py-3 px-3.5 rounded-xl flex items-center gap-2.5 min-h-[74px]">
+              <div className="w-8 h-8 rounded-lg bg-primary-blue/15 border border-primary-blue/20 flex items-center justify-center shrink-0">
+                <Briefcase className="w-4 h-4 text-accent-sky" />
               </div>
               <div className="min-w-0 flex-1">
-                <div className="font-display text-xs sm:text-[13px] font-bold text-white whitespace-nowrap leading-tight">
+                <div className="font-display text-xs sm:text-[13px] font-bold text-white break-words sm:whitespace-nowrap leading-tight">
                   10+ Labs
                 </div>
-                <div className="text-[10px] sm:text-[11px] text-slate-400 whitespace-nowrap leading-tight mt-0.5">
+                <div className="text-[10px] sm:text-[11px] text-slate-400 break-words sm:whitespace-nowrap leading-tight mt-0.5">
                   Real Projects
                 </div>
               </div>
             </div>
 
-            {/* Card 4: Domain-Specific Certification Outcome (Expanded Space from Right) */}
-            <div className="premium-glass-card h-[74px] sm:h-[78px] px-3 sm:px-3.5 py-2.5 rounded-xl flex items-center gap-2.5 sm:gap-3 bg-emerald-500/[0.07] border-emerald-500/25 shadow-[0_0_16px_rgba(16,185,129,0.12),inset_0_1px_0_0_rgba(255,255,255,0.12)] group">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                <Award className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400" />
+            {/* Card 4: Domain-Specific Certification Outcome */}
+            <div className="premium-glass-card h-auto py-3 px-3.5 rounded-xl flex items-center gap-2.5 sm:gap-3 bg-emerald-500/[0.07] border-emerald-500/25 shadow-[0_0_16px_rgba(16,185,129,0.12),inset_0_1px_0_0_rgba(255,255,255,0.12)] group min-h-[74px]">
+              <div className="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <Award className="w-4 h-4 text-emerald-400" />
               </div>
               <div className="min-w-0 flex-1 pr-1">
-                <div className="font-display text-xs sm:text-[13px] font-bold text-white whitespace-nowrap leading-tight">
+                <div className="font-display text-xs sm:text-[13px] font-bold text-white break-words sm:whitespace-nowrap leading-tight">
                   {certInfo.role}
                 </div>
-                <div className="text-[10px] sm:text-[11px] text-emerald-400/90 font-medium whitespace-nowrap leading-tight mt-0.5">
+                <div className="text-[10px] sm:text-[11px] text-emerald-400/90 font-medium break-words sm:whitespace-nowrap leading-tight mt-0.5">
                   {certInfo.alignment}
                 </div>
               </div>
@@ -342,11 +342,11 @@ export default function DomainHero({ domain, onPreviewBrochure }: DomainHeroProp
             transition={{ duration: 0.35, delay: 0.24 }}
             className="w-full max-w-full sm:max-w-[740px] xl:max-w-[780px] rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.25),inset_0_1px_0_0_rgba(255,255,255,0.08)] px-4 py-3 sm:px-6 sm:py-3.5 mt-4"
           >
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 sm:gap-x-6 gap-y-2.5 items-center">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-4 sm:gap-x-6 gap-y-2.5 items-center">
               {trustFeatures.map((feature, idx) => (
                 <div key={idx} className="flex items-center gap-2 min-w-0">
                   <CheckCircle2 className="w-3.5 h-3.5 text-accent-sky shrink-0" />
-                  <span className="text-xs font-medium text-slate-300 whitespace-nowrap leading-tight">
+                  <span className="text-xs font-medium text-slate-300 break-words sm:whitespace-nowrap leading-tight">
                     {feature}
                   </span>
                 </div>

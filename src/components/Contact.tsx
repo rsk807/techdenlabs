@@ -102,7 +102,7 @@ export default function Contact() {
               <div className="mt-8">
                 <button
                   onClick={handleSecureRedirect}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-semibold liquid-glass-btn text-white cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-semibold liquid-glass-btn text-white cursor-pointer min-h-[44px]"
                 >
                   Register / Enquire Now
                   <ExternalLink className="w-5 h-5" />

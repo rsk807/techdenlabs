@@ -83,35 +83,35 @@ export default function PdfViewerModal({
             className={`bg-[#0b0f19] border border-white/10 rounded-2xl relative overflow-hidden shadow-2xl flex flex-col z-10 text-white transition-all duration-300 ${
               isFullscreen
                 ? "w-full h-full rounded-none fixed inset-0"
-                : "w-full max-w-5xl h-[90vh]"
+                : "w-[95vw] h-[85vh] sm:w-full sm:max-w-5xl sm:h-[90vh]"
             }`}
           >
             {/* Header / Toolbar */}
-            <div className="px-4 sm:px-6 py-3.5 border-b border-white/5 bg-slate-950/80 flex items-center justify-between gap-3 shrink-0">
+            <div className="px-3 sm:px-6 py-3 border-b border-white/5 bg-slate-950/80 flex items-center justify-between gap-2.5 shrink-0">
               {/* Title & Document Badge */}
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-lg bg-primary-blue/20 flex items-center justify-center border border-primary-blue/30 shrink-0">
-                  <FileText className="w-5 h-5 text-accent-sky" />
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-primary-blue/20 flex items-center justify-center border border-primary-blue/30 shrink-0">
+                  <FileText className="w-4 h-4 sm:w-5 sm:h-5 text-accent-sky" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="font-display text-sm sm:text-base font-bold text-white truncate">
+                  <h3 className="font-display text-xs sm:text-base font-bold text-white truncate">
                     {title}
                   </h3>
-                  <div className="flex items-center gap-2 text-xs text-slate-400">
-                    <span className="text-accent-sky font-semibold">Official Curriculum Brochure</span>
+                  <div className="flex items-center gap-1.5 text-[10px] sm:text-xs text-slate-400">
+                    <span className="text-accent-sky font-semibold truncate">Curriculum Brochure</span>
                     <span>•</span>
-                    <span>PDF Document</span>
+                    <span>PDF</span>
                   </div>
                 </div>
               </div>
 
               {/* Controls */}
-              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <div className="flex items-center gap-1.5 shrink-0">
                 {/* Zoom Controls (Hidden on small mobile) */}
                 <div className="hidden sm:flex items-center gap-1 bg-slate-900/80 border border-white/5 rounded-lg p-1">
                   <button
                     onClick={handleZoomOut}
-                    className="p-1.5 rounded hover:bg-slate-800 text-slate-300 hover:text-white transition-colors"
+                    className="p-1.5 rounded hover:bg-slate-800 text-slate-300 hover:text-white transition-colors min-h-[36px]"
                     title="Zoom Out"
                     aria-label="Zoom Out"
                   >
@@ -122,7 +122,7 @@ export default function PdfViewerModal({
                   </span>
                   <button
                     onClick={handleZoomIn}
-                    className="p-1.5 rounded hover:bg-slate-800 text-slate-300 hover:text-white transition-colors"
+                    className="p-1.5 rounded hover:bg-slate-800 text-slate-300 hover:text-white transition-colors min-h-[36px]"
                     title="Zoom In"
                     aria-label="Zoom In"
                   >
@@ -130,7 +130,7 @@ export default function PdfViewerModal({
                   </button>
                   <button
                     onClick={handleResetZoom}
-                    className="p-1.5 rounded hover:bg-slate-800 text-slate-400 hover:text-white transition-colors"
+                    className="p-1.5 rounded hover:bg-slate-800 text-slate-400 hover:text-white transition-colors min-h-[36px]"
                     title="Reset Zoom"
                     aria-label="Reset Zoom"
                   >
@@ -169,7 +169,7 @@ export default function PdfViewerModal({
                   href={downloadUrl}
                   download
                   onClick={handleDownload}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold liquid-glass-btn text-white transition-all cursor-pointer shadow-md shadow-primary-blue/25"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold liquid-glass-btn text-white transition-all cursor-pointer shadow-md shadow-primary-blue/25 min-h-[40px]"
                 >
                   <Download className="w-4 h-4" />
                   <span className="hidden sm:inline">Download</span>
@@ -178,7 +178,7 @@ export default function PdfViewerModal({
                 {/* Close Button */}
                 <button
                   onClick={onClose}
-                  className="p-1.5 sm:p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+                  className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
                   aria-label="Close Modal"
                 >
                   <X className="w-5 h-5 sm:w-6 sm:h-6" />

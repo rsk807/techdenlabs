@@ -84,14 +84,14 @@ export default function CurriculumAccordion({ modules, domainTitle }: Curriculum
                 {/* Header (Clickable Trigger) */}
                 <button
                   onClick={() => toggleModule(module.moduleNumber)}
-                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none"
+                  className="w-full p-4 sm:p-6 text-left flex items-center justify-between gap-3 sm:gap-4 cursor-pointer focus:outline-none min-h-[44px]"
                   aria-expanded={isOpen}
                 >
-                  <div className="flex items-center gap-4 min-w-0">
+                  <div className="flex items-center gap-3 sm:gap-4 min-w-0">
                     <span className="w-8 h-8 rounded-lg bg-white/[0.05] border border-white/10 text-accent-sky font-mono font-bold text-xs flex items-center justify-center shrink-0">
                       0{module.moduleNumber}
                     </span>
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 mb-0.5">
                         <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
                           Module {module.moduleNumber}
@@ -105,7 +105,7 @@ export default function CurriculumAccordion({ modules, domainTitle }: Curriculum
                           </>
                         )}
                       </div>
-                      <h3 className="font-display text-sm sm:text-base font-semibold text-white leading-snug truncate sm:whitespace-normal">
+                      <h3 className="font-display text-sm sm:text-base font-semibold text-white leading-snug break-words whitespace-normal">
                         {module.title}
                       </h3>
                     </div>

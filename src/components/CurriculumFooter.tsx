@@ -146,18 +146,18 @@ export default function CurriculumFooter({
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
           {domainGroups.map((group) => (
-            <div key={group.category} className="space-y-4">
+            <div key={group.category} className="space-y-3.5">
               <h4 className="text-[11px] font-bold text-slate-300 uppercase tracking-[0.12em] select-none">
                 {group.category}
               </h4>
-              <ul className="space-y-2.5">
+              <ul className="space-y-2">
                 {group.links.map((link) => (
                   <li key={link.slug}>
                     <Link
                       href={`/domains/${link.slug}`}
-                      className="text-xs text-slate-400 hover:text-accent-sky transition-colors block"
+                      className="text-xs text-slate-400 hover:text-accent-sky transition-colors block py-1.5 min-h-[36px] flex items-center"
                     >
                       {link.label}
                     </Link>

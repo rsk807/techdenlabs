@@ -30,6 +30,17 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [isOpen]);
+
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     setIsOpen(false);
     const element = document.querySelector(href);
@@ -54,7 +65,7 @@ export default function Header() {
             <Link
               href="/#home"
               onClick={(e) => handleNavClick(e, "#home")}
-              className="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-white hover:opacity-90 transition-opacity"
+              className="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-white hover:opacity-90 transition-opacity min-h-[44px]"
             >
               <img
                 src="/techdenlab-logo.jpeg"
@@ -96,7 +107,7 @@ export default function Header() {
           <div className="md:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 focus:outline-none transition-colors"
+              className="inline-flex items-center justify-center p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 focus:outline-none transition-colors min-h-[44px] min-w-[44px]"
               aria-label="Toggle Menu"
             >
               {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -107,14 +118,14 @@ export default function Header() {
 
       {/* Mobile Menu Drawer */}
       {isOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full mt-2 rounded-2xl premium-glass-nav shadow-2xl animate-fade-in">
+        <div className="md:hidden absolute top-full left-0 w-full mt-2 rounded-2xl premium-glass-nav shadow-2xl animate-fade-in border border-white/10 bg-[#090d16]/95 backdrop-blur-2xl">
           <div className="px-3 pt-3 pb-5 space-y-1">
             {navItems.map((item) => (
               <a
                 key={item.label}
                 href={`/${item.href}`}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors"
+                className="flex items-center px-3 py-3 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors min-h-[44px]"
               >
                 {item.label}
               </a>
@@ -124,7 +135,8 @@ export default function Header() {
                 href={isValidSecureUrl(siteConfig.TRAINING_FORM_URL) ? siteConfig.TRAINING_FORM_URL : "#"}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold liquid-glass-btn text-white"
+                onClick={() => setIsOpen(false)}
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full text-sm font-semibold liquid-glass-btn text-white min-h-[44px]"
               >
                 Join Training
                 <ArrowRight className="w-4 h-4" />

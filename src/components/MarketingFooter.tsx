@@ -65,18 +65,18 @@ export default function MarketingFooter() {
                   href={siteConfig.COMPANY_LINKEDIN_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-lg bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.1] hover:border-white/15 transition-all"
+                  className="w-10 h-10 rounded-lg bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.1] hover:border-white/15 transition-all min-h-[44px] min-w-[44px]"
                   aria-label="LinkedIn"
                 >
-                  <Linkedin className="w-3.5 h-3.5" />
+                  <Linkedin className="w-4 h-4" />
                 </a>
               )}
               <a
                 href={`mailto:${siteConfig.CONTACT_EMAIL}`}
-                className="w-8 h-8 rounded-lg bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.1] hover:border-white/15 transition-all"
+                className="w-10 h-10 rounded-lg bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.1] hover:border-white/15 transition-all min-h-[44px] min-w-[44px]"
                 aria-label="Email"
               >
-                <Mail className="w-3.5 h-3.5" />
+                <Mail className="w-4 h-4" />
               </a>
             </div>
           </div>
@@ -86,12 +86,12 @@ export default function MarketingFooter() {
             <h3 className="text-[11px] font-semibold text-slate-300 uppercase tracking-[0.12em]">
               Quick Links
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-1.5">
               <li>
                 <a
                   href="/#home"
                   onClick={(e) => handleScrollTo(e, "#home")}
-                  className="text-xs sm:text-sm text-slate-400 hover:text-white transition-colors"
+                  className="text-xs sm:text-sm text-slate-400 hover:text-white transition-colors py-1 min-h-[36px] inline-flex items-center"
                 >
                   Home
                 </a>
@@ -100,7 +100,7 @@ export default function MarketingFooter() {
                 <a
                   href="/#leadership"
                   onClick={(e) => handleScrollTo(e, "#leadership")}
-                  className="text-xs sm:text-sm text-slate-400 hover:text-white transition-colors"
+                  className="text-xs sm:text-sm text-slate-400 hover:text-white transition-colors py-1 min-h-[36px] inline-flex items-center"
                 >
                   About Mentor
                 </a>
@@ -109,7 +109,7 @@ export default function MarketingFooter() {
                 <a
                   href="/#success"
                   onClick={(e) => handleScrollTo(e, "#success")}
-                  className="text-xs sm:text-sm text-slate-400 hover:text-white transition-colors"
+                  className="text-xs sm:text-sm text-slate-400 hover:text-white transition-colors py-1 min-h-[36px] inline-flex items-center"
                 >
                   Success Stories
                 </a>
@@ -118,7 +118,7 @@ export default function MarketingFooter() {
                 <a
                   href="/#contact"
                   onClick={(e) => handleScrollTo(e, "#contact")}
-                  className="text-xs sm:text-sm text-slate-400 hover:text-white transition-colors"
+                  className="text-xs sm:text-sm text-slate-400 hover:text-white transition-colors py-1 min-h-[36px] inline-flex items-center"
                 >
                   Contact Admissions
                 </a>
@@ -131,13 +131,13 @@ export default function MarketingFooter() {
             <h3 className="text-[11px] font-semibold text-slate-300 uppercase tracking-[0.12em]">
               Specialized Domains
             </h3>
-            <ul className="space-y-2">
+            <ul className="space-y-1">
               {domainsData.map((domain) => (
                 <li key={domain.slug}>
                   <a
                     href={`/#domains`}
                     onClick={(e) => handleDomainClick(e, domain.slug)}
-                    className="text-xs sm:text-sm text-slate-400 hover:text-accent-sky transition-colors cursor-pointer"
+                    className="text-xs sm:text-sm text-slate-400 hover:text-accent-sky transition-colors cursor-pointer py-1 min-h-[34px] inline-flex items-center"
                   >
                     {domain.title}
                   </a>

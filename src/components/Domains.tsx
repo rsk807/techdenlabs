@@ -25,6 +25,17 @@ export default function Domains() {
     return () => window.removeEventListener("openDomainModal", handleOpenModal);
   }, []);
 
+  useEffect(() => {
+    if (selectedDomain) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [selectedDomain]);
+
   return (
     <section id="domains" className="py-24 bg-transparent text-white relative border-t border-white/5">
       <div className="absolute top-1/4 right-0 w-80 h-80 bg-primary-blue/5 rounded-full filter blur-3xl pointer-events-none" />
@@ -34,21 +45,21 @@ export default function Domains() {
           <h2 className="font-display text-base font-semibold text-accent-sky uppercase tracking-wider mb-2">
             Training Curriculums
           </h2>
-          <p className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+          <p className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-white">
             Specialized Technology Domains
           </p>
-          <p className="mt-4 text-slate-400 font-sans">
+          <p className="mt-4 text-slate-400 font-sans text-sm sm:text-base">
             Click on any domain to review key topics, syllabus details, practical learning outcomes, and full curriculum roadmaps.
           </p>
         </div>
 
         {/* Card Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {domainsData.map((domain) => (
             <motion.div
               key={domain.slug}
               onClick={() => setSelectedDomain(domain)}
-              className="liquid-glass-card p-8 rounded-2xl cursor-pointer flex flex-col justify-between group hover:border-accent-sky/30 transition-all"
+              className="liquid-glass-card p-6 sm:p-8 rounded-2xl cursor-pointer flex flex-col justify-between group hover:border-accent-sky/30 transition-all"
             >
               <div>
                 <div className="w-14 h-14 rounded-xl bg-slate-850/60 flex items-center justify-center border border-white/5 mb-6 group-hover:bg-slate-800/80 transition-colors shadow-md">
@@ -80,7 +91,7 @@ export default function Domains() {
                   )}
                 </div>
 
-                <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-sky group-hover:text-white transition-colors">
+                <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-sky group-hover:text-white transition-colors min-h-[44px]">
                   Explore Curriculum
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
@@ -93,7 +104,7 @@ export default function Domains() {
       {/* Modal Popup */}
       <AnimatePresence>
         {selectedDomain && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
             {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
@@ -108,26 +119,26 @@ export default function Domains() {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="bg-[#0b0f19]/95 backdrop-blur-2xl border border-white/10 w-full max-w-2xl rounded-2xl relative overflow-hidden shadow-2xl max-h-[90vh] flex flex-col z-10 text-white"
+              className="bg-[#0b0f19]/95 backdrop-blur-2xl border border-white/10 w-[95vw] sm:w-full sm:max-w-2xl rounded-2xl relative overflow-hidden shadow-2xl max-h-[90vh] flex flex-col z-10 text-white"
             >
               {/* Header */}
-              <div className="p-6 border-b border-white/5 flex items-start justify-between">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-lg bg-slate-800/60 flex items-center justify-center border border-white/5">
-                    {renderDomainIcon(selectedDomain.iconName, "w-6 h-6 text-accent-sky")}
+              <div className="p-4 sm:p-6 border-b border-white/5 flex items-start justify-between">
+                <div className="flex items-center gap-3 sm:gap-4">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-slate-800/60 flex items-center justify-center border border-white/5 shrink-0">
+                    {renderDomainIcon(selectedDomain.iconName, "w-5 h-5 sm:w-6 sm:h-6 text-accent-sky")}
                   </div>
                   <div>
-                    <h3 className="font-display text-2xl font-bold">
+                    <h3 className="font-display text-lg sm:text-2xl font-bold">
                       {selectedDomain.title}
                     </h3>
-                    <span className="text-xs text-accent-sky font-semibold tracking-wider uppercase">
+                    <span className="text-[10px] sm:text-xs text-accent-sky font-semibold tracking-wider uppercase">
                       {selectedDomain.badge}
                     </span>
                   </div>
                 </div>
                 <button
                   onClick={() => setSelectedDomain(null)}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
+                  className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
                   aria-label="Close"
                 >
                   <X className="w-6 h-6" />

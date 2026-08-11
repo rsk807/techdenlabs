@@ -300,7 +300,7 @@ export default function AboutMentor() {
             <button
               key={m.name}
               onClick={() => setActiveIndex(idx)}
-              className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-305 border cursor-pointer ${
+              className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-305 border cursor-pointer min-h-[44px] flex items-center ${
                 activeIndex === idx
                   ? "bg-slate-900/85 border-accent-sky text-white shadow-lg shadow-sky-500/10"
                   : "bg-slate-950/20 border-white/5 text-slate-400 hover:text-white hover:border-white/10"
@@ -321,14 +321,14 @@ export default function AboutMentor() {
           {/* Navigation Arrows (Desktop) */}
           <button
             onClick={handlePrev}
-            className="absolute left-0 top-1/3 -translate-y-1/2 hidden xl:flex items-center justify-center w-12 h-12 rounded-full bg-slate-900/60 border border-white/10 text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all duration-200 z-20 hover:scale-105 cursor-pointer"
+            className="absolute left-0 top-1/3 -translate-y-1/2 hidden xl:flex items-center justify-center w-12 h-12 rounded-full bg-slate-900/60 border border-white/10 text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all duration-200 z-20 hover:scale-105 cursor-pointer min-h-[44px] min-w-[44px]"
             aria-label="Previous Team Member"
           >
             <ChevronLeft className="w-6 h-6" />
           </button>
           <button
             onClick={handleNext}
-            className="absolute right-0 top-1/3 -translate-y-1/2 hidden xl:flex items-center justify-center w-12 h-12 rounded-full bg-slate-900/60 border border-white/10 text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all duration-200 z-20 hover:scale-105 cursor-pointer"
+            className="absolute right-0 top-1/3 -translate-y-1/2 hidden xl:flex items-center justify-center w-12 h-12 rounded-full bg-slate-900/60 border border-white/10 text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all duration-200 z-20 hover:scale-105 cursor-pointer min-h-[44px] min-w-[44px]"
             aria-label="Next Team Member"
           >
             <ChevronRight className="w-6 h-6" />
@@ -364,10 +364,10 @@ export default function AboutMentor() {
                 <div className="lg:col-span-8 space-y-6">
                   <div>
                     <div className="flex flex-wrap items-center gap-3 mb-1">
-                      <h3 className="font-display text-3xl font-bold text-white">
+                      <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
                         {member.name}
                       </h3>
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold min-h-[32px]">
                         <GraduationCap className="w-3.5 h-3.5" />
                         {member.designation}
                       </span>
@@ -376,15 +376,15 @@ export default function AboutMentor() {
                           href={member.linkedin}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center p-2 rounded-lg bg-[#0A66C2] text-white hover:bg-[#004182] shadow-sm shadow-[#0A66C2]/30 hover:shadow-md transition-all duration-200 transform hover:-translate-y-0.5 cursor-pointer"
+                          className="inline-flex items-center justify-center p-2 rounded-lg bg-[#0A66C2] text-white hover:bg-[#004182] shadow-sm shadow-[#0A66C2]/30 hover:shadow-md transition-all duration-200 transform hover:-translate-y-0.5 cursor-pointer min-h-[36px] min-w-[36px]"
                           aria-label={`${member.name} LinkedIn Profile`}
                         >
                           <Linkedin className="w-4 h-4 fill-white" />
                         </a>
                       )}
                     </div>
-                    <div className="text-accent-sky font-semibold text-lg flex items-center gap-2">
-                      <span className="lg:text-[1.05rem] lg:tracking-tight lg:whitespace-nowrap">
+                    <div className="text-accent-sky font-semibold text-base sm:text-lg flex items-center gap-2">
+                      <span className="text-sm sm:text-base lg:text-[1.05rem] lg:tracking-tight break-words sm:whitespace-nowrap">
                         {member.role}
                       </span>
                     </div>
