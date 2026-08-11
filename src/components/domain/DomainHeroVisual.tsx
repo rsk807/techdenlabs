@@ -638,53 +638,188 @@ function renderBlueprint(slug: string) {
         </svg>
       );
 
-    // 4. Digital Forensics: Evidence Investigation Scene (Magnifier, Hard Drive, Timeline, Hex Grid)
+    // 4. Digital Forensics: Live Investigation Workstation (Forensic Disk Imaging, Active Hex Analysis, SHA-256 Trust Verification & Timeline Pipeline)
     case "digital-forensics":
     case "forensics":
       return (
-        <svg viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full max-h-[440px] object-contain">
-          {/* Hard Drive Platter / Magnetics */}
+        <svg viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full max-h-[440px] object-contain drop-shadow-[0_0_35px_rgba(0,242,254,0.25)]">
+          <defs>
+            {/* Forensic Workstation Glow & Depth Filters */}
+            <filter id="df-glow-cyan" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <filter id="df-glow-blue" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <filter id="df-glow-green" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+
+            {/* Faint Forensic Environment Grid */}
+            <pattern id="df-grid-system" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#38BDF8" strokeWidth="0.8" opacity="0.06" />
+            </pattern>
+
+            <linearGradient id="df-card-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#1E293B" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#0F172A" stopOpacity="0.98" />
+            </linearGradient>
+          </defs>
+
+          {/* Faint Grid System Background */}
+          <rect width="600" height="500" fill="url(#df-grid-system)" rx="16" opacity="0.8" />
+
+          {/* Soft Ambient Workstation Spotlight */}
+          <circle cx="300" cy="240" r="230" fill="#00F2FE" opacity="0.05" filter="blur(70px)" />
+
+          {/* Forensic Connecting Data Traces (Disk -> Hex Lens -> SHA-256 Card -> Timeline) */}
+          <path d="M 270 180 L 330 190" stroke="#00F2FE" strokeWidth="1.5" strokeDasharray="3 3" opacity="0.4" />
+          <path d="M 405 145 L 430 127" stroke="#10B981" strokeWidth="1.5" strokeDasharray="3 3" opacity="0.4" />
+
+          {/* Micro Data Flow Packets */}
+          <circle r="2.5" fill="#00F2FE" filter="url(#df-glow-cyan)">
+            <animateMotion path="M 270 180 L 330 190" dur="2.5s" repeatCount="indefinite" />
+          </circle>
+          <circle r="2.5" fill="#10B981" filter="url(#df-glow-green)">
+            <animateMotion path="M 405 145 L 430 127" dur="2.5s" begin="0.8s" repeatCount="indefinite" />
+          </circle>
+
+          {/* Forensic Hard Drive Platter (Active Imaging & Sector Analysis) */}
           <g>
-            <ellipse cx="220" cy="220" rx="100" ry="70" fill="#0F172A" stroke="#2563EB" strokeWidth="2" />
+            {/* Outer Magnetic Platter Surface */}
+            <ellipse cx="220" cy="220" rx="100" ry="70" fill="#0F172A" stroke="#2563EB" strokeWidth="2.2" filter="url(#df-glow-blue)" />
             <ellipse cx="220" cy="220" rx="60" ry="42" fill="#1E293B" stroke="#38BDF8" strokeWidth="1.5" />
             <ellipse cx="220" cy="220" rx="20" ry="14" fill="#0F172A" stroke="#2563EB" strokeWidth="2" />
-            {/* Sector track lines */}
-            <line x1="220" y1="150" x2="220" y2="290" stroke="#38BDF8" strokeWidth="1" strokeDasharray="3 3" opacity="0.4" />
-            <line x1="120" y1="220" x2="320" y2="220" stroke="#38BDF8" strokeWidth="1" strokeDasharray="3 3" opacity="0.4" />
-            <text x="180" y="310" fill="#94A3B8" fontSize="9" fontFamily="monospace">RAW DISK IMAGE</text>
+
+            {/* Sector Track Axes */}
+            <line x1="220" y1="150" x2="220" y2="290" stroke="#38BDF8" strokeWidth="1" strokeDasharray="3 3" opacity="0.35" />
+            <line x1="120" y1="220" x2="320" y2="220" stroke="#38BDF8" strokeWidth="1" strokeDasharray="3 3" opacity="0.35" />
+
+            {/* Faint Evidence Sector Highlight Arc */}
+            <path d="M 220 220 L 300 190 A 90 60 0 0 1 310 240 Z" fill="#00F2FE" opacity="0.15">
+              <animate attributeName="opacity" values="0.05;0.25;0.05" dur="3.5s" repeatCount="indefinite" />
+            </path>
+
+            {/* Concentric Pulse Rings Originating from Center Hub */}
+            <ellipse cx="220" cy="220" rx="20" ry="14" fill="none" stroke="#00F2FE" strokeWidth="1.2">
+              <animate attributeName="rx" values="20;95;20" dur="4s" repeatCount="indefinite" />
+              <animate attributeName="ry" values="14;66;14" dur="4s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0.7;0;0.7" dur="4s" repeatCount="indefinite" />
+            </ellipse>
+
+            {/* Rotating Radial Forensic Sector Scan Line */}
+            <g transform="translate(220, 220)">
+              <line x1="0" y1="0" x2="92" y2="-28" stroke="#00F2FE" strokeWidth="1.8" filter="url(#df-glow-cyan)">
+                <animateTransform
+                  attributeName="transform"
+                  type="rotate"
+                  from="0"
+                  to="360"
+                  dur="10s"
+                  repeatCount="indefinite"
+                />
+              </line>
+            </g>
+
+            {/* Platter Label */}
+            <text x="175" y="312" fill="#94A3B8" fontSize="9.5" fontFamily="monospace" letterSpacing="0.08em">RAW DISK IMAGE</text>
           </g>
 
-          {/* Forensic Magnifying Lens analyzing Memory/Hex Dump */}
-          <motion.g animate={{ y: [0, -6, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}>
-            <circle cx="370" cy="190" r="54" fill="#0F172A" fillOpacity="0.9" stroke="#38BDF8" strokeWidth="2.5" />
-            <line x1="410" y1="230" x2="460" y2="280" stroke="#38BDF8" strokeWidth="5" strokeLinecap="round" />
+          {/* Forensic Lens analyzing Active Hex Dump Matrix */}
+          <motion.g animate={{ y: [0, -5, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}>
+            {/* Lens Frame & Glass Surface */}
+            <circle cx="370" cy="190" r="58" fill="#0F172A" fillOpacity="0.95" stroke="#00F2FE" strokeWidth="2.5" filter="url(#df-glow-cyan)" />
+            <line x1="412" y1="232" x2="465" y2="285" stroke="#00F2FE" strokeWidth="5.5" strokeLinecap="round" />
+
+            {/* Subtle Lens Glare Curved Highlight */}
+            <path d="M 330 160 A 50 50 0 0 1 410 160" stroke="#FFFFFF" strokeWidth="1.2" opacity="0.35" fill="none" />
+
             {/* Hex Dump Matrix Inside Lens */}
-            <text x="335" y="172" fill="#38BDF8" fontSize="8" fontFamily="monospace">4D 5A 90 00</text>
-            <text x="335" y="186" fill="#FFFFFF" fontSize="8" fontFamily="monospace">03 00 00 00</text>
-            <text x="335" y="200" fill="#10B981" fontSize="8" fontFamily="monospace">04 00 00 00</text>
-            <text x="335" y="214" fill="#38BDF8" fontSize="8" fontFamily="monospace">FF FF 00 00</text>
+            <text x="335" y="172" fill="#38BDF8" fontSize="8.5" fontFamily="monospace" fontWeight="bold">4D 5A 90 00</text>
+            <text x="335" y="186" fill="#FFFFFF" fontSize="8.5" fontFamily="monospace" fontWeight="bold">03 00 00 00</text>
+            
+            {/* Pulsing Evidence Match Bytes */}
+            <text x="335" y="200" fill="#10B981" fontSize="8.5" fontFamily="monospace" fontWeight="bold">
+              04 00 00 00
+              <animate attributeName="opacity" values="0.7;1;0.7" dur="2s" repeatCount="indefinite" />
+            </text>
+            <text x="335" y="214" fill="#38BDF8" fontSize="8.5" fontFamily="monospace" fontWeight="bold">FF FF 00 00</text>
+
+            {/* Active Byte Scan Cursor Highlight Moving Across Rows */}
+            <rect x="333" y="163" width="18" height="12" rx="2" fill="#00F2FE" opacity="0.25">
+              <animate attributeName="x" values="333;352;371;390;333" dur="4s" repeatCount="indefinite" />
+              <animate attributeName="y" values="163;163;177;191;163" dur="4s" repeatCount="indefinite" />
+            </rect>
           </motion.g>
 
-          {/* Chronological Incident Timeline (Bottom) */}
+          {/* SHA-256 Verification Trust Card (Evidence Integrity Confirmed) */}
           <g>
-            <line x1="100" y1="380" x2="500" y2="380" stroke="#2563EB" strokeWidth="2" />
-            {/* Checkpoint 1: Infiltration */}
-            <circle cx="160" cy="380" r="6" fill="#0F172A" stroke="#EF4444" strokeWidth="2" />
-            <text x="135" y="405" fill="#EF4444" fontSize="8" fontWeight="bold">04:12 Ingress</text>
+            <rect x="400" y="75" width="165" height="52" rx="8" fill="url(#df-card-bg)" stroke="#10B981" strokeWidth="1.5" filter="url(#df-glow-green)" />
+            <rect x="400" y="75" width="165" height="52" rx="8" fill="none" stroke="#34D399" strokeWidth="1" opacity="0.8">
+              <animate attributeName="stroke-opacity" values="0.4;1;0.4" dur="3s" repeatCount="indefinite" />
+            </rect>
 
-            {/* Checkpoint 2: Persistence */}
-            <circle cx="280" cy="380" r="6" fill="#0F172A" stroke="#38BDF8" strokeWidth="2" />
-            <text x="252" y="405" fill="#38BDF8" fontSize="8" fontWeight="bold">04:18 Registry Mod</text>
+            {/* Verified Shield Checkmark Icon */}
+            <circle cx="418" cy="94" r="8" fill="#10B981" fillOpacity="0.2" stroke="#10B981" strokeWidth="1.2" />
+            <path d="M 414 94 L 417 97 L 423 91" stroke="#34D399" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
 
-            {/* Checkpoint 3: Exfiltration */}
-            <circle cx="420" cy="380" r="6" fill="#0F172A" stroke="#10B981" strokeWidth="2" />
-            <text x="390" y="405" fill="#10B981" fontSize="8" fontWeight="bold">04:30 Volatility Dump</text>
+            <text x="432" y="97" fill="#FFFFFF" fontSize="10" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.05em">SHA-256 VERIFIED</text>
+            <text x="412" y="114" fill="#10B981" fontSize="8" fontFamily="monospace">e3b0c44298fc1c149afb...</text>
           </g>
 
-          {/* Evidence Integrity Chain of Custody */}
-          <rect x="400" y="80" width="100" height="42" rx="6" fill="#0F172A" stroke="#2563EB" strokeWidth="1.2" />
-          <text x="410" y="98" fill="#FFFFFF" fontSize="9" fontWeight="bold">SHA-256 Verified</text>
-          <text x="410" y="112" fill="#10B981" fontSize="8" fontFamily="monospace">e3b0c44298fc...</text>
+          {/* Chronological Incident Timeline Pipeline (Active Forensic Pipeline) */}
+          <g>
+            {/* Timeline Base Rail */}
+            <line x1="80" y1="390" x2="520" y2="390" stroke="#2563EB" strokeWidth="2.5" />
+            <line x1="80" y1="390" x2="520" y2="390" stroke="#00F2FE" strokeWidth="1" opacity="0.6" />
+
+            {/* Slow Energy Pulse Traveling Workflow Pipeline */}
+            <circle cx="80" cy="390" r="4.5" fill="#00F2FE" filter="url(#df-glow-cyan)">
+              <animate attributeName="cx" values="80;520;80" dur="8s" repeatCount="indefinite" />
+            </circle>
+
+            {/* Checkpoint 1: Ingress (04:12) */}
+            <g>
+              <circle cx="150" cy="390" r="6" fill="#0F172A" stroke="#EF4444" strokeWidth="2" />
+              <circle cx="150" cy="390" r="6" fill="none" stroke="#EF4444" strokeWidth="1">
+                <animate attributeName="r" values="6;9.5;6" dur="3s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.8;0;0.8" dur="3s" repeatCount="indefinite" />
+              </circle>
+              <text x="125" y="415" fill="#EF4444" fontSize="8.5" fontFamily="sans-serif" fontWeight="bold">04:12 Ingress</text>
+            </g>
+
+            {/* Checkpoint 2: Registry Mod (04:18) */}
+            <g>
+              <circle cx="300" cy="390" r="6" fill="#0F172A" stroke="#38BDF8" strokeWidth="2" />
+              <circle cx="300" cy="390" r="6" fill="none" stroke="#38BDF8" strokeWidth="1">
+                <animate attributeName="r" values="6;9.5;6" dur="3s" begin="1s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.8;0;0.8" dur="3s" begin="1s" repeatCount="indefinite" />
+              </circle>
+              <text x="268" y="415" fill="#38BDF8" fontSize="8.5" fontFamily="sans-serif" fontWeight="bold">04:18 Registry Mod</text>
+            </g>
+
+            {/* Checkpoint 3: Volatility Dump (04:30) */}
+            <g>
+              <circle cx="450" cy="390" r="6" fill="#0F172A" stroke="#10B981" strokeWidth="2" />
+              <circle cx="450" cy="390" r="6" fill="none" stroke="#10B981" strokeWidth="1">
+                <animate attributeName="r" values="6;9.5;6" dur="3s" begin="2s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.8;0;0.8" dur="3s" begin="2s" repeatCount="indefinite" />
+              </circle>
+              <text x="415" y="415" fill="#10B981" fontSize="8.5" fontFamily="sans-serif" fontWeight="bold">04:30 Volatility Dump</text>
+            </g>
+          </g>
         </svg>
       );
 
