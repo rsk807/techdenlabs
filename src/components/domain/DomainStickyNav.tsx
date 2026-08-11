@@ -3,6 +3,8 @@
 import { useEffect, useState, useRef } from "react";
 import { ArrowLeft, FileText, Send, ChevronDown } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { getDomainBySlug } from "@/data/domains";
 
 interface NavLink {
   label: string;
@@ -31,21 +33,21 @@ const programGroups: ProgramGroup[] = [
   {
     category: "Cloud & Infrastructure",
     programs: [
-      { label: "AWS Cloud Computing", slug: "aws-cloud" },
+      { label: "AWS Cloud Computing", slug: "aws" },
       { label: "DevOps Engineering", slug: "devops" },
     ],
   },
   {
     category: "Security",
     programs: [
-      { label: "Cyber Security & SOC", slug: "cyber-security" },
+      { label: "Cyber Security & SOC", slug: "cybersecurity" },
       { label: "Digital Forensics", slug: "digital-forensics" },
     ],
   },
   {
     category: "Data & AI",
     programs: [
-      { label: "AI & Machine Learning", slug: "artificial-intelligence" },
+      { label: "AI & Machine Learning", slug: "ai-ml" },
       { label: "Big Data Technologies", slug: "big-data" },
       { label: "DBMS & SQL", slug: "dbms" },
     ],
@@ -53,8 +55,8 @@ const programGroups: ProgramGroup[] = [
   {
     category: "Systems",
     programs: [
-      { label: "Computer Networks", slug: "computer-networking" },
-      { label: "Operating Systems", slug: "operating-systems" },
+      { label: "Computer Networks", slug: "networks" },
+      { label: "Operating Systems", slug: "os" },
     ],
   },
 ];
@@ -74,10 +76,21 @@ export default function DomainStickyNav({
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
 
+  const activeDomain = getDomainBySlug(currentSlug);
   const currentProgram = programGroups
     .flatMap((g) => g.programs)
-    .find((p) => p.slug === currentSlug);
+    .find((p) => {
+      if (!activeDomain) return false;
+      return p.slug === activeDomain.slug || activeDomain.aliases.includes(p.slug);
+    });
+
+  const handleProgramNavigation = (progSlug: string) => {
+    setIsDropdownOpen(false);
+    router.push(`/domains/${progSlug}`);
+    window.scrollTo({ top: 0, left: 0 });
+  };
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -184,7 +197,10 @@ export default function DomainStickyNav({
                       AVAILABLE PROGRAMS
                     </span>
                     {programGroups.map((group) => {
-                      const availableProgs = group.programs.filter((p) => p.slug !== currentSlug);
+                      const availableProgs = group.programs.filter((p) => {
+                        if (!activeDomain) return true;
+                        return p.slug !== activeDomain.slug && !activeDomain.aliases.includes(p.slug);
+                      });
                       if (availableProgs.length === 0) return null;
 
                       return (
@@ -197,9 +213,9 @@ export default function DomainStickyNav({
                               <Link
                                 key={prog.slug}
                                 href={`/domains/${prog.slug}`}
-                                onClick={() => {
-                                  setIsDropdownOpen(false);
-                                  window.scrollTo({ top: 0 });
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  handleProgramNavigation(prog.slug);
                                 }}
                                 className="text-[11px] py-1.5 px-2 rounded-lg font-medium text-slate-350 hover:text-white focus:text-white hover:bg-white/[0.05] focus:bg-white/[0.05] outline-none transition-all duration-200 block border border-transparent hover:border-white/5 focus:border-white/10"
                                 tabIndex={0}
@@ -301,7 +317,10 @@ export default function DomainStickyNav({
                       AVAILABLE PROGRAMS
                     </span>
                     {programGroups.map((group) => {
-                      const availableProgs = group.programs.filter((p) => p.slug !== currentSlug);
+                      const availableProgs = group.programs.filter((p) => {
+                        if (!activeDomain) return true;
+                        return p.slug !== activeDomain.slug && !activeDomain.aliases.includes(p.slug);
+                      });
                       if (availableProgs.length === 0) return null;
 
                       return (
@@ -314,9 +333,9 @@ export default function DomainStickyNav({
                               <Link
                                 key={prog.slug}
                                 href={`/domains/${prog.slug}`}
-                                onClick={() => {
-                                  setIsDropdownOpen(false);
-                                  window.scrollTo({ top: 0 });
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  handleProgramNavigation(prog.slug);
                                 }}
                                 className="text-[10.5px] py-1.5 px-2 rounded-lg font-medium text-slate-350 hover:text-white hover:bg-white/[0.05] transition-all duration-200 block border border-transparent"
                                 tabIndex={0}
