@@ -785,56 +785,56 @@ function renderBlueprint(slug: string) {
             <line x1="80" y1="390" x2="520" y2="390" stroke="#2563EB" strokeWidth="2.5" opacity="0.4" />
             <line x1="80" y1="390" x2="520" y2="390" stroke="#00F2FE" strokeWidth="1" opacity="0.6" />
 
-            {/* Trailing Light Tail Behind Evidence Marker (Slower 18s Cycle) */}
+            {/* Trailing Light Tail Behind Evidence Marker (Synchronized 18s Travel) */}
             <circle cx="80" cy="390" r="3.5" opacity="0.5">
               <animate attributeName="cx" values="80;520;80" dur="18s" repeatCount="indefinite" />
               <animate
                 attributeName="fill"
                 values="#EF4444;#EF4444;#38BDF8;#10B981;#10B981;#38BDF8;#EF4444;#EF4444"
-                keyTimes="0;0.15;0.35;0.5;0.65;0.85;0.95;1"
+                keyTimes="0;0.16;0.25;0.42;0.58;0.75;0.84;1"
                 dur="18s"
                 repeatCount="indefinite"
               />
             </circle>
 
-            {/* Slower Moving Evidence Marker (18s Travel) with Dynamic Color Transitions */}
+            {/* Moving Evidence Marker (Synchronized 18s Travel with Region Color Transition) */}
             <circle cx="80" cy="390" r="6" filter="url(#df-glow-cyan)">
               <animate attributeName="cx" values="80;520;80" dur="18s" repeatCount="indefinite" />
               <animate
                 attributeName="fill"
                 values="#EF4444;#EF4444;#38BDF8;#10B981;#10B981;#38BDF8;#EF4444;#EF4444"
-                keyTimes="0;0.15;0.35;0.5;0.65;0.85;0.95;1"
+                keyTimes="0;0.16;0.25;0.42;0.58;0.75;0.84;1"
                 dur="18s"
                 repeatCount="indefinite"
               />
             </circle>
 
-            {/* Checkpoint 1: Ingress (04:12 Red Region) */}
+            {/* Checkpoint 1: Ingress (04:12 Red Region, Arrives at t=0.08 & 0.92) */}
             <g>
               <circle cx="150" cy="390" r="6.5" fill="#0F172A" stroke="#EF4444" strokeWidth="2" />
-              <circle cx="150" cy="390" r="6.5" fill="none" stroke="#EF4444" strokeWidth="1.5">
-                <animate attributeName="r" values="6.5;6.5;12;6.5;6.5;12;6.5" keyTimes="0;0.05;0.10;0.15;0.85;0.90;1" dur="18s" repeatCount="indefinite" />
-                <animate attributeName="opacity" values="0.4;0.4;1;0.4;0.4;1;0.4" keyTimes="0;0.05;0.10;0.15;0.85;0.90;1" dur="18s" repeatCount="indefinite" />
+              <circle cx="150" cy="390" r="6.5" fill="none" stroke="#EF4444" strokeWidth="1.8">
+                <animate attributeName="r" values="6.5;6.5;13.5;6.5;6.5;13.5;6.5" keyTimes="0;0.05;0.08;0.11;0.89;0.92;1" dur="18s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.2;0.2;1;0.2;0.2;1;0.2" keyTimes="0;0.05;0.08;0.11;0.89;0.92;1" dur="18s" repeatCount="indefinite" />
               </circle>
               <text x="150" y="418" fill="#EF4444" fontSize="11" fontFamily="sans-serif" fontWeight="800" textAnchor="middle" letterSpacing="0.04em">04:12 Ingress</text>
             </g>
 
-            {/* Checkpoint 2: Registry Mod (04:18 Blue Region) */}
+            {/* Checkpoint 2: Registry Mod (04:18 Blue Region, Arrives at t=0.25 & 0.75) */}
             <g>
               <circle cx="300" cy="390" r="6.5" fill="#0F172A" stroke="#38BDF8" strokeWidth="2" />
-              <circle cx="300" cy="390" r="6.5" fill="none" stroke="#38BDF8" strokeWidth="1.5">
-                <animate attributeName="r" values="6.5;6.5;12;6.5;6.5;12;6.5" keyTimes="0;0.22;0.27;0.32;0.68;0.73;1" dur="18s" repeatCount="indefinite" />
-                <animate attributeName="opacity" values="0.4;0.4;1;0.4;0.4;1;0.4" keyTimes="0;0.22;0.27;0.32;0.68;0.73;1" dur="18s" repeatCount="indefinite" />
+              <circle cx="300" cy="390" r="6.5" fill="none" stroke="#38BDF8" strokeWidth="1.8">
+                <animate attributeName="r" values="6.5;6.5;13.5;6.5;6.5;13.5;6.5" keyTimes="0;0.22;0.25;0.28;0.72;0.75;1" dur="18s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.2;0.2;1;0.2;0.2;1;0.2" keyTimes="0;0.22;0.25;0.28;0.72;0.75;1" dur="18s" repeatCount="indefinite" />
               </circle>
               <text x="300" y="418" fill="#38BDF8" fontSize="11" fontFamily="sans-serif" fontWeight="800" textAnchor="middle" letterSpacing="0.04em">04:18 Registry Mod</text>
             </g>
 
-            {/* Checkpoint 3: Volatility Dump (04:30 Green Region) */}
+            {/* Checkpoint 3: Volatility Dump (04:30 Green Region, Arrives at t=0.42 & 0.58) */}
             <g>
               <circle cx="450" cy="390" r="6.5" fill="#0F172A" stroke="#10B981" strokeWidth="2" />
-              <circle cx="450" cy="390" r="6.5" fill="none" stroke="#10B981" strokeWidth="1.5">
-                <animate attributeName="r" values="6.5;6.5;12;6.5;6.5;12;6.5" keyTimes="0;0.40;0.45;0.50;0.52;0.57;1" dur="18s" repeatCount="indefinite" />
-                <animate attributeName="opacity" values="0.4;0.4;1;0.4;0.4;1;0.4" keyTimes="0;0.40;0.45;0.50;0.52;0.57;1" dur="18s" repeatCount="indefinite" />
+              <circle cx="450" cy="390" r="6.5" fill="none" stroke="#10B981" strokeWidth="1.8">
+                <animate attributeName="r" values="6.5;6.5;13.5;6.5;6.5;13.5;6.5" keyTimes="0;0.39;0.42;0.45;0.55;0.58;1" dur="18s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.2;0.2;1;0.2;0.2;1;0.2" keyTimes="0;0.39;0.42;0.45;0.55;0.58;1" dur="18s" repeatCount="indefinite" />
               </circle>
               <text x="450" y="418" fill="#10B981" fontSize="11" fontFamily="sans-serif" fontWeight="800" textAnchor="middle" letterSpacing="0.04em">04:30 Volatility Dump</text>
             </g>
