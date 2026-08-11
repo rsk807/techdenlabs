@@ -1,5 +1,4 @@
 import { memo } from "react";
-import { motion } from "framer-motion";
 
 interface DomainHeroVisualProps {
   slug: string;
@@ -739,7 +738,8 @@ function renderBlueprint(slug: string) {
           </g>
 
           {/* Forensic Lens analyzing Active Hex Dump Matrix */}
-          <motion.g animate={{ y: [0, -5, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}>
+          <g>
+            <animateTransform attributeName="transform" type="translate" values="0 0; 0 -5; 0 0" dur="4s" repeatCount="indefinite" />
             {/* Lens Frame & Glass Surface */}
             <circle cx="370" cy="190" r="58" fill="#0F172A" fillOpacity="0.95" stroke="#00F2FE" strokeWidth="2.5" filter="url(#df-glow-cyan)" />
             <line x1="412" y1="232" x2="465" y2="285" stroke="#00F2FE" strokeWidth="5.5" strokeLinecap="round" />
@@ -763,7 +763,7 @@ function renderBlueprint(slug: string) {
               <animate attributeName="x" values="333;352;371;390;333" dur="4s" repeatCount="indefinite" />
               <animate attributeName="y" values="163;163;177;191;163" dur="4s" repeatCount="indefinite" />
             </rect>
-          </motion.g>
+          </g>
 
           {/* SHA-256 Verification Trust Card (Evidence Integrity Confirmed) */}
           <g>

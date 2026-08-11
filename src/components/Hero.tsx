@@ -101,7 +101,7 @@ export default function Hero() {
           </div>
 
           {/* Right Column: Living Technology Ecosystem Visual */}
-          <div className="lg:col-span-5 flex items-center justify-center relative mt-6 lg:mt-0">
+          <div className="lg:col-span-5 flex items-center justify-center relative mt-6 lg:-mt-10 xl:-mt-12">
             <TechEcosystemVisual />
           </div>
         </div>
