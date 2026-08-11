@@ -204,7 +204,7 @@ export default function DomainHero({ domain, onPreviewBrochure }: DomainHeroProp
       <DomainHeroVisual slug={domain.slug} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-2xl lg:max-w-[740px] xl:max-w-[780px] space-y-6">
+        <div className="max-w-2xl lg:max-w-[690px] xl:max-w-[730px] space-y-6">
           {/* Badge & Icon Pill */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -260,7 +260,7 @@ export default function DomainHero({ domain, onPreviewBrochure }: DomainHeroProp
 
             <button
               onClick={handleScrollToEnquiry}
-              className="h-11 w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 rounded-full text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] border border-transparent hover:border-white/10 transition-all cursor-pointer active:scale-95 min-h-[44px]"
+              className="h-11 w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 rounded-full text-xs sm:text-sm font-medium text-slate-350 hover:text-white hover:bg-white/[0.05] border border-transparent hover:border-white/10 transition-all cursor-pointer active:scale-95 min-h-[44px]"
             >
               <span>Enquire</span>
               <ArrowRight className="w-3.5 h-3.5 text-accent-sky" />
@@ -272,7 +272,7 @@ export default function DomainHero({ domain, onPreviewBrochure }: DomainHeroProp
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, delay: 0.18 }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.18fr] gap-2.5 sm:gap-3 pt-3 w-full max-w-full sm:max-w-[740px] xl:max-w-[780px]"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.18fr] gap-2.5 sm:gap-3 pt-3 w-full max-w-full sm:max-w-[690px] xl:max-w-[730px]"
           >
             {/* Card 1: Sessions */}
             <div className="premium-glass-card h-auto py-3 px-3.5 rounded-xl flex items-center gap-2.5 min-h-[74px]">
@@ -340,7 +340,7 @@ export default function DomainHero({ domain, onPreviewBrochure }: DomainHeroProp
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, delay: 0.24 }}
-            className="w-full max-w-full sm:max-w-[740px] xl:max-w-[780px] rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.25),inset_0_1px_0_0_rgba(255,255,255,0.08)] px-4 py-3 sm:px-6 sm:py-3.5 mt-4"
+            className="w-full max-w-full sm:max-w-[690px] xl:max-w-[730px] rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.25),inset_0_1px_0_0_rgba(255,255,255,0.08)] px-4 py-3 sm:px-6 sm:py-3.5 mt-4"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-4 sm:gap-x-6 gap-y-2.5 items-center">
               {trustFeatures.map((feature, idx) => (

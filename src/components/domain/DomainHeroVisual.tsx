@@ -8,7 +8,7 @@ interface DomainHeroVisualProps {
 
 export default function DomainHeroVisual({ slug }: DomainHeroVisualProps) {
   return (
-    <div className="absolute right-0 top-1/2 -translate-y-1/2 w-full max-w-[280px] sm:max-w-[340px] lg:max-w-none lg:w-5/12 h-full opacity-80 sm:opacity-90 lg:opacity-100 pointer-events-none z-0 flex items-center justify-center pr-2 lg:pr-6 shrink-0">
+    <div className="absolute right-0 top-1/2 -translate-y-1/2 w-full max-w-[260px] sm:max-w-[310px] lg:max-w-none lg:w-[44%] xl:w-5/12 h-full opacity-80 sm:opacity-90 lg:opacity-100 pointer-events-none z-0 flex items-center justify-center pr-3 sm:pr-6 lg:pr-8 xl:pr-12 shrink-0 transform scale-[0.91] origin-center lg:origin-right-center">
       {renderBlueprint(slug)}
     </div>
   );
