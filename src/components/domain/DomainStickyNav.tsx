@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef } from "react";
 import { ArrowLeft, FileText, Send, ChevronDown } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { getDomainBySlug } from "@/data/domains";
 
 interface NavLink {
@@ -89,6 +89,7 @@ export default function DomainStickyNav({
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
+  const router = useRouter();
 
   const activeDomain = getDomainBySlug(currentSlug);
   const currentProgram = programGroups
@@ -98,7 +99,13 @@ export default function DomainStickyNav({
       return p.slug === activeDomain.slug || activeDomain.aliases.includes(p.slug);
     });
 
-  // Close dropdown reactively when route changes (after Link navigation completes)
+  const handleProgramClick = (progSlug: string) => {
+    const route = PROGRAM_ROUTES[progSlug] || `/domains/${progSlug}`;
+    setIsDropdownOpen(false);
+    router.push(route);
+  };
+
+  // Close dropdown reactively when route changes
   useEffect(() => {
     setIsDropdownOpen(false);
   }, [pathname]);
@@ -222,14 +229,15 @@ export default function DomainStickyNav({
                           </span>
                           <div className="flex flex-col gap-0.5">
                             {availableProgs.map((prog) => (
-                              <Link
+                              <button
                                 key={prog.slug}
-                                href={PROGRAM_ROUTES[prog.slug] || `/domains/${prog.slug}`}
-                                className="text-[11px] py-1.5 px-2 rounded-lg font-medium text-slate-350 hover:text-white focus:text-white hover:bg-white/[0.05] focus:bg-white/[0.05] outline-none transition-all duration-200 block border border-transparent hover:border-white/5 focus:border-white/10"
+                                type="button"
+                                onClick={() => handleProgramClick(prog.slug)}
+                                className="text-[11px] py-1.5 px-2 rounded-lg font-medium text-slate-350 hover:text-white focus:text-white hover:bg-white/[0.05] focus:bg-white/[0.05] outline-none transition-all duration-200 block w-full text-left border border-transparent hover:border-white/5 focus:border-white/10 cursor-pointer"
                                 tabIndex={0}
                               >
                                 {prog.label}
-                              </Link>
+                              </button>
                             ))}
                           </div>
                         </div>
@@ -338,14 +346,15 @@ export default function DomainStickyNav({
                           </span>
                           <div className="flex flex-col gap-0.5">
                             {availableProgs.map((prog) => (
-                              <Link
+                              <button
                                 key={prog.slug}
-                                href={PROGRAM_ROUTES[prog.slug] || `/domains/${prog.slug}`}
-                                className="text-[10.5px] py-1.5 px-2 rounded-lg font-medium text-slate-350 hover:text-white hover:bg-white/[0.05] transition-all duration-200 block border border-transparent"
+                                type="button"
+                                onClick={() => handleProgramClick(prog.slug)}
+                                className="text-[10.5px] py-1.5 px-2 rounded-lg font-medium text-slate-350 hover:text-white hover:bg-white/[0.05] transition-all duration-200 block w-full text-left border border-transparent cursor-pointer"
                                 tabIndex={0}
                               >
                                 {prog.label}
-                              </Link>
+                              </button>
                             ))}
                           </div>
                         </div>
