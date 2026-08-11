@@ -3,7 +3,6 @@
 import { useEffect, useState, useRef } from "react";
 import { ArrowLeft, FileText, Send, ChevronDown } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { getDomainBySlug } from "@/data/domains";
 
 interface NavLink {
@@ -29,6 +28,18 @@ interface ProgramGroup {
   }[];
 }
 
+const PROGRAM_ROUTES: Record<string, string> = {
+  aws: "/domains/aws",
+  devops: "/domains/devops",
+  cybersecurity: "/domains/cybersecurity",
+  forensics: "/domains/digital-forensics",
+  aiml: "/domains/ai-ml",
+  bigdata: "/domains/big-data",
+  dbms: "/domains/dbms",
+  networks: "/domains/networks",
+  os: "/domains/os"
+};
+
 const programGroups: ProgramGroup[] = [
   {
     category: "Cloud & Infrastructure",
@@ -41,14 +52,14 @@ const programGroups: ProgramGroup[] = [
     category: "Security",
     programs: [
       { label: "Cyber Security & SOC", slug: "cybersecurity" },
-      { label: "Digital Forensics", slug: "digital-forensics" },
+      { label: "Digital Forensics", slug: "forensics" },
     ],
   },
   {
     category: "Data & AI",
     programs: [
-      { label: "AI & Machine Learning", slug: "ai-ml" },
-      { label: "Big Data Technologies", slug: "big-data" },
+      { label: "AI & Machine Learning", slug: "aiml" },
+      { label: "Big Data Technologies", slug: "bigdata" },
       { label: "DBMS & SQL", slug: "dbms" },
     ],
   },
@@ -76,7 +87,6 @@ export default function DomainStickyNav({
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const router = useRouter();
 
   const activeDomain = getDomainBySlug(currentSlug);
   const currentProgram = programGroups
@@ -86,11 +96,7 @@ export default function DomainStickyNav({
       return p.slug === activeDomain.slug || activeDomain.aliases.includes(p.slug);
     });
 
-  const handleProgramNavigation = (progSlug: string) => {
-    setIsDropdownOpen(false);
-    router.push(`/domains/${progSlug}`);
-    window.scrollTo({ top: 0, left: 0 });
-  };
+  const closeDropdown = () => setIsDropdownOpen(false);
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -212,11 +218,8 @@ export default function DomainStickyNav({
                             {availableProgs.map((prog) => (
                               <Link
                                 key={prog.slug}
-                                href={`/domains/${prog.slug}`}
-                                onClick={(e) => {
-                                  e.preventDefault();
-                                  handleProgramNavigation(prog.slug);
-                                }}
+                                href={PROGRAM_ROUTES[prog.slug] || `/domains/${prog.slug}`}
+                                onClick={closeDropdown}
                                 className="text-[11px] py-1.5 px-2 rounded-lg font-medium text-slate-350 hover:text-white focus:text-white hover:bg-white/[0.05] focus:bg-white/[0.05] outline-none transition-all duration-200 block border border-transparent hover:border-white/5 focus:border-white/10"
                                 tabIndex={0}
                               >
@@ -332,11 +335,8 @@ export default function DomainStickyNav({
                             {availableProgs.map((prog) => (
                               <Link
                                 key={prog.slug}
-                                href={`/domains/${prog.slug}`}
-                                onClick={(e) => {
-                                  e.preventDefault();
-                                  handleProgramNavigation(prog.slug);
-                                }}
+                                href={PROGRAM_ROUTES[prog.slug] || `/domains/${prog.slug}`}
+                                onClick={closeDropdown}
                                 className="text-[10.5px] py-1.5 px-2 rounded-lg font-medium text-slate-350 hover:text-white hover:bg-white/[0.05] transition-all duration-200 block border border-transparent"
                                 tabIndex={0}
                               >
