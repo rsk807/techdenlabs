@@ -229,23 +229,6 @@ function renderBlueprint(slug: string) {
           {/* Ambient Background Radial Spotlight */}
           <circle cx="300" cy="240" r="220" fill="#06B6D4" opacity="0.05" filter="blur(65px)" />
 
-          {/* 100% Perfectly Vertical Connectors with Precision Stage Anchor Terminal Dots */}
-          {/* Git SCM (Center x=137.5, y=98) -> CODE Stage Anchor (137.5, 160) */}
-          <path d="M 137.5 98 V 160" stroke="#38BDF8" strokeWidth="1.8" strokeDasharray="4 4" opacity="0.75" />
-          <circle cx="137.5" cy="160" r="3.5" fill="#00F2FE" filter="url(#glow-cyan)" />
-
-          {/* Docker (Center x=237.5, y=98) -> BUILD Stage Anchor (237.5, 170) */}
-          <path d="M 237.5 98 V 170" stroke="#38BDF8" strokeWidth="1.8" strokeDasharray="4 4" opacity="0.75" />
-          <circle cx="237.5" cy="170" r="3.5" fill="#00F2FE" filter="url(#glow-cyan)" />
-
-          {/* Kubernetes (Center x=462.5, y=98) -> DEPLOY Stage Anchor (462.5, 160) */}
-          <path d="M 462.5 98 V 160" stroke="#38BDF8" strokeWidth="1.8" strokeDasharray="4 4" opacity="0.75" />
-          <circle cx="462.5" cy="160" r="3.5" fill="#00F2FE" filter="url(#glow-cyan)" />
-
-          {/* Telemetry (Center x=300, y=362) -> MONITOR Stage Anchor (300, 320) */}
-          <path d="M 300 362 V 320" stroke="#38BDF8" strokeWidth="1.8" strokeDasharray="4 4" opacity="0.75" />
-          <circle cx="300" cy="320" r="3.5" fill="#00F2FE" filter="url(#glow-cyan)" />
-
           {/* 1. Engineered Base Channel Track */}
           <path
             d="M 180 240 C 180 160, 260 160, 300 240 C 340 320, 420 320, 420 240 C 420 160, 340 160, 300 240 C 260 320, 180 320, 180 240 Z"
@@ -279,24 +262,38 @@ function renderBlueprint(slug: string) {
             <animate attributeName="stroke-dashoffset" from="0" to="-128" dur="6s" repeatCount="indefinite" />
           </path>
 
-          {/* Precision 8-Stage DevOps Lifecycle Labels (100% Aligned to Connector Anchor Points) */}
+          {/* Structured Enterprise 7-Stage DevOps Lifecycle Labels Along Infinity Path */}
           <g opacity="1.0">
-            {/* Left Loop: Development Phase */}
+            {/* Left Side Loop: Development Phase */}
             <text x="82" y="244" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="end">PLAN</text>
-            <text x="137.5" y="144" fill="#38BDF8" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="middle">CODE</text>
-            <text x="237.5" y="152" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="middle">BUILD</text>
-            <text x="237.5" y="335" fill="#38BDF8" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="middle">TEST</text>
+            <text x="125" y="165" fill="#38BDF8" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="end">CODE</text>
+            <text x="235" y="152" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="end">BUILD</text>
+            <text x="235" y="335" fill="#38BDF8" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="end">TEST</text>
 
-            {/* Center Intersection: Release Stage */}
-            <text x="300" y="195" fill="#FFFFFF" fontSize="11.5" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.1em" textAnchor="middle">RELEASE</text>
-
-            {/* Right Loop: Operations Phase */}
-            <text x="462.5" y="144" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="middle">DEPLOY</text>
+            {/* Right Side Loop: Operations Phase */}
+            <text x="365" y="152" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="start">DEPLOY</text>
             <text x="518" y="244" fill="#38BDF8" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="start">OPERATE</text>
-            <text x="300" y="342" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="middle">MONITOR</text>
+            <text x="365" y="335" fill="#00F2FE" fontSize="11" fontFamily="sans-serif" fontWeight="800" letterSpacing="0.08em" textAnchor="start">MONITOR</text>
           </g>
 
-          {/* Perfectly Aligned Ecosystem Tool Cards (Y-Level = 40) */}
+          {/* 2 Animated Flow Particles Traveling Infinity Path Continuously */}
+          <circle cx="0" cy="0" r="4.5" fill="#00F2FE" filter="url(#glow-cyan)">
+            <animateMotion
+              path="M 180 240 C 180 160, 260 160, 300 240 C 340 320, 420 320, 420 240 C 420 160, 340 160, 300 240 C 260 320, 180 320, 180 240 Z"
+              dur="6s"
+              repeatCount="indefinite"
+            />
+          </circle>
+          <circle cx="0" cy="0" r="4" fill="#38BDF8" filter="url(#glow-cyan)">
+            <animateMotion
+              path="M 180 240 C 180 160, 260 160, 300 240 C 340 320, 420 320, 420 240 C 420 160, 340 160, 300 240 C 260 320, 180 320, 180 240 Z"
+              dur="6s"
+              begin="3s"
+              repeatCount="indefinite"
+            />
+          </circle>
+
+          {/* Supporting Ecosystem Component Cards */}
 
           {/* Tool Node 1: GIT SCM (Top Left, x=75..200, center x=137.5, y=40) */}
           <g>
@@ -343,9 +340,9 @@ function renderBlueprint(slug: string) {
             <text x="277.5" y="402" fill="#38BDF8" fontSize="8" fontFamily="monospace">Metrics &amp; Logs</text>
           </g>
 
-          {/* Concentric Center Hub Core (Zero Wobble Alignment at 300, 240) */}
+          {/* Clean Orchestration Core Hub (Zero Text) */}
           <g>
-            {/* Outer Soft Radiating Pulse Ring */}
+            {/* Outer Radiating Pulse Ring */}
             <circle cx="300" cy="240" r="32" fill="none" stroke="#00F2FE" strokeWidth="1" opacity="0.5">
               <animate attributeName="r" values="24;40;24" dur="4s" repeatCount="indefinite" />
               <animate attributeName="opacity" values="0.7;0;0.7" dur="4s" repeatCount="indefinite" />
@@ -376,7 +373,7 @@ function renderBlueprint(slug: string) {
               </g>
             </g>
 
-            {/* Concentric Inner Glowing White Core */}
+            {/* Central Inner Glowing White Core Node */}
             <circle cx="300" cy="240" r="3" fill="#FFFFFF" filter="url(#glow-cyan)" />
           </g>
         </svg>
