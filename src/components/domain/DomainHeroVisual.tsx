@@ -482,35 +482,47 @@ function renderBlueprint(slug: string) {
           <line x1="300" y1="45" x2="300" y2="435" stroke="#38BDF8" strokeWidth="1" strokeDasharray="4 4" opacity="0.25" />
           <line x1="105" y1="240" x2="495" y2="240" stroke="#38BDF8" strokeWidth="1" strokeDasharray="4 4" opacity="0.25" />
 
-          {/* High-Visibility Connecting Telemetry Paths (Cards to Shield) */}
-          {/* Top-Left: SIEM -> Shield */}
-          <path d="M 215 145 L 250 170" stroke="#00F2FE" strokeWidth="2.5" filter="url(#soc-glow-cyan)" />
-          {/* Top-Right: EDR -> Shield */}
-          <path d="M 385 145 L 350 170" stroke="#00F2FE" strokeWidth="2.5" filter="url(#soc-glow-cyan)" />
-          {/* Bottom-Left: Firewall -> Shield */}
-          <path d="M 215 355 L 250 310" stroke="#38BDF8" strokeWidth="2.5" filter="url(#soc-glow-blue)" />
-          {/* Bottom-Right: VAPT -> Shield */}
-          <path d="M 385 355 L 350 310" stroke="#38BDF8" strokeWidth="2.5" filter="url(#soc-glow-blue)" />
+          {/* High-Visibility Connecting Telemetry Paths (Cards to Central Lock Core) */}
+          {/* Top-Left: SIEM / Splunk -> Central Lock */}
+          <path d="M 165 120 C 230 120, 250 240, 285 240" stroke="#00F2FE" strokeWidth="3" strokeDasharray="8 4" filter="url(#soc-glow-cyan)" />
+          
+          {/* Top-Right: EDR / Telemetry -> Central Lock */}
+          <path d="M 435 120 C 370 120, 350 240, 315 240" stroke="#00F2FE" strokeWidth="3" strokeDasharray="8 4" filter="url(#soc-glow-cyan)" />
+          
+          {/* Bottom-Left: Firewall / IDS -> Central Lock */}
+          <path d="M 165 360 C 230 360, 250 240, 285 240" stroke="#38BDF8" strokeWidth="3" strokeDasharray="8 4" filter="url(#soc-glow-blue)" />
+          
+          {/* Bottom-Right: VAPT Scanning -> Central Lock */}
+          <path d="M 435 360 C 370 360, 350 240, 315 240" stroke="#38BDF8" strokeWidth="3" strokeDasharray="8 4" filter="url(#soc-glow-blue)" />
 
-          {/* Animated Security Telemetry Packets Flowing to Shield */}
-          <circle r="3.5" fill="#00F2FE" filter="url(#soc-glow-cyan)">
-            <animateMotion path="M 215 145 L 250 170" dur="1.5s" repeatCount="indefinite" />
+          {/* Animated Security Telemetry Stream Packets Flowing Directly into Central Lock */}
+          <circle r="4" fill="#00F2FE" filter="url(#soc-glow-cyan)">
+            <animateMotion path="M 165 120 C 230 120, 250 240, 285 240" dur="1.8s" repeatCount="indefinite" />
           </circle>
-          <circle r="3.5" fill="#00F2FE" filter="url(#soc-glow-cyan)">
-            <animateMotion path="M 385 145 L 350 170" dur="1.5s" repeatCount="indefinite" begin="0.4s" />
+          <circle r="3" fill="#60A5FA" filter="url(#soc-glow-cyan)">
+            <animateMotion path="M 165 120 C 230 120, 250 240, 285 240" dur="1.8s" begin="0.9s" repeatCount="indefinite" />
           </circle>
-          <circle r="3.5" fill="#38BDF8" filter="url(#soc-glow-blue)">
-            <animateMotion path="M 215 355 L 250 310" dur="1.5s" repeatCount="indefinite" begin="0.8s" />
+
+          <circle r="4" fill="#00F2FE" filter="url(#soc-glow-cyan)">
+            <animateMotion path="M 435 120 C 370 120, 350 240, 315 240" dur="1.8s" repeatCount="indefinite" begin="0.4s" />
           </circle>
-          <circle r="3.5" fill="#38BDF8" filter="url(#soc-glow-blue)">
-            <animateMotion path="M 385 355 L 350 310" dur="1.5s" repeatCount="indefinite" begin="0.2s" />
+          <circle r="3" fill="#60A5FA" filter="url(#soc-glow-cyan)">
+            <animateMotion path="M 435 120 C 370 120, 350 240, 315 240" dur="1.8s" begin="1.3s" repeatCount="indefinite" />
+          </circle>
+
+          <circle r="4" fill="#38BDF8" filter="url(#soc-glow-blue)">
+            <animateMotion path="M 165 360 C 230 360, 250 240, 285 240" dur="1.8s" repeatCount="indefinite" begin="0.8s" />
+          </circle>
+
+          <circle r="4" fill="#38BDF8" filter="url(#soc-glow-blue)">
+            <animateMotion path="M 435 360 C 370 360, 350 240, 315 240" dur="1.8s" repeatCount="indefinite" begin="0.2s" />
           </circle>
 
           {/* Multi-Layered Central SOC Shield Core */}
           <g>
             {/* Outer Shield: Perimeter Defense */}
             <polygon
-              points="300,100 405,152 405,275 300,365 195,275 195,152"
+              points="300,95 390,145 390,270 300,360 210,270 210,145"
               fill="url(#shield-outer-grad)"
               stroke="#00F2FE"
               strokeWidth="2.5"
@@ -519,7 +531,7 @@ function renderBlueprint(slug: string) {
 
             {/* Pulsing Outer Shield Border Accent */}
             <polygon
-              points="300,100 405,152 405,275 300,365 195,275 195,152"
+              points="300,95 390,145 390,270 300,360 210,270 210,145"
               fill="none"
               stroke="#60A5FA"
               strokeWidth="1"
@@ -530,7 +542,7 @@ function renderBlueprint(slug: string) {
 
             {/* Middle Shield: Operations Layer */}
             <polygon
-              points="300,126 380,165 380,260 300,335 220,260 220,165"
+              points="300,122 368,160 368,255 300,330 232,255 232,160"
               fill="url(#shield-mid-grad)"
               stroke="#38BDF8"
               strokeWidth="1.8"
@@ -538,7 +550,7 @@ function renderBlueprint(slug: string) {
 
             {/* Inner Core: Protected Assets Layer */}
             <polygon
-              points="300,150 355,178 355,248 300,305 245,248 245,178"
+              points="300,146 348,173 348,243 300,298 252,243 252,173"
               fill="#0F172A"
               stroke="#2563EB"
               strokeWidth="1.5"
@@ -562,69 +574,69 @@ function renderBlueprint(slug: string) {
             </circle>
 
             {/* Defense Status Callout Badge */}
-            <rect x="230" y="380" width="140" height="22" rx="6" fill="#0F172A" stroke="#10B981" strokeWidth="1" opacity="0.9" />
-            <circle cx="242" cy="391" r="3.5" fill="#10B981" />
-            <text x="252" y="395" fill="#FFFFFF" fontSize="9" fontFamily="sans-serif" fontWeight="bold" letterSpacing="0.06em">
+            <rect x="230" y="375" width="140" height="22" rx="6" fill="#0F172A" stroke="#10B981" strokeWidth="1" opacity="0.9" />
+            <circle cx="242" cy="386" r="3.5" fill="#10B981" />
+            <text x="252" y="390" fill="#FFFFFF" fontSize="9" fontFamily="sans-serif" fontWeight="bold" letterSpacing="0.06em">
               24/7 SOC PROTECTED
             </text>
           </g>
 
-          {/* Module 1: SIEM / Splunk (Top Left) */}
+          {/* Module 1: SIEM / Splunk (Top Left - Spread Wide) */}
           <g>
-            <rect x="90" y="110" width="125" height="70" rx="12" fill="url(#soc-card-bg)" stroke="#00F2FE" strokeWidth="1.8" filter="url(#soc-glow-cyan)" />
+            <rect x="40" y="85" width="125" height="70" rx="12" fill="url(#soc-card-bg)" stroke="#00F2FE" strokeWidth="1.8" filter="url(#soc-glow-cyan)" />
             {/* SIEM Analytics Bar Chart Icon */}
-            <rect x="102" y="125" width="4" height="12" rx="1" fill="#00F2FE" />
-            <rect x="108" y="121" width="4" height="16" rx="1" fill="#38BDF8" />
-            <rect x="114" y="129" width="4" height="8" rx="1" fill="#60A5FA" />
-            <text x="126" y="132" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="bold">SIEM / Splunk</text>
-            <text x="126" y="145" fill="#00F2FE" fontSize="8" fontFamily="monospace">Log Correlation</text>
+            <rect x="52" y="100" width="4" height="12" rx="1" fill="#00F2FE" />
+            <rect x="58" y="96" width="4" height="16" rx="1" fill="#38BDF8" />
+            <rect x="64" y="104" width="4" height="8" rx="1" fill="#60A5FA" />
+            <text x="76" y="107" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="bold">SIEM / Splunk</text>
+            <text x="76" y="120" fill="#00F2FE" fontSize="8" fontFamily="monospace">Log Correlation</text>
             {/* Animated Log Stream Lines */}
-            <line x1="102" y1="158" x2="160" y2="158" stroke="#38BDF8" strokeWidth="2" strokeDasharray="6 4">
+            <line x1="52" y1="133" x2="110" y2="133" stroke="#38BDF8" strokeWidth="2" strokeDasharray="6 4">
               <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="2s" repeatCount="indefinite" />
             </line>
-            <circle cx="203" cy="120" r="3" fill="#10B981" />
+            <circle cx="153" cy="95" r="3" fill="#10B981" />
           </g>
 
-          {/* Module 2: EDR / Telemetry (Top Right) */}
+          {/* Module 2: EDR / Telemetry (Top Right - Spread Wide) */}
           <g>
-            <rect x="385" y="110" width="125" height="70" rx="12" fill="url(#soc-card-bg)" stroke="#00F2FE" strokeWidth="1.8" filter="url(#soc-glow-cyan)" />
+            <rect x="435" y="85" width="125" height="70" rx="12" fill="url(#soc-card-bg)" stroke="#00F2FE" strokeWidth="1.8" filter="url(#soc-glow-cyan)" />
             {/* EDR Endpoint Radar Icon */}
-            <circle cx="402" cy="130" r="9" fill="none" stroke="#00F2FE" strokeWidth="1.2" />
-            <circle cx="402" cy="130" r="4" fill="#00F2FE" />
-            <text x="418" y="132" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="bold">EDR / Telemetry</text>
-            <text x="418" y="145" fill="#38BDF8" fontSize="8" fontFamily="monospace">Active Monitoring</text>
-            <rect x="418" y="153" width="76" height="14" rx="4" fill="#10B981" fillOpacity="0.15" stroke="#10B981" strokeWidth="0.8" />
-            <text x="456" y="163" fill="#34D399" fontSize="8" fontFamily="sans-serif" fontWeight="bold" textAnchor="middle">1,420 Endpoints</text>
-            <circle cx="498" cy="120" r="3" fill="#10B981" />
+            <circle cx="452" cy="105" r="9" fill="none" stroke="#00F2FE" strokeWidth="1.2" />
+            <circle cx="452" cy="105" r="4" fill="#00F2FE" />
+            <text x="468" y="107" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="bold">EDR / Telemetry</text>
+            <text x="468" y="120" fill="#38BDF8" fontSize="8" fontFamily="monospace">Active Monitoring</text>
+            <rect x="468" y="128" width="76" height="14" rx="4" fill="#10B981" fillOpacity="0.15" stroke="#10B981" strokeWidth="0.8" />
+            <text x="506" y="138" fill="#34D399" fontSize="8" fontFamily="sans-serif" fontWeight="bold" textAnchor="middle">1,420 Endpoints</text>
+            <circle cx="548" cy="95" r="3" fill="#10B981" />
           </g>
 
-          {/* Module 3: Firewall & IDS (Bottom Left) */}
+          {/* Module 3: Firewall & IDS (Bottom Left - Spread Wide) */}
           <g>
-            <rect x="90" y="320" width="125" height="70" rx="12" fill="url(#soc-card-bg)" stroke="#38BDF8" strokeWidth="1.8" filter="url(#soc-glow-blue)" />
+            <rect x="40" y="325" width="125" height="70" rx="12" fill="url(#soc-card-bg)" stroke="#38BDF8" strokeWidth="1.8" filter="url(#soc-glow-blue)" />
             {/* Firewall Wall Icon */}
-            <rect x="102" y="333" width="16" height="14" rx="2" fill="none" stroke="#38BDF8" strokeWidth="1.2" />
-            <line x1="102" y1="340" x2="118" y2="340" stroke="#38BDF8" strokeWidth="1" />
-            <line x1="110" y1="333" x2="110" y2="340" stroke="#38BDF8" strokeWidth="1" />
-            <text x="126" y="342" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="bold">Firewall / IDS</text>
-            <text x="126" y="355" fill="#38BDF8" fontSize="8" fontFamily="monospace">Packet Filtering</text>
+            <rect x="52" y="338" width="16" height="14" rx="2" fill="none" stroke="#38BDF8" strokeWidth="1.2" />
+            <line x1="52" y1="345" x2="68" y2="345" stroke="#38BDF8" strokeWidth="1" />
+            <line x1="60" y1="338" x2="60" y2="345" stroke="#38BDF8" strokeWidth="1" />
+            <text x="76" y="347" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="bold">Firewall / IDS</text>
+            <text x="76" y="360" fill="#38BDF8" fontSize="8" fontFamily="monospace">Packet Filtering</text>
             {/* Threat Mitigation Status */}
-            <rect x="102" y="363" width="100" height="14" rx="4" fill="#0F172A" stroke="#38BDF8" strokeWidth="0.8" />
-            <text x="152" y="373" fill="#FFFFFF" fontSize="8" fontFamily="monospace" textAnchor="middle">Blocked: <tspan fill="#34D399" fontWeight="bold">99.9%</tspan></text>
-            <circle cx="203" cy="330" r="3" fill="#10B981" />
+            <rect x="52" y="368" width="100" height="14" rx="4" fill="#0F172A" stroke="#38BDF8" strokeWidth="0.8" />
+            <text x="102" y="378" fill="#FFFFFF" fontSize="8" fontFamily="monospace" textAnchor="middle">Blocked: <tspan fill="#34D399" fontWeight="bold">99.9%</tspan></text>
+            <circle cx="153" cy="335" r="3" fill="#10B981" />
           </g>
 
-          {/* Module 4: VAPT & Scanning (Bottom Right) */}
+          {/* Module 4: VAPT & Scanning (Bottom Right - Spread Wide) */}
           <g>
-            <rect x="385" y="320" width="125" height="70" rx="12" fill="url(#soc-card-bg)" stroke="#38BDF8" strokeWidth="1.8" filter="url(#soc-glow-blue)" />
+            <rect x="435" y="325" width="125" height="70" rx="12" fill="url(#soc-card-bg)" stroke="#38BDF8" strokeWidth="1.8" filter="url(#soc-glow-blue)" />
             {/* VAPT Target Reticle Icon */}
-            <circle cx="402" cy="340" r="8" fill="none" stroke="#00F2FE" strokeWidth="1.2" />
-            <line x1="402" y1="329" x2="402" y2="351" stroke="#00F2FE" strokeWidth="1" />
-            <line x1="391" y1="340" x2="413" y2="340" stroke="#00F2FE" strokeWidth="1" />
-            <text x="418" y="342" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="bold">VAPT Scanning</text>
-            <text x="418" y="355" fill="#38BDF8" fontSize="8" fontFamily="monospace">Risk Assessment</text>
-            <rect x="418" y="363" width="78" height="14" rx="4" fill="#0F172A" stroke="#38BDF8" strokeWidth="0.8" />
-            <text x="457" y="373" fill="#34D399" fontSize="8" fontFamily="monospace" textAnchor="middle">Zero Exploits</text>
-            <circle cx="498" cy="330" r="3" fill="#10B981" />
+            <circle cx="452" cy="345" r="8" fill="none" stroke="#00F2FE" strokeWidth="1.2" />
+            <line x1="452" y1="334" x2="452" y2="356" stroke="#00F2FE" strokeWidth="1" />
+            <line x1="441" y1="345" x2="463" y2="345" stroke="#00F2FE" strokeWidth="1" />
+            <text x="468" y="347" fill="#FFFFFF" fontSize="11" fontFamily="sans-serif" fontWeight="bold">VAPT Scanning</text>
+            <text x="468" y="360" fill="#38BDF8" fontSize="8" fontFamily="monospace">Risk Assessment</text>
+            <rect x="468" y="368" width="78" height="14" rx="4" fill="#0F172A" stroke="#38BDF8" strokeWidth="0.8" />
+            <text x="507" y="378" fill="#34D399" fontSize="8" fontFamily="monospace" textAnchor="middle">Zero Exploits</text>
+            <circle cx="548" cy="335" r="3" fill="#10B981" />
           </g>
         </svg>
       );
