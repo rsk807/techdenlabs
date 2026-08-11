@@ -1260,62 +1260,219 @@ function renderBlueprint(slug: string) {
         </svg>
       );
 
-    // 9. Big Data: Distributed Lakehouse Cluster (Kafka, Spark Compute, Data Lakehouse, Real-Time Streams)
+    // 9. Big Data: Enterprise Data Pipeline Architecture (Kafka Cluster -> Spark Compute Core -> Delta Lake Medallion -> AI & Analytics Consumers)
     case "big-data":
     case "bigdata":
     default:
       return (
-        <svg viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full max-h-[440px] object-contain">
-          {/* Kafka Ingestion Event Stream (Left) */}
+        <svg viewBox="0 0 600 440" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full max-h-[440px] object-contain drop-shadow-[0_0_35px_rgba(6,182,212,0.3)]">
+          <defs>
+            {/* Enterprise Big Data Glow & Depth Filters */}
+            <filter id="bd-glow-cyan" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <filter id="bd-glow-blue" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <filter id="bd-glow-green" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+
+            {/* Faint Data Pipeline Lattice Grid */}
+            <pattern id="bd-pipeline-grid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#38BDF8" strokeWidth="0.8" opacity="0.06" />
+            </pattern>
+
+            <linearGradient id="bd-card-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#1E293B" stopOpacity="0.94" />
+              <stop offset="100%" stopColor="#0F172A" stopOpacity="0.98" />
+            </linearGradient>
+          </defs>
+
+          {/* Faint Data Pipeline Grid Background */}
+          <rect width="600" height="440" fill="url(#bd-pipeline-grid)" rx="16" opacity="0.8" />
+
+          {/* Ambient Engine Spotlight */}
+          <circle cx="300" cy="200" r="210" fill="#06B6D4" opacity="0.06" filter="blur(70px)" />
+
+          {/* Straight Horizontal Pipeline Data Stream Traces (y=200) */}
+          <line x1="165" y1="200" x2="238" y2="200" stroke="#00F2FE" strokeWidth="2" strokeDasharray="6 4" filter="url(#bd-glow-cyan)" />
+          <line x1="362" y1="200" x2="436" y2="200" stroke="#38BDF8" strokeWidth="2" strokeDasharray="6 4" filter="url(#bd-glow-blue)" />
+
+          {/* Incoming Real-Time Event Stream Packets (Left Edge -> Kafka) */}
+          <circle r="2.5" fill="#00F2FE" filter="url(#bd-glow-cyan)">
+            <animateMotion path="M 0 200 L 25 200" dur="1.2s" repeatCount="indefinite" />
+          </circle>
+
+          {/* Continuous Flow Data Packets Across Pipeline */}
+          <circle r="3" fill="#00F2FE" filter="url(#bd-glow-cyan)">
+            <animateMotion path="M 165 200 L 238 200" dur="1.8s" repeatCount="indefinite" />
+          </circle>
+          <circle r="3" fill="#38BDF8" filter="url(#bd-glow-blue)">
+            <animateMotion path="M 362 200 L 436 200" dur="1.8s" begin="0.4s" repeatCount="indefinite" />
+          </circle>
+
+          {/* 1. Left Section: Apache Kafka Streaming Cluster (Center X=95, Center Y=200) */}
           <g>
-            <rect x="90" y="180" width="100" height="140" rx="10" fill="#0F172A" stroke="#38BDF8" strokeWidth="2" />
-            <text x="105" y="204" fill="#38BDF8" fontSize="10" fontWeight="bold">APACHE KAFKA</text>
-            {/* Topic Partitions */}
-            <rect x="105" y="218" width="70" height="22" rx="4" fill="#1E293B" stroke="#2563EB" strokeWidth="1" />
-            <text x="112" y="233" fill="#CBD5E1" fontSize="8" fontFamily="monospace">Partition 0</text>
-            <rect x="105" y="246" width="70" height="22" rx="4" fill="#1E293B" stroke="#2563EB" strokeWidth="1" />
-            <text x="112" y="261" fill="#CBD5E1" fontSize="8" fontFamily="monospace">Partition 1</text>
-            <rect x="105" y="274" width="70" height="22" rx="4" fill="#1E293B" stroke="#2563EB" strokeWidth="1" />
-            <text x="112" y="289" fill="#CBD5E1" fontSize="8" fontFamily="monospace">Partition 2</text>
-            <text x="105" y="310" fill="#10B981" fontSize="8">● High Throughput</text>
+            <rect x="25" y="90" width="140" height="220" rx="14" fill="url(#bd-card-bg)" stroke="#38BDF8" strokeWidth="1.8" filter="url(#bd-glow-blue)" />
+            
+            {/* Locked Panel Header Labels */}
+            <text x="95" y="112" fill="#FFFFFF" fontSize="10.5" fontFamily="sans-serif" fontWeight="800" textAnchor="middle" letterSpacing="0.06em">APACHE KAFKA</text>
+            <text x="95" y="125" fill="#38BDF8" fontSize="8" fontFamily="monospace" textAnchor="middle">Event Streaming Cluster</text>
+
+            {/* Partition Node 0 */}
+            <g transform="translate(37, 136)">
+              <rect width="116" height="40" rx="7" fill="#0F172A" stroke="#00F2FE" strokeWidth="1" opacity="0.9" />
+              {/* Partition Queue Dot Icon */}
+              <circle cx="16" cy="20" r="5" fill="#0F172A" stroke="#00F2FE" strokeWidth="1.5" />
+              <circle cx="16" cy="20" r="2" fill="#00F2FE" className="animate-pulse" />
+              <text x="32" y="21" fill="#FFFFFF" fontSize="8.5" fontFamily="sans-serif" fontWeight="bold">Partition 0</text>
+              <text x="32" y="31" fill="#38BDF8" fontSize="7.5" fontFamily="monospace">Ingress Buffer</text>
+            </g>
+
+            {/* Partition Node 1 */}
+            <g transform="translate(37, 183)">
+              <rect width="116" height="40" rx="7" fill="#0F172A" stroke="#38BDF8" strokeWidth="1" opacity="0.9" />
+              <line x1="10" y1="15" x2="24" y2="15" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" />
+              <line x1="10" y1="21" x2="20" y2="21" stroke="#00F2FE" strokeWidth="2" strokeLinecap="round" />
+              <line x1="10" y1="27" x2="26" y2="27" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" />
+              <text x="32" y="21" fill="#FFFFFF" fontSize="8.5" fontFamily="sans-serif" fontWeight="bold">Partition 1</text>
+              <text x="32" y="31" fill="#38BDF8" fontSize="7.5" fontFamily="monospace">Active Stream</text>
+            </g>
+
+            {/* Partition Node 2 */}
+            <g transform="translate(37, 230)">
+              <rect width="116" height="40" rx="7" fill="#0F172A" stroke="#00F2FE" strokeWidth="1" opacity="0.9" />
+              <circle cx="12" cy="20" r="3" fill="#10B981" />
+              <circle cx="20" cy="20" r="3" fill="#38BDF8" />
+              <circle cx="28" cy="20" r="3" fill="#00F2FE" />
+              <text x="36" y="21" fill="#FFFFFF" fontSize="8.5" fontFamily="sans-serif" fontWeight="bold">Partition 2</text>
+              <text x="36" y="31" fill="#38BDF8" fontSize="7.5" fontFamily="monospace">Queue Storage</text>
+            </g>
+
+            {/* Locked Panel Footer Label */}
+            <text x="95" y="296" fill="#10B981" fontSize="8" fontFamily="monospace" textAnchor="middle">● High Throughput</text>
           </g>
 
-          {/* Streaming Data Ingestion Arrows */}
-          <motion.path
-            d="M 190 250 H 260"
-            stroke="#38BDF8"
-            strokeWidth="2"
-            strokeDasharray="6 6"
-            animate={{ strokeDashoffset: -24 }}
-            transition={{ duration: 2.5, repeat: Infinity, ease: "linear" }}
-          />
-
-          {/* Apache Spark Distributed In-Memory Processing Core (Center) */}
+          {/* 2. Center Section: Spark Distributed Compute Core (Hero Component, Center X=300, Center Y=200) */}
           <g>
-            <polygon points="310,180 365,212 365,288 310,320 255,288 255,212" fill="#0F172A" stroke="#38BDF8" strokeWidth="2.5" />
-            <circle cx="310" cy="250" r="8" fill="#38BDF8" className="animate-pulse" />
-            <text x="285" y="245" fill="#FFFFFF" fontSize="10" fontWeight="bold">SPARK</text>
-            <text x="278" y="262" fill="#38BDF8" fontSize="8" fontFamily="monospace">RDD / Engine</text>
+            {/* Outer Radiating Soft Processing Chamber */}
+            <circle cx="300" cy="200" r="62" fill="none" stroke="#00F2FE" strokeWidth="1.2" opacity="0.6">
+              <animate attributeName="r" values="54;74;54" dur="4s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0.7;0;0.7" dur="4s" repeatCount="indefinite" />
+            </circle>
+
+            {/* Solid Glass Core Base */}
+            <circle cx="300" cy="200" r="54" fill="#0F172A" stroke="#00F2FE" strokeWidth="2.5" filter="url(#bd-glow-cyan)" />
+
+            {/* Counter-Rotating Distributed Compute Ring */}
+            <circle cx="300" cy="200" r="46" fill="none" stroke="#38BDF8" strokeWidth="1.5" strokeDasharray="8 6">
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                from="360 300 200"
+                to="0 300 200"
+                dur="14s"
+                repeatCount="indefinite"
+              />
+            </circle>
+
+            {/* Layered Spark Polygon Engine inside Core */}
+            <polygon points="300,166 328,183 328,217 300,234 272,217 272,183" fill="#1E293B" stroke="#00F2FE" strokeWidth="1.8" />
+            
+            {/* Multi-Node Execution Cluster (4 Distributed Worker Nodes) */}
+            <circle cx="282" cy="188" r="4.5" fill="#0F172A" stroke="#38BDF8" strokeWidth="1.2" />
+            <circle cx="318" cy="188" r="4.5" fill="#0F172A" stroke="#38BDF8" strokeWidth="1.2" />
+            <circle cx="282" cy="212" r="4.5" fill="#0F172A" stroke="#38BDF8" strokeWidth="1.2" />
+            <circle cx="318" cy="212" r="4.5" fill="#0F172A" stroke="#38BDF8" strokeWidth="1.2" />
+
+            {/* Central Spark Energy Kernel */}
+            <circle cx="300" cy="200" r="6" fill="#FFFFFF" filter="url(#bd-glow-cyan)" />
+            <circle cx="300" cy="200" r="3" fill="#00F2FE" />
+
+            {/* Locked Core Labels directly below Spark Core */}
+            <text x="300" y="284" fill="#00F2FE" fontSize="10.5" fontFamily="sans-serif" fontWeight="800" textAnchor="middle" letterSpacing="0.06em">SPARK DISTRIBUTED ENGINE</text>
+            <text x="300" y="297" fill="#94A3B8" fontSize="8" fontFamily="monospace" textAnchor="middle">Structured Streaming &amp; ETL</text>
           </g>
 
-          {/* Data Lakehouse Tier (Storage Stack Right) */}
+          {/* 3. Right Section: Delta Lake Medallion Storage (Center X=505, Center Y=200) */}
           <g>
-            <ellipse cx="460" cy="180" rx="45" ry="16" fill="#0F172A" stroke="#2563EB" strokeWidth="2" />
-            <path d="M 415 180 V 220 C 415 230, 505 230, 505 220 V 180" fill="#0F172A" stroke="#2563EB" strokeWidth="2" />
-            <ellipse cx="460" cy="200" rx="45" ry="14" stroke="#38BDF8" strokeWidth="1" strokeDasharray="3 3" />
-            <text x="430" y="206" fill="#FFFFFF" fontSize="9" fontWeight="bold">Delta Lake</text>
+            {/* Top Storage Lid Ellipse */}
+            <ellipse cx="505" cy="100" rx="55" ry="12" fill="#1E293B" stroke="#10B981" strokeWidth="1.8" filter="url(#bd-glow-green)" />
 
-            <path d="M 415 220 V 260 C 415 270, 505 270, 505 260 V 220" fill="#0F172A" stroke="#2563EB" strokeWidth="2" />
-            <ellipse cx="460" cy="240" rx="45" ry="14" stroke="#38BDF8" strokeWidth="1" strokeDasharray="3 3" />
-            <text x="424" y="246" fill="#38BDF8" fontSize="9" fontWeight="bold">Parquet Storage</text>
+            {/* Gold Layer: Curated Aggregates & AI Features (Top) */}
+            <g transform="translate(445, 100)">
+              <path d="M 0 0 V 42 C 0 54, 120 54, 120 42 V 0 Z" fill="#0F172A" stroke="#10B981" strokeWidth="1.5" />
+              <ellipse cx="60" cy="0" rx="60" ry="12" fill="#1E293B" stroke="#10B981" strokeWidth="1.2" />
+              <text x="60" y="24" fill="#34D399" fontSize="8.5" fontFamily="sans-serif" fontWeight="bold" textAnchor="middle">Gold Layer</text>
+              <text x="60" y="35" fill="#94A3B8" fontSize="7.5" fontFamily="monospace" textAnchor="middle">Curated Analytics</text>
+            </g>
+
+            {/* Silver Layer: Cleansed & Enriched Data (Middle) */}
+            <g transform="translate(445, 142)">
+              <path d="M 0 0 V 42 C 0 54, 120 54, 120 42 V 0 Z" fill="#0F172A" stroke="#38BDF8" strokeWidth="1.5" />
+              <ellipse cx="60" cy="0" rx="60" ry="12" fill="#1E293B" stroke="#38BDF8" strokeWidth="1.2" />
+              <text x="60" y="24" fill="#FFFFFF" fontSize="8.5" fontFamily="sans-serif" fontWeight="bold" textAnchor="middle">Silver Layer</text>
+              <text x="60" y="35" fill="#38BDF8" fontSize="7.5" fontFamily="monospace" textAnchor="middle">Cleansed ETL</text>
+            </g>
+
+            {/* Bronze Layer: Raw Ingestion Landing (Bottom) */}
+            <g transform="translate(445, 184)">
+              <path d="M 0 0 V 42 C 0 54, 120 54, 120 42 V 0 Z" fill="#0F172A" stroke="#D97706" strokeWidth="1.5" />
+              <ellipse cx="60" cy="0" rx="60" ry="12" fill="#1E293B" stroke="#D97706" strokeWidth="1.2" />
+              <text x="60" y="24" fill="#F59E0B" fontSize="8.5" fontFamily="sans-serif" fontWeight="bold" textAnchor="middle">Bronze Layer</text>
+              <text x="60" y="35" fill="#94A3B8" fontSize="7.5" fontFamily="monospace" textAnchor="middle">Raw Ingress</text>
+            </g>
+
+            {/* Storage Commit Pulse Aura */}
+            <ellipse cx="505" cy="226" rx="60" ry="12" fill="none" stroke="#10B981" strokeWidth="1.5" opacity="0.8">
+              <animate attributeName="rx" values="60;72;60" dur="3s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0.8;0;0.8" dur="3s" repeatCount="indefinite" />
+            </ellipse>
+
+            {/* Locked Delta Lake Labels directly below storage stack */}
+            <text x="505" y="284" fill="#FFFFFF" fontSize="10.5" fontFamily="sans-serif" fontWeight="800" textAnchor="middle" letterSpacing="0.06em">DELTA LAKEHOUSE</text>
+            <text x="505" y="297" fill="#10B981" fontSize="8" fontFamily="monospace" textAnchor="middle">ACID Parquet Storage</text>
           </g>
 
-          {/* Real-Time Analytics Pipeline Arrow */}
-          <path d="M 365 250 H 415" stroke="#38BDF8" strokeWidth="2" strokeDasharray="4 4" />
+          {/* Downstream Analytics & AI Consumers (Faint Destined Traces Emerging Right) */}
+          <g opacity="0.65">
+            <line x1="565" y1="124" x2="588" y2="124" stroke="#10B981" strokeWidth="1" strokeDasharray="3 3" />
+            <circle cx="592" cy="124" r="3" fill="#10B981" />
+          </g>
 
-          {/* Data Pipeline Metrics Footer */}
-          <rect x="220" y="375" width="180" height="34" rx="6" fill="#0F172A" stroke="#2563EB" strokeWidth="1.2" />
-          <text x="235" y="396" fill="#10B981" fontSize="9" fontWeight="bold">Petabyte Scale: 10M Events/sec</text>
+          {/* 4. Enterprise Big Data Metric Cards (Shared Horizontal Baseline at y=390) */}
+          <g>
+            {/* Metric 1: Throughput (Aligned with Left Column X=95, Y=390) */}
+            <g transform="translate(95, 390)">
+              <rect x="-54" y="-13" width="108" height="26" rx="7" fill="#0F172A" stroke="#38BDF8" strokeWidth="1.2" filter="url(#bd-glow-blue)" opacity="0.95" />
+              <text x="0" y="4" fill="#FFFFFF" fontSize="8.5" fontFamily="sans-serif" fontWeight="bold" textAnchor="middle">10M+ Events / sec</text>
+            </g>
+
+            {/* Metric 2: Compute (Aligned with Center Column X=300, Y=390) */}
+            <g transform="translate(300, 390)">
+              <rect x="-54" y="-13" width="108" height="26" rx="7" fill="#0F172A" stroke="#00F2FE" strokeWidth="1.2" filter="url(#bd-glow-cyan)" opacity="0.95" />
+              <text x="0" y="4" fill="#00F2FE" fontSize="8.5" fontFamily="sans-serif" fontWeight="bold" textAnchor="middle">Distributed Compute</text>
+            </g>
+
+            {/* Metric 3: Scale (Aligned with Right Column X=505, Y=390) */}
+            <g transform="translate(505, 390)">
+              <rect x="-58" y="-13" width="116" height="26" rx="7" fill="#0F172A" stroke="#10B981" strokeWidth="1.2" filter="url(#bd-glow-green)" opacity="0.95" />
+              <text x="0" y="4" fill="#34D399" fontSize="8.5" fontFamily="sans-serif" fontWeight="bold" textAnchor="middle">Petabyte Scale Lake</text>
+            </g>
+          </g>
         </svg>
       );
   }
