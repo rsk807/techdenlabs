@@ -1709,43 +1709,42 @@ function renderBlueprint(slug: string) {
               <animate attributeName="opacity" values="0.8;0;0.8" dur="3.2s" repeatCount="indefinite" />
             </circle>
 
-            {/* Embedded Kernel Label */}
-            <text x="300" y="206" fill="#FFFFFF" fontSize="9.5" fontFamily="sans-serif" fontWeight="700" textAnchor="middle" letterSpacing="0.05em">KERNEL</text>
-            <text x="300" y="218" fill="#00F2FE" fontSize="8" fontFamily="monospace" fontWeight="600" textAnchor="middle" opacity="0.85">Ring 0 Core</text>
+            {/* Centered Kernel Label */}
+            <text x="300" y="214" fill="#FFFFFF" fontSize="10.5" fontFamily="sans-serif" fontWeight="700" textAnchor="middle" letterSpacing="0.06em">KERNEL</text>
           </g>
 
-          {/* PROCESS FLOW TRAVERSAL (User Space -> Syscall -> Kernel -> Scheduler -> CPU -> User Space Loop) */}
+          {/* PROCESS FLOW TRAVERSAL - ASSIGNED TO SPECIFIC MODULE PATHS */}
           
-          {/* P1 Process Token (Cyan) */}
+          {/* P1 (CPU Path: User -> Kernel -> Scheduler -> CPU Cores -> Kernel) */}
           <g>
             <circle r="6" fill="#0F172A" stroke="#00F2FE" strokeWidth="1.2" filter="url(#os-glow-cyan)">
-              <animateMotion path="M 300 35 C 300 80, 300 120, 300 210 C 220 260, 160 280, 135 320 C 135 250, 135 170, 135 100 C 135 60, 200 35, 300 35" dur="6.2s" repeatCount="indefinite" />
+              <animateMotion path="M 200 60 C 240 100, 260 150, 300 210 C 220 270, 160 290, 135 320 Q 135 210, 135 100 C 190 130, 240 170, 300 210" dur="5.5s" repeatCount="indefinite" />
             </circle>
             <text fill="#00F2FE" fontSize="6.5" fontFamily="monospace" fontWeight="bold" textAnchor="middle" y="2.5">
               P1
-              <animateMotion path="M 300 35 C 300 80, 300 120, 300 210 C 220 260, 160 280, 135 320 C 135 250, 135 170, 135 100 C 135 60, 200 35, 300 35" dur="6.2s" repeatCount="indefinite" />
+              <animateMotion path="M 200 60 C 240 100, 260 150, 300 210 C 220 270, 160 290, 135 320 Q 135 210, 135 100 C 190 130, 240 170, 300 210" dur="5.5s" repeatCount="indefinite" />
             </text>
           </g>
 
-          {/* P2 Process Token (Emerald Green) */}
+          {/* P2 (Memory Path: User -> Kernel -> Memory Manager -> Kernel) */}
           <g>
             <circle r="6" fill="#0F172A" stroke="#10B981" strokeWidth="1.2" filter="url(#os-glow-green)">
-              <animateMotion path="M 300 35 C 300 80, 300 120, 300 210 C 220 260, 160 280, 135 320 C 135 250, 135 170, 135 100 C 135 60, 200 35, 300 35" dur="6.2s" begin="2.1s" repeatCount="indefinite" />
+              <animateMotion path="M 400 60 C 360 100, 340 150, 300 210 C 380 150, 420 120, 465 100 C 400 150, 350 180, 300 210" dur="4.8s" repeatCount="indefinite" />
             </circle>
             <text fill="#34D399" fontSize="6.5" fontFamily="monospace" fontWeight="bold" textAnchor="middle" y="2.5">
               P2
-              <animateMotion path="M 300 35 C 300 80, 300 120, 300 210 C 220 260, 160 280, 135 320 C 135 250, 135 170, 135 100 C 135 60, 200 35, 300 35" dur="6.2s" begin="2.1s" repeatCount="indefinite" />
+              <animateMotion path="M 400 60 C 360 100, 340 150, 300 210 C 380 150, 420 120, 465 100 C 400 150, 350 180, 300 210" dur="4.8s" repeatCount="indefinite" />
             </text>
           </g>
 
-          {/* P3 Process Token (Sky Blue) */}
+          {/* P3 (VFS Path: User -> Kernel -> VFS/Inodes -> Kernel) */}
           <g>
             <circle r="6" fill="#0F172A" stroke="#38BDF8" strokeWidth="1.2" filter="url(#os-glow-blue)">
-              <animateMotion path="M 300 35 C 300 80, 300 120, 300 210 C 220 260, 160 280, 135 320 C 135 250, 135 170, 135 100 C 135 60, 200 35, 300 35" dur="6.2s" begin="4.2s" repeatCount="indefinite" />
+              <animateMotion path="M 300 35 L 300 130 L 300 210 C 380 270, 420 290, 465 320 C 400 270, 350 240, 300 210" dur="5.2s" repeatCount="indefinite" />
             </circle>
             <text fill="#38BDF8" fontSize="6.5" fontFamily="monospace" fontWeight="bold" textAnchor="middle" y="2.5">
               P3
-              <animateMotion path="M 300 35 C 300 80, 300 120, 300 210 C 220 260, 160 280, 135 320 C 135 250, 135 170, 135 100 C 135 60, 200 35, 300 35" dur="6.2s" begin="4.2s" repeatCount="indefinite" />
+              <animateMotion path="M 300 35 L 300 130 L 300 210 C 380 270, 420 290, 465 320 C 400 270, 350 240, 300 210" dur="5.2s" repeatCount="indefinite" />
             </text>
           </g>
         </svg>
