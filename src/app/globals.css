@@ -143,3 +143,10 @@ html {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* GPU Hardware Acceleration & Smooth Render Optimization Utilities */
+.gpu-accelerated {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}

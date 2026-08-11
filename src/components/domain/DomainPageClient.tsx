@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import dynamic from "next/dynamic";
 import { DomainConfig } from "@/data/domains";
 import DomainStickyNav from "./DomainStickyNav";
@@ -31,13 +31,17 @@ interface DomainPageClientProps {
 export default function DomainPageClient({ domain }: DomainPageClientProps) {
   const [isPdfModalOpen, setIsPdfModalOpen] = useState(false);
 
+  const handleOpenPdfModal = useCallback(() => {
+    setIsPdfModalOpen(true);
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#060913] text-slate-100 selection:bg-primary-blue selection:text-white flex flex-col antialiased">
       {/* 1. Dedicated Sticky Curriculum Navigation (Top Bar) */}
       <DomainStickyNav
         domainTitle={domain.title}
         currentSlug={domain.slug}
-        onPreviewBrochure={() => setIsPdfModalOpen(true)}
+        onPreviewBrochure={handleOpenPdfModal}
       />
 
       {/* Main Content Sections - Strictly aligned with requested page flow */}
@@ -45,7 +49,7 @@ export default function DomainPageClient({ domain }: DomainPageClientProps) {
         {/* 2. Hero Section & Training Features */}
         <DomainHero
           domain={domain}
-          onPreviewBrochure={() => setIsPdfModalOpen(true)}
+          onPreviewBrochure={handleOpenPdfModal}
         />
 
         {/* 3. Program Overview & Architectural Pillars */}
@@ -77,7 +81,7 @@ export default function DomainPageClient({ domain }: DomainPageClientProps) {
           brochure={domain.brochure}
           domainTitle={domain.title}
           domainSlug={domain.slug}
-          onPreviewBrochure={() => setIsPdfModalOpen(true)}
+          onPreviewBrochure={handleOpenPdfModal}
         />
 
         {/* 12. Explore Other Specialized Domains Grid (9 Logical Cards) */}
@@ -92,7 +96,7 @@ export default function DomainPageClient({ domain }: DomainPageClientProps) {
 
       {/* 15. Curriculum Specific Footer */}
       <CurriculumFooter
-        onPreviewBrochure={() => setIsPdfModalOpen(true)}
+        onPreviewBrochure={handleOpenPdfModal}
         brochureDownloadPath={domain.brochure.downloadPath}
       />
 

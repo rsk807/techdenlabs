@@ -117,25 +117,33 @@ export default function DomainStickyNav({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Track scrolling to adjust navigation blur, contrast, and active tab highlights
+  // Track scrolling to adjust navigation blur, contrast, and active tab highlights with rAF throttling
   useEffect(() => {
+    let ticking = false;
+
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setIsScrolled(window.scrollY > 40);
 
-      // ScrollSpy logic: highlight link based on viewport scroll position
-      const scrollPosition = window.scrollY + 200; // Offset for header + safety margin
-      let active = "overview";
+          // ScrollSpy logic: highlight link based on viewport scroll position
+          const scrollPosition = window.scrollY + 200; // Offset for header + safety margin
+          let active = "overview";
 
-      for (const link of navLinks) {
-        const el = document.getElementById(link.targetId);
-        if (el) {
-          const top = el.offsetTop;
-          if (scrollPosition >= top - 10) {
-            active = link.targetId;
+          for (const link of navLinks) {
+            const el = document.getElementById(link.targetId);
+            if (el) {
+              const top = el.offsetTop;
+              if (scrollPosition >= top - 10) {
+                active = link.targetId;
+              }
+            }
           }
-        }
+          setActiveSection(active);
+          ticking = false;
+        });
+        ticking = true;
       }
-      setActiveSection(active);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
