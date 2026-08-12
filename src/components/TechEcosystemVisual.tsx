@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import {
   Cloud,
@@ -12,92 +12,94 @@ import {
   Database,
   Cpu,
 } from "lucide-react";
+import Image from "next/image";
+
+const coreNodes = [
+  {
+    id: "aws",
+    name: "AWS Cloud",
+    icon: Cloud,
+    x: 130,
+    y: -90,
+    delay: 0,
+    tooltip: "Cloud Infrastructure & Systems",
+  },
+  {
+    id: "cyber",
+    name: "Cyber Security",
+    icon: ShieldCheck,
+    x: 135,
+    y: 90,
+    delay: 0.6,
+    tooltip: "Security Operations & SOC",
+  },
+  {
+    id: "devops",
+    name: "DevOps",
+    icon: GitBranch,
+    x: -135,
+    y: 90,
+    delay: 1.2,
+    tooltip: "Automation & GitOps CI/CD",
+  },
+  {
+    id: "ai",
+    name: "AI & ML",
+    icon: Brain,
+    x: -130,
+    y: -90,
+    delay: 1.8,
+    tooltip: "Machine Learning & Deep Learning",
+  },
+];
+
+const outerNodes = [
+  {
+    id: "forensics",
+    name: "Digital Forensics",
+    icon: HardDrive,
+    x: 185,
+    y: 0,
+    delay: 0.3,
+    tooltip: "Incident Response & Investigation",
+  },
+  {
+    id: "networking",
+    name: "Networking",
+    icon: Network,
+    x: 0,
+    y: 175,
+    delay: 0.9,
+    tooltip: "CCNA & Network Architectures",
+  },
+  {
+    id: "dbms",
+    name: "DBMS & SQL",
+    icon: Database,
+    x: -185,
+    y: 0,
+    delay: 1.5,
+    tooltip: "Database Design & Optimization",
+  },
+  {
+    id: "os",
+    name: "Operating Systems",
+    icon: Cpu,
+    x: 0,
+    y: -175,
+    delay: 2.1,
+    tooltip: "Linux Internals & Systems Programming",
+  },
+];
+
 
 export default function TechEcosystemVisual() {
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
 
-  const coreNodes = [
-    {
-      id: "aws",
-      name: "AWS Cloud",
-      icon: Cloud,
-      x: 130,
-      y: -90,
-      delay: 0,
-      tooltip: "Cloud Infrastructure & Systems",
-    },
-    {
-      id: "cyber",
-      name: "Cyber Security",
-      icon: ShieldCheck,
-      x: 135,
-      y: 90,
-      delay: 0.6,
-      tooltip: "Security Operations & SOC",
-    },
-    {
-      id: "devops",
-      name: "DevOps",
-      icon: GitBranch,
-      x: -135,
-      y: 90,
-      delay: 1.2,
-      tooltip: "Automation & GitOps CI/CD",
-    },
-    {
-      id: "ai",
-      name: "AI & ML",
-      icon: Brain,
-      x: -130,
-      y: -90,
-      delay: 1.8,
-      tooltip: "Machine Learning & Deep Learning",
-    },
-  ];
-
-  const outerNodes = [
-    {
-      id: "forensics",
-      name: "Digital Forensics",
-      icon: HardDrive,
-      x: 185,
-      y: 0,
-      delay: 0.3,
-      tooltip: "Incident Response & Investigation",
-    },
-    {
-      id: "networking",
-      name: "Networking",
-      icon: Network,
-      x: 0,
-      y: 175,
-      delay: 0.9,
-      tooltip: "CCNA & Network Architectures",
-    },
-    {
-      id: "dbms",
-      name: "DBMS & SQL",
-      icon: Database,
-      x: -185,
-      y: 0,
-      delay: 1.5,
-      tooltip: "Database Design & Optimization",
-    },
-    {
-      id: "os",
-      name: "Operating Systems",
-      icon: Cpu,
-      x: 0,
-      y: -175,
-      delay: 2.1,
-      tooltip: "Linux Internals & Systems Programming",
-    },
-  ];
-
-  const allNodes = [
+  const allNodes = useMemo(() => [
     ...coreNodes.map((n) => ({ ...n, isCore: true })),
     ...outerNodes.map((n) => ({ ...n, isCore: false })),
-  ];
+  ], []);
 
   return (
     <div className="relative w-full max-w-[480px] lg:max-w-[540px] aspect-square flex items-center justify-center select-none">
@@ -230,9 +232,11 @@ export default function TechEcosystemVisual() {
         />
 
         <div className="w-[76px] h-[76px] sm:w-[84px] sm:h-[84px] rounded-2xl bg-[#0B132B]/95 backdrop-blur-2xl border border-white/18 shadow-[0_0_28px_rgba(37,99,235,0.35),inset_0_1px_0_0_rgba(255,255,255,0.25)] flex flex-col items-center justify-center gap-1 z-10">
-          <img
+          <Image
             src="/techdenlab-logo.jpeg"
-            alt="TechDenLab"
+            alt="TechDenLab Logo"
+            width={32}
+            height={32}
             className="h-8 w-8 object-contain rounded-md shadow-sm"
           />
           <span className="text-[10px] font-bold tracking-tight text-white font-display leading-none">

@@ -14,9 +14,9 @@ export default function ProgressionRoadmap({ stages, roadmap, domainTitle }: Pro
   const activeStages = stages || roadmap || [];
 
   return (
-    <section id="roadmap" className="py-20 sm:py-24 bg-transparent text-white relative border-b border-white/[0.04]">
+    <section id="roadmap" className="py-10 sm:py-12 bg-transparent text-white relative border-b border-white/[0.04] scroll-mt-24">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <div className="text-center max-w-2xl mx-auto mb-6">
           <span className="text-xs font-semibold uppercase tracking-widest text-accent-sky/80 mb-2 block">
             Learning Journey
           </span>

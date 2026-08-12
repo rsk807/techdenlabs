@@ -2,19 +2,13 @@
 
 import { Linkedin, Mail, Phone, Globe } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { siteConfig, isValidSecureUrl } from "@/config";
-import { domainsData } from "@/data/domains";
+import { programGroups } from "@/data/navigation";
+import { handleNavClick, scrollToSection } from "@/utils/scroll";
 
 export default function MarketingFooter() {
-  const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    const element = document.querySelector(id);
-    if (element) {
-      e.preventDefault();
-      element.scrollIntoView({ behavior: "smooth" });
-    } else {
-      window.location.href = `/${id}`;
-    }
-  };
+
 
   const handleDomainClick = (e: React.MouseEvent<HTMLAnchorElement>, slug: string) => {
     e.preventDefault();
@@ -22,11 +16,9 @@ export default function MarketingFooter() {
     const event = new CustomEvent("openDomainModal", { detail: { slug } });
     window.dispatchEvent(event);
 
-    // Scroll to the domains section so the modal context is visible
-    const domainsSection = document.querySelector("#domains");
-    if (domainsSection) {
-      domainsSection.scrollIntoView({ behavior: "smooth" });
-    }
+    // Scroll to the domains section (via the shared Lenis-powered smooth
+    // scroll) so the modal context is visible
+    scrollToSection("#domains");
   };
 
   return (
@@ -38,12 +30,14 @@ export default function MarketingFooter() {
           <div className="md:col-span-4 space-y-5">
             <Link
               href="/#home"
-              onClick={(e) => handleScrollTo(e, "#home")}
+              onClick={(e) => handleNavClick(e, "#home")}
               className="inline-flex items-center gap-2.5 font-display text-xl font-bold tracking-tight text-white"
             >
-              <img
+              <Image
                 src="/techdenlab-logo.jpeg"
                 alt="TechDenLab Logo"
+                width={40}
+                height={40}
                 className="h-10 w-auto object-contain rounded-lg"
               />
               <span>TechDenLab</span>
@@ -88,40 +82,40 @@ export default function MarketingFooter() {
             </h3>
             <ul className="space-y-1.5">
               <li>
-                <a
+                <Link
                   href="/#home"
-                  onClick={(e) => handleScrollTo(e, "#home")}
+                  onClick={(e) => handleNavClick(e, "#home")}
                   className="text-xs sm:text-sm text-slate-400 hover:text-white transition-colors py-1 min-h-[36px] inline-flex items-center"
                 >
                   Home
-                </a>
+                </Link>
               </li>
               <li>
-                <a
+                <Link
                   href="/#leadership"
-                  onClick={(e) => handleScrollTo(e, "#leadership")}
+                  onClick={(e) => handleNavClick(e, "#leadership")}
                   className="text-xs sm:text-sm text-slate-400 hover:text-white transition-colors py-1 min-h-[36px] inline-flex items-center"
                 >
                   About Mentor
-                </a>
+                </Link>
               </li>
               <li>
-                <a
+                <Link
                   href="/#success"
-                  onClick={(e) => handleScrollTo(e, "#success")}
+                  onClick={(e) => handleNavClick(e, "#success")}
                   className="text-xs sm:text-sm text-slate-400 hover:text-white transition-colors py-1 min-h-[36px] inline-flex items-center"
                 >
                   Success Stories
-                </a>
+                </Link>
               </li>
               <li>
-                <a
+                <Link
                   href="/#contact"
-                  onClick={(e) => handleScrollTo(e, "#contact")}
+                  onClick={(e) => handleNavClick(e, "#contact")}
                   className="text-xs sm:text-sm text-slate-400 hover:text-white transition-colors py-1 min-h-[36px] inline-flex items-center"
                 >
                   Contact Admissions
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -132,14 +126,14 @@ export default function MarketingFooter() {
               Specialized Domains
             </h3>
             <ul className="space-y-1">
-              {domainsData.map((domain) => (
+              {programGroups.flatMap(g => g.programs).map((domain) => (
                 <li key={domain.slug}>
                   <a
                     href={`/#domains`}
                     onClick={(e) => handleDomainClick(e, domain.slug)}
                     className="text-xs sm:text-sm text-slate-400 hover:text-accent-sky transition-colors cursor-pointer py-1 min-h-[34px] inline-flex items-center"
                   >
-                    {domain.title}
+                    {domain.label}
                   </a>
                 </li>
               ))}

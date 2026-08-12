@@ -54,11 +54,11 @@ const groups: GroupConfig[] = [
 
 export default function ExploreOtherDomains({ currentSlug }: ExploreOtherDomainsProps) {
   return (
-    <section className="py-20 bg-transparent text-white relative border-t border-white/5">
+    <section className="py-10 sm:py-12 bg-transparent text-white relative border-t border-white/5 scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-blue/10 border border-primary-blue/20 text-accent-sky text-xs font-semibold uppercase tracking-wider mb-3">
             <Compass className="w-3.5 h-3.5" />
             Explore Pathways
@@ -73,7 +73,7 @@ export default function ExploreOtherDomains({ currentSlug }: ExploreOtherDomains
 
         {/* Grouped Grid Layout */}
         <div className="space-y-12">
-          {groups.map((group, groupIdx) => {
+          {groups.map((group) => {
             // Filter domains in the group to find configs (excluding current if needed, or keeping it and showing visual indicator - but let's show all and highlight the current page if it belongs)
             const resolvedDomains = group.domains
               .map((item) => {

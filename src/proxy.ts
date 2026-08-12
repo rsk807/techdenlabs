@@ -1,18 +1,79 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-export function proxy(request: NextRequest) {
-  const response = NextResponse.next();
+const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
+const CLEANUP_INTERVAL = 60000;
+let lastCleanup = Date.now();
 
-  // Strict CSP configuration allowing self-hosted scripts, styles, fonts, and PDF objects/frames
+const BOTS_SCANNERS_REGEX = /\/wp-admin|\/\.env|\/phpinfo|\/\.git|\/config\.php|\.sql/i;
+
+export function proxy(request: NextRequest) {
+  const ip = request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for") ?? "127.0.0.1";
+  const { pathname } = request.nextUrl;
+  const now = Date.now();
+
+  // Cleanup map periodically
+  if (now - lastCleanup > CLEANUP_INTERVAL) {
+    for (const [key, value] of rateLimitMap.entries()) {
+      if (value.resetTime < now) {
+        rateLimitMap.delete(key);
+      }
+    }
+    lastCleanup = now;
+  }
+
+  // 1. Bot/scanner detection
+  if (BOTS_SCANNERS_REGEX.test(pathname)) {
+    return new NextResponse("Forbidden", { status: 403 });
+  }
+
+  // 2. Request size limits
+  const contentLength = Number(request.headers.get("content-length") || 0);
+  if (contentLength > 1024 * 1024 && !pathname.startsWith("/api/upload")) {
+    return new NextResponse("Payload Too Large", { status: 413 });
+  }
+
+  // 3. Brochure access checks (Hotlink protection)
+  if (pathname.startsWith("/brochures/")) {
+    const referer = request.headers.get("referer");
+    const host = request.headers.get("host");
+    // Block external hotlinking if referer comes from another domain
+    if (referer && host && !referer.includes(host)) {
+      return new NextResponse("Forbidden - Invalid Referer", { status: 403 });
+    }
+  }
+
+  // 4. Rate Limiting
+  const isApi = pathname.startsWith("/api/");
+  const maxRequests = isApi ? 100 : 300;
+  
+  const rlData = rateLimitMap.get(ip);
+  if (rlData && rlData.resetTime > now) {
+    if (rlData.count >= maxRequests) {
+      return new NextResponse("Too Many Requests", {
+        status: 429,
+        headers: { "Retry-After": "60" },
+      });
+    }
+    rlData.count++;
+  } else {
+    rateLimitMap.set(ip, { count: 1, resetTime: now + 60000 });
+  }
+
+  // 5. CSP nonces and Security Headers
+  const nonce = crypto.randomUUID();
+  const response = NextResponse.next();
+  
+  response.headers.set("x-nonce", nonce);
+
   const cspHeader = `
     default-src 'self';
-    script-src 'self' 'unsafe-eval' 'unsafe-inline';
-    style-src 'self' 'unsafe-inline';
+    script-src 'self' 'unsafe-eval' 'nonce-${nonce}';
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
     img-src 'self' data: https://images.unsplash.com;
     font-src 'self' data: https://fonts.gstatic.com;
     connect-src 'self' ws: wss:;
-    frame-src 'self' data: blob:;
+    frame-src 'self' data: blob: https://docs.google.com https://forms.gle https://www.linkedin.com;
     object-src 'self' data: blob:;
     base-uri 'self';
     form-action 'self' https://forms.gle https://docs.google.com;
@@ -20,31 +81,21 @@ export function proxy(request: NextRequest) {
     upgrade-insecure-requests;
   `.replace(/\s{2,}/g, " ").trim();
 
-  // Set response security headers (Allow SAMEORIGIN for modal PDF preview)
   response.headers.set("Content-Security-Policy", cspHeader);
   response.headers.set("X-Frame-Options", "SAMEORIGIN");
   response.headers.set("X-Content-Type-Options", "nosniff");
   response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
-  response.headers.set(
-    "Strict-Transport-Security",
-    "max-age=31536000; includeSubDomains; preload"
-  );
+  response.headers.set("Cross-Origin-Opener-Policy", "same-origin");
+  response.headers.set("Cross-Origin-Resource-Policy", "same-origin");
+  response.headers.set("X-XSS-Protection", "1; mode=block");
+  response.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
 
   return response;
 }
 
-// Apply proxy matcher
 export const config = {
   matcher: [
-    /*
-     * Match all request paths except for the ones starting with:
-     * - api (API routes)
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     * - brochures (PDF brochure files)
-     */
-    "/((?!api|_next/static|_next/image|favicon.ico|brochures).*)",
+    "/((?!_next/static|_next/image|favicon.ico).*)",
   ],
 };

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Award,
@@ -14,13 +14,13 @@ import {
   Brain,
   HardDrive,
   Shield,
-  Lightbulb,
   Cloud,
   Server,
   LineChart,
   BookOpen,
   Code,
 } from "lucide-react";
+import Image from "next/image";
 import { isValidSecureUrl } from "@/config";
 
 interface ExpertiseCard {
@@ -227,13 +227,13 @@ const teamMembers: TeamMember[] = [
 export default function AboutMentor() {
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     setActiveIndex((prev) => (prev + 1) % teamMembers.length);
-  };
+  }, []);
 
-  const handlePrev = () => {
+  const handlePrev = useCallback(() => {
     setActiveIndex((prev) => (prev - 1 + teamMembers.length) % teamMembers.length);
-  };
+  }, []);
 
   // Keyboard navigation support
   useEffect(() => {
@@ -246,7 +246,7 @@ export default function AboutMentor() {
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [handlePrev, handleNext]);
 
   // Mobile swipe support
   const [touchStart, setTouchStart] = useState<number | null>(null);
@@ -279,28 +279,28 @@ export default function AboutMentor() {
   const member = teamMembers[activeIndex];
 
   return (
-    <section id="leadership" className="py-24 bg-transparent relative overflow-hidden border-t border-white/5">
+    <section id="leadership" className="py-12 sm:py-16 bg-transparent relative overflow-hidden border-t border-white/5 scroll-mt-24">
       {/* Background decoration */}
       <div className="absolute top-1/2 left-0 w-72 h-72 bg-primary-blue/5 rounded-full filter blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-8">
           <h2 className="font-display text-base font-semibold text-accent-sky uppercase tracking-wider mb-2">
             Leadership Team
           </h2>
           <p className="font-display text-sm sm:text-base text-slate-400 leading-relaxed">
-            Meet the professionals driving TechDenLab's mission to deliver industry-focused education, hands-on training and real-world technical expertise across multiple domains.
+            Meet the professionals driving TechDenLab&apos;s mission to deliver industry-focused education, hands-on training and real-world technical expertise across multiple domains.
           </p>
         </div>
 
         {/* Tab Navigation Selector */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
+        <div className="flex flex-wrap justify-center gap-3 mb-8">
           {teamMembers.map((m, idx) => (
             <button
               key={m.name}
               onClick={() => setActiveIndex(idx)}
-              className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-305 border cursor-pointer min-h-[44px] flex items-center ${
+              className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 border cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky min-h-[44px] flex items-center ${
                 activeIndex === idx
                   ? "bg-slate-900/85 border-accent-sky text-white shadow-lg shadow-sky-500/10"
                   : "bg-slate-950/20 border-white/5 text-slate-400 hover:text-white hover:border-white/10"
@@ -349,11 +349,13 @@ export default function AboutMentor() {
                 {/* Profile Picture */}
                 <div className="lg:col-span-4 flex justify-center">
                   <div className="relative w-64 h-64 sm:w-72 sm:h-72 rounded-full overflow-hidden border-2 border-white/10 shadow-2xl shadow-black/55 flex items-center justify-center bg-gradient-to-tr from-slate-900 to-slate-950">
-                    <img
+                    <Image
                       src={member.image}
                       alt={member.name}
-                      className="w-full h-full object-cover"
+                      fill
+                      className="object-cover"
                       style={{ objectPosition: member.objectPosition }}
+                      sizes="(max-width: 640px) 256px, 288px"
                     />
                     {/* Inner ring overlay */}
                     <div className="absolute inset-0 rounded-full border border-white/5 pointer-events-none" />
@@ -376,7 +378,7 @@ export default function AboutMentor() {
                           href={member.linkedin}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center p-2 rounded-lg bg-[#0A66C2] text-white hover:bg-[#004182] shadow-sm shadow-[#0A66C2]/30 hover:shadow-md transition-all duration-200 transform hover:-translate-y-0.5 cursor-pointer min-h-[36px] min-w-[36px]"
+                          className="inline-flex items-center justify-center p-2 rounded-lg bg-[#0A66C2] text-white hover:bg-[#004182] shadow-sm shadow-[#0A66C2]/30 hover:shadow-md transition-all duration-200 transform hover:-translate-y-0.5 cursor-pointer min-h-9 min-w-[36px]"
                           aria-label={`${member.name} LinkedIn Profile`}
                         >
                           <Linkedin className="w-4 h-4 fill-white" />

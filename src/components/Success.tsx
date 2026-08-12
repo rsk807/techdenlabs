@@ -33,7 +33,7 @@ const successStats: SuccessStat[] = [
 
 export default function Success() {
   return (
-    <section id="success" className="py-24 bg-transparent text-white relative border-t border-white/5">
+    <section id="success" className="py-12 sm:py-16 bg-transparent text-white relative border-t border-white/5 scroll-mt-24">
       <div className="absolute top-1/2 left-0 w-72 h-72 bg-primary-blue/5 rounded-full filter blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

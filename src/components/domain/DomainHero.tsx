@@ -15,6 +15,7 @@ import { DomainConfig } from "@/data/domains";
 import { renderDomainIcon } from "./DomainIcons";
 import DomainHeroVisual from "./DomainHeroVisual";
 import { trackEvent } from "@/utils/analytics";
+import { scrollToSection } from "@/utils/scroll";
 
 interface DomainHeroProps {
   domain: DomainConfig;
@@ -188,10 +189,7 @@ export default function DomainHero({ domain, onPreviewBrochure }: DomainHeroProp
   const trustFeatures = getDomainTrustFeatures(domain.slug);
 
   const handleScrollToEnquiry = () => {
-    const el = document.querySelector("#enquiry");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
+    scrollToSection("#enquiry");
   };
 
   const handleDownloadClick = () => {
@@ -199,7 +197,7 @@ export default function DomainHero({ domain, onPreviewBrochure }: DomainHeroProp
   };
 
   return (
-    <section className="relative pt-12 pb-16 lg:pt-14 lg:pb-20 overflow-hidden bg-gradient-to-b from-[#0F172A]/70 via-[#0A0F1D] to-[#060913] text-white border-b border-white/[0.04]">
+    <section className="relative pt-24 pb-14 lg:pt-28 lg:pb-16 overflow-hidden bg-gradient-to-b from-[#0F172A]/70 via-[#0A0F1D] to-[#060913] text-white border-b border-white/[0.04]">
       {/* Domain-Specific Background Recognizable Blueprint Illustration */}
       <DomainHeroVisual slug={domain.slug} />
 

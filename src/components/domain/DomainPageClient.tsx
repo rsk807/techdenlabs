@@ -101,16 +101,14 @@ export default function DomainPageClient({ domain }: DomainPageClientProps) {
       />
 
       {/* 16. Lazy Loaded Interactive Dark PDF Viewer Modal */}
-      {isPdfModalOpen && (
-        <PdfViewerModal
-          isOpen={isPdfModalOpen}
-          onClose={() => setIsPdfModalOpen(false)}
-          pdfUrl={domain.brochure.previewPath}
-          downloadUrl={domain.brochure.downloadPath}
-          title={domain.brochure.title}
-          domainSlug={domain.slug}
-        />
-      )}
+      <PdfViewerModal
+        isOpen={isPdfModalOpen}
+        onClose={() => setIsPdfModalOpen(false)}
+        pdfUrl={domain.brochure.previewPath}
+        downloadUrl={domain.brochure.downloadPath}
+        title={domain.brochure.title}
+        domainSlug={domain.slug}
+      />
     </div>
   );
 }

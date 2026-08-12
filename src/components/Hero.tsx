@@ -5,19 +5,13 @@ import { ArrowRight, MessageSquare } from "lucide-react";
 import { siteConfig, isValidSecureUrl } from "@/config";
 import AnoAI from "@/components/ui/animated-shader-background";
 import TechEcosystemVisual from "./TechEcosystemVisual";
+import { scrollToSection } from "@/utils/scroll";
 
 export default function Hero() {
-  const handleScrollTo = (id: string) => {
-    const element = document.querySelector(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
     <section
       id="home"
-      className="relative min-h-[92vh] pt-32 pb-20 sm:pt-36 sm:pb-24 flex items-center justify-center bg-gradient-to-b from-[#060913] via-[#0A0F1D] to-[#060913] overflow-hidden text-white border-b border-white/[0.04]"
+      className="relative min-h-[80vh] pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-16 flex items-center justify-center bg-gradient-to-b from-[#060913] via-[#0A0F1D] to-[#060913] overflow-hidden text-white border-b border-white/[0.04] scroll-mt-24"
     >
       {/* Background Animated Shader Light */}
       <AnoAI />
@@ -84,15 +78,15 @@ export default function Hero() {
                 href={isValidSecureUrl(siteConfig.TRAINING_FORM_URL) ? siteConfig.TRAINING_FORM_URL : "#"}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-12 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 rounded-full text-sm font-semibold liquid-glass-btn text-white cursor-pointer shadow-lg shadow-primary-blue/25 active:scale-95 transition-all min-h-[44px]"
+                className="h-12 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 rounded-full text-sm font-semibold liquid-glass-btn text-white cursor-pointer shadow-lg shadow-primary-blue/25 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-all min-h-[44px]"
               >
                 <span>Join Training</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
 
               <button
-                onClick={() => handleScrollTo("#leadership")}
-                className="h-12 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 rounded-full text-sm font-medium bg-white/[0.05] hover:bg-white/[0.1] backdrop-blur-md text-slate-200 hover:text-white border border-white/10 hover:border-white/20 transition-all active:scale-95 cursor-pointer shadow-sm min-h-[44px]"
+                onClick={() => scrollToSection("#leadership")}
+                className="h-12 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 rounded-full text-sm font-medium bg-white/[0.05] hover:bg-white/[0.1] backdrop-blur-md text-slate-200 hover:text-white border border-white/10 hover:border-white/20 transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky cursor-pointer shadow-sm min-h-[44px]"
               >
                 <span>Contact Mentor</span>
                 <MessageSquare className="w-4 h-4 text-accent-sky" />

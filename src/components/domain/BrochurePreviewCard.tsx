@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FileText, Download, CheckCircle2, Eye } from "lucide-react";
+import { Download, CheckCircle2, Eye } from "lucide-react";
 import { BrochureInfo } from "@/data/domains";
 import { trackEvent } from "@/utils/analytics";
 
@@ -23,9 +23,9 @@ export default function BrochurePreviewCard({
   };
 
   return (
-    <section id="brochure" className="py-20 sm:py-24 bg-transparent text-white relative border-b border-white/[0.04]">
+    <section id="brochure" className="py-10 sm:py-12 bg-transparent text-white relative border-b border-white/[0.04]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-6">
           <span className="text-xs font-semibold uppercase tracking-widest text-accent-sky/80 mb-2 block">
             Official Documentation
           </span>
@@ -73,21 +73,32 @@ export default function BrochurePreviewCard({
           <div className="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0 w-full md:w-auto">
             <button
               onClick={onPreviewBrochure}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold liquid-glass-btn text-white cursor-pointer shadow-md shadow-primary-blue/20"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold liquid-glass-btn text-white cursor-pointer shadow-md shadow-primary-blue/20 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-all min-h-[44px]"
             >
               <Eye className="w-4 h-4" />
               <span>Preview Brochure</span>
             </button>
 
-            <a
-              href={brochure.downloadPath}
-              download
-              onClick={handleDownload}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-medium bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-slate-200 hover:text-white transition-all cursor-pointer"
+            <button
+              onClick={async () => {
+                handleDownload();
+                try {
+                  const res = await fetch(`/api/brochure?slug=${encodeURIComponent(domainSlug)}`);
+                  if (!res.ok) throw new Error("Failed to get token");
+                  const data = await res.json();
+                  if (data.downloadUrl) {
+                    window.location.href = data.downloadUrl;
+                  }
+                } catch {
+                  // Fallback to path if API fails
+                  window.location.href = brochure.downloadPath;
+                }
+              }}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-medium bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-slate-200 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-all cursor-pointer min-h-[44px]"
             >
               <Download className="w-4 h-4 text-accent-sky" />
               <span>Download PDF</span>
-            </a>
+            </button>
           </div>
         </motion.div>
       </div>

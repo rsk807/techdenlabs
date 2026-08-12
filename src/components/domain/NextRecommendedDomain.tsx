@@ -62,7 +62,7 @@ export default function NextRecommendedDomain({ currentSlug }: NextRecommendedDo
   if (!targetDomain) return null;
 
   return (
-    <section className="py-16 bg-transparent text-white relative">
+    <section className="py-10 sm:py-12 bg-transparent text-white relative">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 15 }}

@@ -1,9 +1,11 @@
 "use client";
 
+import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { Mail, Linkedin, MapPin, ExternalLink } from "lucide-react";
 import { checkRateLimit } from "@/utils/security";
 import { siteConfig, isValidSecureUrl } from "@/config";
+import { teamMembers } from "@/data/team";
 
 interface ContactInfo {
   label: string;
@@ -13,37 +15,35 @@ interface ContactInfo {
 }
 
 export default function Contact() {
-  const contactDetails: ContactInfo[] = [
-    {
-      label: "Email Support",
-      value: siteConfig.CONTACT_EMAIL,
-      href: `mailto:${siteConfig.CONTACT_EMAIL}`,
-      icon: <Mail className="w-5 h-5 text-accent-sky" />,
-    },
-    {
-      label: "Founder",
-      value: "Sushant Kumar",
-      href: "https://www.linkedin.com/in/sushant-kumar-csf/",
-      icon: <Linkedin className="w-5 h-5 text-accent-sky" />,
-    },
-    {
-      label: "Co-Founder",
-      value: "Nishant Kumar",
-      href: "https://www.linkedin.com/in/nishant-kumar-59203a77/",
-      icon: <Linkedin className="w-5 h-5 text-accent-sky" />,
-    },
-    {
-      label: "Co-Founder",
-      value: "Chetan Shardul",
-      href: "https://www.linkedin.com/in/chetan-shardul-4702041b3/",
-      icon: <Linkedin className="w-5 h-5 text-accent-sky" />,
-    },
-    {
-      label: "Training Location",
-      value: "Online / Live Interactive Sessions",
-      icon: <MapPin className="w-5 h-5 text-accent-sky" />,
-    },
-  ];
+  const contactDetails = useMemo<ContactInfo[]>(() => {
+    const defaultContacts: ContactInfo[] = [
+      {
+        label: "Email Support",
+        value: siteConfig.CONTACT_EMAIL,
+        href: `mailto:${siteConfig.CONTACT_EMAIL}`,
+        icon: <Mail className="w-5 h-5 text-accent-sky" />,
+      }
+    ];
+
+    const teamContacts = teamMembers
+      .filter(m => m.designation !== "Chief Operating Officer")
+      .map(m => ({
+        label: m.designation,
+        value: m.name,
+        href: m.linkedin,
+        icon: <Linkedin className="w-5 h-5 text-accent-sky" />,
+      }));
+
+    return [
+      ...defaultContacts,
+      ...teamContacts,
+      {
+        label: "Training Location",
+        value: "Online / Live Interactive Sessions",
+        icon: <MapPin className="w-5 h-5 text-accent-sky" />,
+      }
+    ];
+  }, []);
 
   const handleSecureRedirect = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
@@ -60,12 +60,12 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 bg-transparent relative overflow-hidden border-t border-white/5">
+    <section id="contact" className="py-12 sm:py-16 bg-transparent relative overflow-hidden border-t border-white/5 scroll-mt-24">
       {/* Background decoration */}
       <div className="absolute top-1/3 left-0 w-80 h-80 bg-primary-blue/5 rounded-full filter blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-8">
           <h2 className="font-display text-base font-semibold text-accent-sky uppercase tracking-wider mb-2">
             Get Started
           </h2>
@@ -102,7 +102,7 @@ export default function Contact() {
               <div className="mt-8">
                 <button
                   onClick={handleSecureRedirect}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-semibold liquid-glass-btn text-white cursor-pointer min-h-[44px]"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-semibold liquid-glass-btn text-white cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-all min-h-[44px]"
                 >
                   Register / Enquire Now
                   <ExternalLink className="w-5 h-5" />

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Download, ZoomIn, ZoomOut, RotateCcw, Maximize2, Minimize2, FileText, ExternalLink } from "lucide-react";
 import { trackEvent } from "@/utils/analytics";
+import { lockBodyScroll } from "@/utils/scroll";
 
 interface PdfViewerModalProps {
   isOpen: boolean;
@@ -26,16 +27,14 @@ export default function PdfViewerModal({
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   useEffect(() => {
+    lockBodyScroll(isOpen);
     if (isOpen) {
-      document.body.style.overflow = "hidden";
       trackEvent("preview_brochure", domainSlug, title);
-    } else {
-      document.body.style.overflow = "unset";
-      setZoom(100);
-      setIsFullscreen(false);
     }
     return () => {
-      document.body.style.overflow = "unset";
+      lockBodyScroll(false);
+      setZoom(100);
+      setIsFullscreen(false);
     };
   }, [isOpen, domainSlug, title]);
 
@@ -187,7 +186,7 @@ export default function PdfViewerModal({
             </div>
 
             {/* Viewer Content Area */}
-            <div className="flex-1 bg-[#060913] relative overflow-auto flex items-center justify-center p-2 sm:p-4">
+            <div data-lenis-prevent className="flex-1 bg-[#060913] relative overflow-auto flex items-center justify-center p-2 sm:p-4">
               <div
                 style={{
                   width: `${zoom}%`,

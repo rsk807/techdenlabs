@@ -27,9 +27,9 @@ export default function DomainEnquirySection({ domainTitle, domainSlug = "" }: D
   };
 
   return (
-    <section id="enquiry" className="py-20 sm:py-24 bg-transparent text-white relative">
+    <section id="enquiry" className="py-10 sm:py-12 bg-transparent text-white relative">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-6">
           <span className="text-xs font-semibold uppercase tracking-widest text-accent-sky/80 mb-2 block">
             Admissions &amp; Guidance
           </span>
@@ -82,7 +82,7 @@ export default function DomainEnquirySection({ domainTitle, domainSlug = "" }: D
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
             <button
               onClick={handleEnquiryRedirect}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold liquid-glass-btn text-white transition-all cursor-pointer shadow-md shadow-primary-blue/20"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold liquid-glass-btn text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-all cursor-pointer shadow-md shadow-primary-blue/20 min-h-[44px]"
             >
               <span>Submit Official Enquiry</span>
               <ExternalLink className="w-3.5 h-3.5" />

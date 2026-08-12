@@ -7,6 +7,7 @@ import Link from "next/link";
 import { domainsData, DomainConfig } from "@/data/domains";
 import { renderDomainIcon } from "./domain/DomainIcons";
 import { siteConfig, isValidSecureUrl } from "@/config";
+import { lockBodyScroll } from "@/utils/scroll";
 
 export default function Domains() {
   const [selectedDomain, setSelectedDomain] = useState<DomainConfig | null>(null);
@@ -26,22 +27,18 @@ export default function Domains() {
   }, []);
 
   useEffect(() => {
-    if (selectedDomain) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    lockBodyScroll(!!selectedDomain);
     return () => {
-      document.body.style.overflow = "unset";
+      lockBodyScroll(false);
     };
   }, [selectedDomain]);
 
   return (
-    <section id="domains" className="py-24 bg-transparent text-white relative border-t border-white/5">
+    <section id="domains" className="py-12 sm:py-16 bg-transparent text-white relative border-t border-white/5 scroll-mt-24">
       <div className="absolute top-1/4 right-0 w-80 h-80 bg-primary-blue/5 rounded-full filter blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-8">
           <h2 className="font-display text-base font-semibold text-accent-sky uppercase tracking-wider mb-2">
             Training Curriculums
           </h2>
@@ -59,7 +56,7 @@ export default function Domains() {
             <motion.div
               key={domain.slug}
               onClick={() => setSelectedDomain(domain)}
-              className="liquid-glass-card p-6 sm:p-8 rounded-2xl cursor-pointer flex flex-col justify-between group hover:border-accent-sky/30 transition-all"
+              className="liquid-glass-card p-6 sm:p-8 rounded-2xl cursor-pointer flex flex-col justify-between group hover:border-accent-sky/30 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-all"
             >
               <div>
                 <div className="w-14 h-14 rounded-xl bg-slate-850/60 flex items-center justify-center border border-white/5 mb-6 group-hover:bg-slate-800/80 transition-colors shadow-md">
@@ -146,7 +143,7 @@ export default function Domains() {
               </div>
 
               {/* Content (Scrollable) */}
-              <div className="p-6 overflow-y-auto space-y-6">
+              <div data-lenis-prevent className="p-6 overflow-y-auto space-y-6">
                 <div>
                   <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
                     Program Overview

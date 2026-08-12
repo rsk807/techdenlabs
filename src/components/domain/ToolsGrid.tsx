@@ -10,9 +10,9 @@ interface ToolsGridProps {
 
 export default function ToolsGrid({ tools, domainTitle }: ToolsGridProps) {
   return (
-    <section id="tools" className="py-20 sm:py-24 bg-transparent text-white relative border-b border-white/[0.04]">
+    <section id="tools" className="py-10 sm:py-12 bg-transparent text-white relative border-b border-white/[0.04] scroll-mt-24">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <div className="text-center max-w-2xl mx-auto mb-6">
           <span className="text-xs font-semibold uppercase tracking-widest text-accent-sky/80 mb-2 block">
             Enterprise Toolchain
           </span>
@@ -33,7 +33,7 @@ export default function ToolsGrid({ tools, domainTitle }: ToolsGridProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.3, delay: idx * 0.03 }}
-              className="premium-glass-card p-4 rounded-xl flex flex-col justify-between group"
+              className="p-4 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] hover:border-white/15 transition-all active:scale-95 flex flex-col justify-between group"
             >
               <div>
                 <span className="text-[10px] font-semibold text-accent-sky uppercase tracking-wider block mb-1.5 opacity-90">

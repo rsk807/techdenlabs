@@ -1,15 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Sparkles, Shield, Cpu, Layers } from "lucide-react";
+import { Shield, Cpu, Layers } from "lucide-react";
 import { DomainConfig } from "@/data/domains";
 
 interface CourseOverviewProps {
   overview: DomainConfig["overview"];
-  domainTitle: string;
+  domainTitle?: string;
 }
 
-export default function CourseOverview({ overview, domainTitle }: CourseOverviewProps) {
+export default function CourseOverview({ overview, domainTitle: _domainTitle }: CourseOverviewProps) {
   const pillarIcons = [
     <Shield key="1" className="w-5 h-5 text-accent-sky" />,
     <Cpu key="2" className="w-5 h-5 text-accent-sky" />,
@@ -17,9 +17,9 @@ export default function CourseOverview({ overview, domainTitle }: CourseOverview
   ];
 
   return (
-    <section id="overview" className="py-20 sm:py-24 bg-transparent text-white relative border-b border-white/[0.04]">
+    <section id="overview" className="py-10 sm:py-12 bg-transparent text-white relative border-b border-white/[0.04] scroll-mt-24">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <div className="text-center max-w-2xl mx-auto mb-6">
           <span className="text-xs font-semibold uppercase tracking-widest text-accent-sky/80 mb-2 block">
             Program Architecture
           </span>

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 interface Particle {
   id: number;
@@ -10,25 +10,21 @@ interface Particle {
   size: number;
   duration: number;
   delay: number;
+  drift: number;
 }
 
-export default function BackgroundParticles() {
-  const [particles, setParticles] = useState<Particle[]>([]);
+const STATIC_PARTICLES: Particle[] = Array.from({ length: 12 }).map((_, i) => ({
+  id: i,
+  x: (i * 8 + 15) % 100,
+  y: (i * 12 + 19) % 100,
+  size: (i % 3) + 2,
+  duration: 22 + (i % 8),
+  delay: -(i % 12),
+  drift: (i % 2 === 0 ? 1 : -1) * (15 + (i % 15)),
+}));
 
-  useEffect(() => {
-    // Generate static seed particles after mount (fewer particles on mobile for performance)
-    const isMobile = window.innerWidth < 768;
-    const particleCount = isMobile ? 6 : 15;
-    const generated = Array.from({ length: particleCount }).map((_, i) => ({
-      id: i,
-      x: Math.random() * 100, // percentage
-      y: Math.random() * 100, // percentage
-      size: Math.random() * 3 + 2, // px
-      duration: Math.random() * 20 + 20, // seconds
-      delay: Math.random() * -20, // negative delay so they start pre-animated
-    }));
-    setParticles(generated);
-  }, []);
+export default function BackgroundParticles() {
+  const [particles] = useState<Particle[]>(STATIC_PARTICLES);
 
   return (
     <div className="fixed inset-0 overflow-hidden pointer-events-none -z-20">
@@ -60,7 +56,7 @@ export default function BackgroundParticles() {
           }}
           animate={{
             y: [0, -80, 0],
-            x: [0, Math.random() * 40 - 20, 0],
+            x: [0, p.drift, 0],
             opacity: [0.2, 0.8, 0.2],
           }}
           transition={{

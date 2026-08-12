@@ -13,7 +13,7 @@ export default function Home() {
     <>
       <BackgroundParticles />
       <Header />
-      <main className="flex-grow">
+      <main className="grow">
         <Hero />
         <About />
         <AboutMentor />

@@ -5,7 +5,7 @@ import { Target, ShieldCheck } from "lucide-react";
 
 export default function About() {
   return (
-    <section id="about" className="py-24 bg-transparent relative overflow-hidden border-t border-white/5">
+    <section id="about" className="py-12 sm:py-16 bg-transparent relative overflow-hidden border-t border-white/5 scroll-mt-24">
       {/* Background decoration */}
       <div className="absolute top-1/2 left-0 w-72 h-72 bg-primary-blue/5 rounded-full filter blur-3xl pointer-events-none" />
 

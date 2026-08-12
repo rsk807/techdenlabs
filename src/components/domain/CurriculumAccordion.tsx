@@ -7,10 +7,10 @@ import { CurriculumModule } from "@/data/domains";
 
 interface CurriculumAccordionProps {
   modules: CurriculumModule[];
-  domainTitle: string;
+  domainTitle?: string;
 }
 
-export default function CurriculumAccordion({ modules, domainTitle }: CurriculumAccordionProps) {
+export default function CurriculumAccordion({ modules, domainTitle: _domainTitle }: CurriculumAccordionProps) {
   // All modules collapsed by default
   const [openModules, setOpenModules] = useState<number[]>([]);
 
@@ -33,9 +33,9 @@ export default function CurriculumAccordion({ modules, domainTitle }: Curriculum
   const isAllExpanded = openModules.length === modules.length;
 
   return (
-    <section id="curriculum" className="py-20 sm:py-24 bg-transparent text-white relative border-b border-white/[0.04]">
+    <section id="curriculum" className="py-10 sm:py-12 bg-transparent text-white relative border-b border-white/[0.04] scroll-mt-24">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-6">
           <span className="text-xs font-semibold uppercase tracking-widest text-accent-sky/80 mb-2 block">
             Official Syllabus
           </span>
