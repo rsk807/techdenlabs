@@ -82,38 +82,39 @@ export default function DomainStickyNav({
   };
 
   return (
-    <header className="fixed top-3 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl z-50 pointer-events-none transition-all duration-300">
+    <header className="fixed top-3 left-1/2 -translate-x-1/2 w-[96%] max-w-7xl z-50 pointer-events-none transition-all duration-300">
       <div
         className={`max-w-7xl mx-auto pointer-events-auto rounded-[32px] md:rounded-full transition-all duration-300 ${
           isScrolled
-            ? "bg-[#060913]/94 backdrop-blur-[24px] border border-white/[0.14] shadow-[0_16px_40px_-10px_rgba(0,0,0,0.8),inset_0_1px_0_0_rgba(255,255,255,0.12)] py-2.5 px-6 md:px-8 lg:px-9"
-            : "bg-[#060913]/85 backdrop-blur-[20px] border border-white/[0.10] shadow-[0_8px_32px_0_rgba(0,0,0,0.5),inset_0_1px_0_0_rgba(255,255,255,0.08)] py-3 px-7 md:px-9 lg:px-10"
+            ? "bg-[#060913]/94 backdrop-blur-[24px] border border-white/[0.14] shadow-[0_16px_40px_-10px_rgba(0,0,0,0.8),inset_0_1px_0_0_rgba(255,255,255,0.12)] py-2 px-3 sm:px-4 md:px-6 lg:px-8"
+            : "bg-[#060913]/85 backdrop-blur-[20px] border border-white/[0.10] shadow-[0_8px_32px_0_rgba(0,0,0,0.5),inset_0_1px_0_0_rgba(255,255,255,0.08)] py-2.5 px-3.5 sm:px-5 md:px-7 lg:px-9"
         }`}
       >
-        {/* Desktop Layout — Clean Enterprise Header Row */}
-        <div className="hidden md:flex items-center justify-between gap-2 lg:gap-4">
-          {/* Left Column: Brand Navigation & Switcher */}
-          <div className="flex items-center gap-2 lg:gap-3 shrink-0">
+        {/* Desktop Layout — Responsive & Adaptable across all aspect ratios (16:9, 16:10, 3:2, 4:3, 21:9) */}
+        <div className="hidden md:flex items-center justify-between gap-1.5 lg:gap-3 xl:gap-4">
+          {/* Left Column: Brand Navigation & Program Switcher */}
+          <div className="flex items-center gap-1.5 lg:gap-2.5 shrink-0">
             <Link
               href="/#domains"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-350 hover:text-white transition-all py-1.5 px-3 lg:px-3.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] hover:border-white/15 active:scale-95"
+              className="inline-flex items-center gap-1 text-[11px] lg:text-xs font-semibold text-slate-350 hover:text-white transition-all py-1.5 px-2.5 lg:px-3 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] hover:border-white/15 active:scale-95 shrink-0 min-h-[34px]"
             >
-              <ArrowLeft className="w-3.5 h-3.5 text-accent-sky" />
-              <span>Back to Domains</span>
+              <ArrowLeft className="w-3.5 h-3.5 text-accent-sky shrink-0" />
+              <span className="hidden xl:inline">Back to </span>
+              <span>Domains</span>
             </Link>
-            <span className="text-slate-650 font-light select-none">|</span>
+            <span className="text-slate-700 font-light select-none hidden lg:inline">|</span>
             
             {/* Program Navigator Dropdown */}
-            <div className="relative flex flex-col items-start leading-none gap-1" ref={desktopDropdownRef}>
-              <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest block scale-90 origin-left select-none">
+            <div className="relative flex flex-col items-start leading-none gap-0.5 shrink-0" ref={desktopDropdownRef}>
+              <span className="text-[8.5px] font-bold text-slate-500 uppercase tracking-widest block scale-90 origin-left select-none">
                 Program Navigator
               </span>
               <button
                 onClick={() => setIsDropdownOpen((prev) => !prev)}
-                className="inline-flex items-center gap-1 text-[11px] font-bold text-white hover:text-accent-sky transition-colors cursor-pointer select-none active:scale-95"
+                className="inline-flex items-center gap-1 text-[11px] lg:text-[11.5px] font-bold text-white hover:text-accent-sky transition-colors cursor-pointer select-none active:scale-95 max-w-[120px] lg:max-w-[160px] xl:max-w-none"
               >
-                <span>{domainTitle}</span>
-                <ChevronDown className="w-3 h-3 text-slate-400 group-hover:text-white transition-transform duration-200" style={{ transform: isDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)' }} />
+                <span className="truncate">{domainTitle}</span>
+                <ChevronDown className="w-3 h-3 text-slate-400 group-hover:text-white transition-transform duration-200 shrink-0" style={{ transform: isDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)' }} />
               </button>
 
               {/* Logically Grouped Glassmorphic Dropdown */}
@@ -171,8 +172,8 @@ export default function DomainStickyNav({
             </div>
           </div>
 
-          {/* Center Column: Navigation links */}
-          <nav className="flex items-center space-x-1 lg:space-x-1.5 py-0.5 overflow-x-auto no-scrollbar max-w-[45%] lg:max-w-none">
+          {/* Center Column: Navigation links — Fully fluid & visible across all laptop resolutions */}
+          <nav className="flex-1 min-w-0 flex items-center justify-center space-x-0.5 lg:space-x-1 xl:space-x-1.5 py-0.5 overflow-x-auto no-scrollbar">
             {domainSectionLinks.map((link) => {
               const isActive = activeSection === link.targetId;
               return (
@@ -180,9 +181,9 @@ export default function DomainStickyNav({
                   key={link.targetId}
                   href={`#${link.targetId}`}
                   onClick={(e) => handleScrollTo(e, link.targetId)}
-                  className={`whitespace-nowrap px-2.5 lg:px-3.5 py-1.5 rounded-full transition-all text-[11px] lg:text-xs font-medium border ${
+                  className={`whitespace-nowrap shrink-0 px-2 lg:px-2.5 xl:px-3.5 py-1 lg:py-1.5 rounded-full transition-all text-[10.5px] lg:text-[11.5px] xl:text-xs font-medium border ${
                     isActive
-                      ? "bg-gradient-to-b from-white/[0.12] to-white/[0.05] text-white border-white/[0.08] shadow-[0_0_20px_rgba(59,130,246,0.15)] font-semibold"
+                      ? "bg-gradient-to-b from-white/[0.12] to-white/[0.05] text-white border-white/[0.08] shadow-[0_0_18px_rgba(59,130,246,0.15)] font-semibold"
                       : "text-slate-400 hover:text-slate-200 border-transparent hover:bg-white/[0.05]"
                   }`}
                 >
@@ -193,32 +194,33 @@ export default function DomainStickyNav({
           </nav>
 
           {/* Right Column: CTA triggers */}
-          <div className="flex items-center gap-2 lg:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 lg:gap-2 shrink-0">
             <button
               onClick={onPreviewBrochure}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] hover:border-white/15 py-1.5 px-3 lg:px-3.5 rounded-full transition-all active:scale-95 cursor-pointer min-h-[36px]"
+              className="inline-flex items-center gap-1 lg:gap-1.5 text-[11px] lg:text-xs font-semibold text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] hover:border-white/15 py-1.5 px-2.5 lg:px-3.5 rounded-full transition-all active:scale-95 cursor-pointer min-h-[34px] lg:min-h-[36px] shrink-0"
             >
-              <FileText className="w-3.5 h-3.5 text-accent-sky" />
-              <span>Preview PDF</span>
+              <FileText className="w-3.5 h-3.5 text-accent-sky shrink-0" />
+              <span className="hidden sm:inline">Preview PDF</span>
+              <span className="sm:hidden">PDF</span>
             </button>
             <button
               onClick={(e) => handleScrollTo(e as unknown as React.MouseEvent<HTMLAnchorElement>, "enquiry")}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold liquid-glass-btn text-white py-1.5 px-3.5 lg:px-4 rounded-full transition-all cursor-pointer shadow-md shadow-primary-blue/20 active:scale-95 min-h-[36px]"
+              className="inline-flex items-center gap-1 lg:gap-1.5 text-[11px] lg:text-xs font-semibold liquid-glass-btn text-white py-1.5 px-3 lg:px-4 rounded-full transition-all cursor-pointer shadow-md shadow-primary-blue/20 active:scale-95 min-h-[34px] lg:min-h-[36px] shrink-0"
             >
-              <Send className="w-3.5 h-3.5" />
+              <Send className="w-3.5 h-3.5 shrink-0" />
               <span>Enquire</span>
             </button>
           </div>
         </div>
 
-        {/* Mobile Layout — Optimized Stack (larger touch targets) */}
+        {/* Mobile Layout — Optimized Stack with Comfortable Touch Targets */}
         <div className="md:hidden flex flex-col gap-1.5 py-0.5">
           {/* Mobile Top Row: Back link, Title Dropdown & Action CTA */}
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 min-w-0">
               <Link
                 href="/#domains"
-                className="p-2.5 rounded-full bg-white/[0.04] border border-white/[0.06] text-slate-300 hover:text-white shrink-0 min-h-[44px] min-w-[44px] flex items-center justify-center"
+                className="p-2 rounded-full bg-white/[0.04] border border-white/[0.06] text-slate-300 hover:text-white shrink-0 min-h-[40px] min-w-[40px] flex items-center justify-center active:scale-95"
                 aria-label="Back to Domains"
               >
                 <ArrowLeft className="w-4 h-4 text-accent-sky" />
@@ -228,7 +230,7 @@ export default function DomainStickyNav({
               <div className="relative min-w-0" ref={mobileDropdownRef}>
                 <button
                   onClick={() => setIsDropdownOpen((prev) => !prev)}
-                  className="flex items-center gap-1.5 text-xs font-bold text-white hover:text-accent-sky transition-colors truncate max-w-[150px] sm:max-w-[180px] select-none min-h-[44px] px-1"
+                  className="flex items-center gap-1.5 text-xs font-bold text-white hover:text-accent-sky transition-colors truncate max-w-[140px] sm:max-w-[180px] select-none min-h-[40px] px-1 active:scale-95"
                 >
                   <span className="truncate">{domainTitle}</span>
                   <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" style={{ transform: isDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)' }} />
@@ -293,7 +295,7 @@ export default function DomainStickyNav({
             <div className="flex items-center gap-1.5 shrink-0">
               <button
                 onClick={onPreviewBrochure}
-                className="p-2.5 rounded-full bg-white/[0.04] border border-white/[0.06] text-slate-200 hover:text-white shrink-0 min-h-[44px] min-w-[44px] flex items-center justify-center"
+                className="p-2 rounded-full bg-white/[0.04] border border-white/[0.06] text-slate-200 hover:text-white shrink-0 min-h-[40px] min-w-[40px] flex items-center justify-center active:scale-95"
                 title="Preview Brochure"
                 aria-label="Preview Brochure PDF"
               >
@@ -301,7 +303,7 @@ export default function DomainStickyNav({
               </button>
               <button
                 onClick={(e) => handleScrollTo(e as unknown as React.MouseEvent<HTMLAnchorElement>, "enquiry")}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold liquid-glass-btn text-white shadow-sm shrink-0 min-h-[44px]"
+                className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full text-xs font-semibold liquid-glass-btn text-white shadow-sm shrink-0 min-h-[40px] active:scale-95"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Enquire</span>
@@ -309,7 +311,7 @@ export default function DomainStickyNav({
             </div>
           </div>
 
-          {/* Mobile Bottom Row: Scrollable Tabs - larger touch targets */}
+          {/* Mobile Bottom Row: Scrollable Tabs */}
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 -mx-1 px-1">
             {domainSectionLinks.map((link) => {
               const isActive = activeSection === link.targetId;
@@ -318,7 +320,7 @@ export default function DomainStickyNav({
                   key={link.targetId}
                   href={`#${link.targetId}`}
                   onClick={(e) => handleScrollTo(e, link.targetId)}
-                  className={`whitespace-nowrap px-3.5 py-2 rounded-full transition-all text-xs font-medium border flex items-center shrink-0 min-h-[40px] ${
+                  className={`whitespace-nowrap px-3 py-1.5 rounded-full transition-all text-xs font-medium border flex items-center shrink-0 min-h-[38px] ${
                     isActive
                       ? "bg-gradient-to-b from-white/[0.12] to-white/[0.05] text-white border-white/[0.08] shadow-[0_0_15px_rgba(59,130,246,0.12)] font-semibold"
                       : "text-slate-400 border-transparent hover:bg-white/[0.05]"
