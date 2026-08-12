@@ -10,7 +10,7 @@ interface CurriculumAccordionProps {
   domainTitle?: string;
 }
 
-export default function CurriculumAccordion({ modules, domainTitle: _domainTitle }: CurriculumAccordionProps) {
+export default function CurriculumAccordion({ modules }: CurriculumAccordionProps) {
   // All modules collapsed by default
   const [openModules, setOpenModules] = useState<number[]>([]);
 

@@ -9,7 +9,7 @@ interface CourseOverviewProps {
   domainTitle?: string;
 }
 
-export default function CourseOverview({ overview, domainTitle: _domainTitle }: CourseOverviewProps) {
+export default function CourseOverview({ overview }: CourseOverviewProps) {
   const pillarIcons = [
     <Shield key="1" className="w-5 h-5 text-accent-sky" />,
     <Cpu key="2" className="w-5 h-5 text-accent-sky" />,
