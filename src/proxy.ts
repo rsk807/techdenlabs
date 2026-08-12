@@ -60,17 +60,15 @@ export function proxy(request: NextRequest) {
     rateLimitMap.set(ip, { count: 1, resetTime: now + 60000 });
   }
 
-  // 5. CSP nonces and Security Headers
-  const nonce = crypto.randomUUID();
+  // 5. Security Headers and Content Security Policy
+  const isDev = process.env.NODE_ENV === "development";
   const response = NextResponse.next();
-  
-  response.headers.set("x-nonce", nonce);
 
   const cspHeader = `
     default-src 'self';
-    script-src 'self' 'unsafe-eval' 'nonce-${nonce}';
+    script-src 'self' 'unsafe-inline' 'unsafe-eval';
     style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-    img-src 'self' data: https://images.unsplash.com;
+    img-src 'self' data: blob: https://images.unsplash.com;
     font-src 'self' data: https://fonts.gstatic.com;
     connect-src 'self' ws: wss:;
     frame-src 'self' data: blob: https://docs.google.com https://forms.gle https://www.linkedin.com;
