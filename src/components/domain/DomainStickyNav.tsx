@@ -211,27 +211,27 @@ export default function DomainStickyNav({
           </div>
         </div>
 
-        {/* Mobile Layout — Optimized Stack */}
-        <div className="md:hidden flex flex-col gap-2 py-0.5">
+        {/* Mobile Layout — Optimized Stack (larger touch targets) */}
+        <div className="md:hidden flex flex-col gap-1.5 py-0.5">
           {/* Mobile Top Row: Back link, Title Dropdown & Action CTA */}
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 min-w-0">
               <Link
                 href="/#domains"
-                className="p-1.5 rounded-full bg-white/[0.04] border border-white/[0.06] text-slate-300 hover:text-white shrink-0"
+                className="p-2.5 rounded-full bg-white/[0.04] border border-white/[0.06] text-slate-300 hover:text-white shrink-0 min-h-[44px] min-w-[44px] flex items-center justify-center"
                 aria-label="Back to Domains"
               >
-                <ArrowLeft className="w-3.5 h-3.5 text-accent-sky" />
+                <ArrowLeft className="w-4 h-4 text-accent-sky" />
               </Link>
               
               {/* Mobile Program Navigator Dropdown */}
               <div className="relative min-w-0" ref={mobileDropdownRef}>
                 <button
                   onClick={() => setIsDropdownOpen((prev) => !prev)}
-                  className="flex items-center gap-1 text-[11px] font-bold text-white hover:text-accent-sky transition-colors truncate max-w-[140px] select-none"
+                  className="flex items-center gap-1.5 text-xs font-bold text-white hover:text-accent-sky transition-colors truncate max-w-[150px] sm:max-w-[180px] select-none min-h-[44px] px-1"
                 >
                   <span className="truncate">{domainTitle}</span>
-                  <ChevronDown className="w-3 h-3 text-slate-400 shrink-0" style={{ transform: isDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)' }} />
+                  <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" style={{ transform: isDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)' }} />
                 </button>
 
                 {/* Mobile Glassmorphic Dropdown */}
@@ -293,23 +293,23 @@ export default function DomainStickyNav({
             <div className="flex items-center gap-1.5 shrink-0">
               <button
                 onClick={onPreviewBrochure}
-                className="p-1.5 rounded-full bg-white/[0.04] border border-white/[0.06] text-slate-200 hover:text-white shrink-0 min-h-[34px] min-w-[34px] flex items-center justify-center"
+                className="p-2.5 rounded-full bg-white/[0.04] border border-white/[0.06] text-slate-200 hover:text-white shrink-0 min-h-[44px] min-w-[44px] flex items-center justify-center"
                 title="Preview Brochure"
                 aria-label="Preview Brochure PDF"
               >
-                <FileText className="w-3.5 h-3.5 text-accent-sky" />
+                <FileText className="w-4 h-4 text-accent-sky" />
               </button>
               <button
                 onClick={(e) => handleScrollTo(e as unknown as React.MouseEvent<HTMLAnchorElement>, "enquiry")}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[10.5px] font-semibold liquid-glass-btn text-white shadow-sm shrink-0 min-h-[34px]"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold liquid-glass-btn text-white shadow-sm shrink-0 min-h-[44px]"
               >
-                <Send className="w-3 h-3" />
+                <Send className="w-3.5 h-3.5" />
                 <span>Enquire</span>
               </button>
             </div>
           </div>
 
-          {/* Mobile Bottom Row: Scrollable Tabs */}
+          {/* Mobile Bottom Row: Scrollable Tabs - larger touch targets */}
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 -mx-1 px-1">
             {domainSectionLinks.map((link) => {
               const isActive = activeSection === link.targetId;
@@ -318,7 +318,7 @@ export default function DomainStickyNav({
                   key={link.targetId}
                   href={`#${link.targetId}`}
                   onClick={(e) => handleScrollTo(e, link.targetId)}
-                  className={`whitespace-nowrap px-3.5 py-1.5 rounded-full transition-all text-[11px] font-medium border flex items-center shrink-0 min-h-[34px] ${
+                  className={`whitespace-nowrap px-3.5 py-2 rounded-full transition-all text-xs font-medium border flex items-center shrink-0 min-h-[40px] ${
                     isActive
                       ? "bg-gradient-to-b from-white/[0.12] to-white/[0.05] text-white border-white/[0.08] shadow-[0_0_15px_rgba(59,130,246,0.12)] font-semibold"
                       : "text-slate-400 border-transparent hover:bg-white/[0.05]"
