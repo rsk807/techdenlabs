@@ -48,7 +48,7 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="text-sm sm:text-lg lg:text-xl text-slate-300 font-sans max-w-2xl leading-relaxed font-normal"
             >
-              Hands-on training and direct professional mentorship in AWS Cloud Computing, DevOps operations, Cyber Security systems, Digital Forensics, and AI architectures.
+              Hands-on training and direct professional mentorship in AWS Cloud, DevOps, Cyber SOC, Forensics, and AI/ML.
             </motion.p>
 
             {/* Premium Enterprise Trust Strip */}

@@ -22,7 +22,7 @@ const recommendationMap: Record<string, RecommendationData> = {
   },
   "cyber-security": {
     targetSlug: "digital-forensics",
-    rationale: "Digital forensics provides the deep analytical, memory, and disk investigation skills needed to fully trace breaches identified in SOC operations.",
+    rationale: "Forensics provides the deep analytical, memory, and disk investigation skills needed to fully trace breaches identified in SOC operations.",
   },
   "digital-forensics": {
     targetSlug: "cyber-security",

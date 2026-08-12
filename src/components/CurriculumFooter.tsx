@@ -76,7 +76,7 @@ export default function CurriculumFooter({
               <span>TechDenLab</span>
             </Link>
             <p className="text-xs text-slate-400 font-sans leading-relaxed max-w-sm">
-              Hands-on technical training and direct engineering mentorship across Cloud Computing, DevOps, Cyber Security, Digital Forensics, and AI Systems.
+              Hands-on technical training and direct engineering mentorship across AWS Cloud, DevOps, Cyber SOC, Forensics, and AI/ML.
             </p>
           </div>
 

@@ -27,7 +27,7 @@ export const teamMembers: TeamMember[] = [
       "Full Stack Dev",
       "AI Systems Dev",
       "Cloud Security",
-      "Digital Forensics",
+      "Forensics",
       "SecOps Strategy",
     ],
     description:
@@ -49,7 +49,7 @@ export const teamMembers: TeamMember[] = [
         iconName: "Brain",
       },
       {
-        title: "Digital Forensics",
+        title: "Forensics",
         description:
           "Conducting complex incident response, malware analysis, and forensic investigations while preserving critical evidence to secure operations against breaches.",
         iconName: "HardDrive",

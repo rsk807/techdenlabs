@@ -94,11 +94,11 @@ export interface DomainConfig {
 }
 
 export const domainsData: DomainConfig[] = [
-  // 1. AWS Cloud Computing
+  // 1. AWS Cloud
   {
     slug: "aws-cloud",
     aliases: ["aws", "cloud", "cloud-computing"],
-    title: "AWS Cloud Computing",
+    title: "AWS Cloud",
     shortTitle: "AWS Cloud",
     badge: "Industry-Oriented Training Program",
     tagline: "Master AWS Core Services, High-Availability Architectures, Multi-Tier Systems, and Enterprise Cloud Infrastructure.",
@@ -333,7 +333,7 @@ export const domainsData: DomainConfig[] = [
       },
     ],
     brochure: {
-      title: "Cloud Computing Official Curriculum Brochure",
+      title: "AWS Cloud Official Brochure",
       version: "Version 2026 Edition",
       filename: "TechDenLab_Cloud_Brochure.pdf",
       previewPath: "/brochures/aws-cloud/cloud-v1.pdf",
@@ -355,11 +355,11 @@ export const domainsData: DomainConfig[] = [
     relatedDomainSlugs: ["devops", "cyber-security", "computer-networking"],
   },
 
-  // 2. DevOps Engineering
+  // 2. DevOps
   {
     slug: "devops",
     aliases: ["devops-engineering", "devops-training"],
-    title: "DevOps Engineering",
+    title: "DevOps",
     shortTitle: "DevOps",
     badge: "Industry-Oriented Training Program",
     tagline: "Master CI/CD Pipelines, Docker Containerization, Kubernetes Orchestration, Terraform IaC, GitOps, and Cloud Automation.",
@@ -618,8 +618,8 @@ export const domainsData: DomainConfig[] = [
   {
     slug: "cyber-security",
     aliases: ["cybersec", "cybersecurity", "security"],
-    title: "Cyber Security & SOC Operations",
-    shortTitle: "Cyber Security",
+    title: "Cyber SOC",
+    shortTitle: "Cyber SOC",
     badge: "Industry-Oriented Training Program",
     tagline: "Master Threat Hunting, SIEM Security Operations, Incident Response, Network Defense, and Enterprise Vulnerability Assessment.",
     description: "Defend digital spaces against malicious threat actors. Learn proactive threat hunting, security operations center (SOC) workflows, and system hardening.",
@@ -851,7 +851,7 @@ export const domainsData: DomainConfig[] = [
       },
     ],
     brochure: {
-      title: "CyberSecurity & Ethical Hacking Official Brochure",
+      title: "Cyber SOC Official Brochure",
       version: "Version 2026 Edition",
       filename: "TechDenLab_CyberSecurity_Brochure.pdf",
       previewPath: "/brochures/cyber-security/cyber-v1.pdf",
@@ -873,12 +873,12 @@ export const domainsData: DomainConfig[] = [
     relatedDomainSlugs: ["digital-forensics", "computer-networking", "aws-cloud"],
   },
 
-  // 4. Digital Forensics
+  // 4. Forensics
   {
     slug: "digital-forensics",
     aliases: ["forensics", "dfir"],
-    title: "Digital Forensics & Investigation",
-    shortTitle: "Digital Forensics",
+    title: "Forensics",
+    shortTitle: "Forensics",
     badge: "Industry-Oriented Training Program",
     tagline: "Master Evidence Acquisition, Volatile Memory Analysis, Disk Forensics, Registry Artifact Reconstruction, and Chain of Custody.",
     description: "Recover, analyze, and preserve digital evidence. Extract volatile memory, dissect hard disks, and compile forensic timelines for investigations.",
@@ -1108,7 +1108,7 @@ export const domainsData: DomainConfig[] = [
       },
     ],
     brochure: {
-      title: "Digital Forensics & Investigation Official Brochure",
+      title: "Forensics Official Brochure",
       version: "Version 2026 Edition",
       filename: "TechDenLab_DigitalForensics_Brochure.pdf",
       previewPath: "/brochures/digital-forensics/forensics-v1.pdf",
@@ -1116,7 +1116,7 @@ export const domainsData: DomainConfig[] = [
       size: "2.3 MB",
       totalModules: "5 Modules (30 Sessions)",
       highlights: [
-        "Official 5-Module Digital Forensics Syllabus",
+        "Official 5-Module Forensics Syllabus",
         "Volatility 3 RAM Analysis & Artifact Parsing Labs",
         "Court-Admissible Evidence Standards & Chain of Custody",
         "CHFI & DFIR Career Pathways Blueprint",
@@ -1134,8 +1134,8 @@ export const domainsData: DomainConfig[] = [
   {
     slug: "artificial-intelligence",
     aliases: ["ai-ml", "aiml", "machine-learning", "ai"],
-    title: "AI & Machine Learning",
-    shortTitle: "AI & ML",
+    title: "AI/ML",
+    shortTitle: "AI/ML",
     badge: "Industry-Oriented Training Program",
     tagline: "Master Machine Learning Algorithms, Deep Neural Networks, NLP, Computer Vision, LLM Applications, and MLOps Pipelines.",
     description: "Dive into machine learning, automated pipelines, and critical security frameworks for artificial intelligence models.",
@@ -1367,7 +1367,7 @@ export const domainsData: DomainConfig[] = [
       },
     ],
     brochure: {
-      title: "AI & ML Official Curriculum Brochure",
+      title: "AI/ML Official Curriculum Brochure",
       version: "Version 2026 Edition",
       filename: "TechDenLab_AiMl_Brochure.pdf",
       previewPath: "/brochures/ai-ml/aiml-v1.pdf",
@@ -1375,7 +1375,7 @@ export const domainsData: DomainConfig[] = [
       size: "2.1 MB",
       totalModules: "5 Modules (30 Sessions)",
       highlights: [
-        "Official 5-Module AI & Machine Learning Syllabus",
+        "Official 5-Module AI/ML Syllabus",
         "PyTorch, Hugging Face, LangChain & MLOps Labs",
         "Mathematics, Supervised ML & GenAI Architecture",
         "AI Engineering Career Blueprint & Placement Support",
@@ -1393,8 +1393,8 @@ export const domainsData: DomainConfig[] = [
   {
     slug: "computer-networking",
     aliases: ["cn", "networking", "network-engineering"],
-    title: "Computer Networks & Infrastructure",
-    shortTitle: "Networking",
+    title: "Networks",
+    shortTitle: "Networks",
     badge: "Industry-Oriented Training Program",
     tagline: "Master OSI & TCP/IP Protocols, Enterprise Routing & Switching, VLANs, Subnetting, Firewalls, and Packet Analysis.",
     description: "The foundational bedrock of all computing. Trace packets across protocols, configure switches/routers, and lock down secure firewalls.",
@@ -1622,7 +1622,7 @@ export const domainsData: DomainConfig[] = [
       },
     ],
     brochure: {
-      title: "Computer Networks Official Curriculum Brochure",
+      title: "Networks Official Curriculum Brochure",
       version: "Version 2026 Edition",
       filename: "TechDenLab_ComputerNetworking_Brochure.pdf",
       previewPath: "/brochures/computer-networking/networking-v1.pdf",
@@ -1648,8 +1648,8 @@ export const domainsData: DomainConfig[] = [
   {
     slug: "dbms",
     aliases: ["database-management", "databases", "sql"],
-    title: "Database Management Systems (DBMS)",
-    shortTitle: "DBMS & SQL",
+    title: "SQL",
+    shortTitle: "SQL",
     badge: "Industry-Oriented Training Program",
     tagline: "Master Relational Database Architecture, Advanced SQL, Normalization, ACID Transactions, Indexing, and Query Optimization.",
     description: "Learn relational databases, SQL, normalization, transactions, indexing, query optimization and enterprise database design through practical examples and projects.",
@@ -1876,7 +1876,7 @@ export const domainsData: DomainConfig[] = [
       },
     ],
     brochure: {
-      title: "Database Management Systems Official Brochure",
+      title: "SQL Official Brochure",
       version: "Version 2026 Edition",
       filename: "TechDenLab_DBMS_Brochure.pdf",
       previewPath: "/brochures/dbms/dbms-v1.pdf",
@@ -1884,7 +1884,7 @@ export const domainsData: DomainConfig[] = [
       size: "2.1 MB",
       totalModules: "5 Modules (30 Sessions)",
       highlights: [
-        "Official 5-Module DBMS & SQL Training Curriculum",
+        "Official 5-Module SQL Training Curriculum",
         "Relational Schema Design & Normalization (1NF–BCNF)",
         "PL/SQL Programming, Stored Procedures & Triggers",
         "Query Optimization & Indexing Benchmark Case Studies",
@@ -1902,8 +1902,8 @@ export const domainsData: DomainConfig[] = [
   {
     slug: "operating-systems",
     aliases: ["os", "operating-system", "linux-internals", "linux"],
-    title: "Operating Systems & Linux Internals",
-    shortTitle: "Operating Systems",
+    title: "OS",
+    shortTitle: "OS",
     badge: "Industry-Oriented Training Program",
     tagline: "Master Process Scheduling, Virtual Memory, Concurrency, Synchronization, Deadlocks, File Systems, and Linux System Calls.",
     description: "Master process scheduling, memory management, synchronization, deadlocks, file systems, Linux internals and operating system concepts essential for software engineers.",
@@ -2130,7 +2130,7 @@ export const domainsData: DomainConfig[] = [
       },
     ],
     brochure: {
-      title: "Operating Systems Official Curriculum Brochure",
+      title: "OS Official Curriculum Brochure",
       version: "Version 2026 Edition",
       filename: "TechDenLab_OperatingSystems_Brochure.pdf",
       previewPath: "/brochures/operating-systems/os-v1.pdf",
@@ -2138,7 +2138,7 @@ export const domainsData: DomainConfig[] = [
       size: "2.2 MB",
       totalModules: "5 Modules (30 Sessions)",
       highlights: [
-        "Official 5-Module Operating Systems Syllabus",
+        "Official 5-Module OS Syllabus",
         "POSIX C Systems Programming & Multithreading Labs",
         "Virtual Memory Architecture & File System Internals",
         "Systems Engineering Career Roadmap",
@@ -2156,7 +2156,7 @@ export const domainsData: DomainConfig[] = [
   {
     slug: "big-data",
     aliases: ["bigdata", "data-science", "data-engineering"],
-    title: "Big Data Technologies",
+    title: "Big Data",
     shortTitle: "Big Data",
     badge: "Industry-Oriented Training Program",
     tagline: "Master Hadoop, Apache Spark, Kafka Event Streaming, Hive Data Warehousing, and Scalable Enterprise Data Pipelines.",
@@ -2386,7 +2386,7 @@ export const domainsData: DomainConfig[] = [
       },
     ],
     brochure: {
-      title: "Big Data Technologies Official Brochure",
+      title: "Big Data Official Brochure",
       version: "Version 2026 Edition",
       filename: "TechDenLab_BigData_Brochure.pdf",
       previewPath: "/brochures/big-data/bigdata-v1.pdf",

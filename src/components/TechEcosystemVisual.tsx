@@ -26,7 +26,7 @@ const coreNodes = [
   },
   {
     id: "cyber",
-    name: "Cyber Security",
+    name: "Cyber SOC",
     icon: ShieldCheck,
     x: 135,
     y: 90,
@@ -44,7 +44,7 @@ const coreNodes = [
   },
   {
     id: "ai",
-    name: "AI & ML",
+    name: "AI/ML",
     icon: Brain,
     x: -130,
     y: -90,
@@ -56,7 +56,7 @@ const coreNodes = [
 const outerNodes = [
   {
     id: "forensics",
-    name: "Digital Forensics",
+    name: "Forensics",
     icon: HardDrive,
     x: 185,
     y: 0,
@@ -65,7 +65,7 @@ const outerNodes = [
   },
   {
     id: "networking",
-    name: "Networking",
+    name: "Networks",
     icon: Network,
     x: 0,
     y: 175,
@@ -74,7 +74,7 @@ const outerNodes = [
   },
   {
     id: "dbms",
-    name: "DBMS & SQL",
+    name: "SQL",
     icon: Database,
     x: -185,
     y: 0,
@@ -83,7 +83,7 @@ const outerNodes = [
   },
   {
     id: "os",
-    name: "Operating Systems",
+    name: "OS",
     icon: Cpu,
     x: 0,
     y: -175,

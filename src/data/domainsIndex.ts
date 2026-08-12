@@ -16,7 +16,7 @@ export interface DomainSummary {
 export const domainsIndex: DomainSummary[] = [
   {
     "slug": "aws-cloud",
-    "title": "AWS Cloud Computing",
+    "title": "AWS Cloud",
     "badge": "Industry-Oriented Training Program",
     "description": "Design, build, and deploy secure, scalable, and fault-tolerant cloud infrastructures on Amazon Web Services (AWS) using industry standard architectures.",
     "iconName": "Cloud",
@@ -29,7 +29,7 @@ export const domainsIndex: DomainSummary[] = [
   },
   {
     "slug": "devops",
-    "title": "DevOps Engineering",
+    "title": "DevOps",
     "badge": "Industry-Oriented Training Program",
     "description": "Bridge the gap between development and operations. Automate infrastructure, compile enterprise deployment pipelines, and run self-healing containers at production scale.",
     "iconName": "GitBranch",
@@ -42,7 +42,7 @@ export const domainsIndex: DomainSummary[] = [
   },
   {
     "slug": "cyber-security",
-    "title": "Cyber Security & SOC Operations",
+    "title": "Cyber SOC",
     "badge": "Industry-Oriented Training Program",
     "description": "Defend digital spaces against malicious threat actors. Learn proactive threat hunting, security operations center (SOC) workflows, and system hardening.",
     "iconName": "ShieldAlert",
@@ -55,7 +55,7 @@ export const domainsIndex: DomainSummary[] = [
   },
   {
     "slug": "digital-forensics",
-    "title": "Digital Forensics & Investigation",
+    "title": "Forensics",
     "badge": "Industry-Oriented Training Program",
     "description": "Recover, analyze, and preserve digital evidence. Extract volatile memory, dissect hard disks, and compile forensic timelines for investigations.",
     "iconName": "HardDrive",
@@ -68,7 +68,7 @@ export const domainsIndex: DomainSummary[] = [
   },
   {
     "slug": "artificial-intelligence",
-    "title": "AI & Machine Learning",
+    "title": "AI/ML",
     "badge": "Industry-Oriented Training Program",
     "description": "Dive into machine learning, automated pipelines, and critical security frameworks for artificial intelligence models.",
     "iconName": "Brain",
@@ -81,7 +81,7 @@ export const domainsIndex: DomainSummary[] = [
   },
   {
     "slug": "computer-networking",
-    "title": "Computer Networks & Infrastructure",
+    "title": "Networks",
     "badge": "Industry-Oriented Training Program",
     "description": "The foundational bedrock of all computing. Trace packets across protocols, configure switches/routers, and lock down secure firewalls.",
     "iconName": "Network",
@@ -94,7 +94,7 @@ export const domainsIndex: DomainSummary[] = [
   },
   {
     "slug": "dbms",
-    "title": "Database Management Systems (DBMS)",
+    "title": "SQL",
     "badge": "Industry-Oriented Training Program",
     "description": "Learn relational databases, SQL, normalization, transactions, indexing, query optimization and enterprise database design through practical examples and projects.",
     "iconName": "Database",
@@ -107,7 +107,7 @@ export const domainsIndex: DomainSummary[] = [
   },
   {
     "slug": "operating-systems",
-    "title": "Operating Systems & Linux Internals",
+    "title": "OS",
     "badge": "Industry-Oriented Training Program",
     "description": "Master process scheduling, memory management, synchronization, deadlocks, file systems, Linux internals and operating system concepts essential for software engineers.",
     "iconName": "Cpu",
@@ -120,7 +120,7 @@ export const domainsIndex: DomainSummary[] = [
   },
   {
     "slug": "big-data",
-    "title": "Big Data Technologies",
+    "title": "Big Data",
     "badge": "Industry-Oriented Training Program",
     "description": "Understand modern distributed data processing using Hadoop, Spark, Kafka, Hive and scalable data engineering pipelines for enterprise analytics.",
     "iconName": "Layers",

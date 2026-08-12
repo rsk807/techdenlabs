@@ -49,30 +49,30 @@ export const programGroups: ProgramGroup[] = [
   {
     category: 'Cloud & Infrastructure',
     programs: [
-      { label: 'AWS Cloud Computing', slug: 'aws-cloud' },
-      { label: 'DevOps Engineering', slug: 'devops' },
+      { label: 'AWS Cloud', slug: 'aws-cloud' },
+      { label: 'DevOps', slug: 'devops' },
     ],
   },
   {
     category: 'Security',
     programs: [
-      { label: 'Cyber Security & SOC', slug: 'cyber-security' },
-      { label: 'Digital Forensics', slug: 'digital-forensics' },
+      { label: 'Cyber SOC', slug: 'cyber-security' },
+      { label: 'Forensics', slug: 'digital-forensics' },
     ],
   },
   {
     category: 'Data & AI',
     programs: [
-      { label: 'AI & Machine Learning', slug: 'artificial-intelligence' },
-      { label: 'Big Data Technologies', slug: 'big-data' },
-      { label: 'DBMS & SQL', slug: 'dbms' },
+      { label: 'AI/ML', slug: 'artificial-intelligence' },
+      { label: 'Big Data', slug: 'big-data' },
+      { label: 'SQL', slug: 'dbms' },
     ],
   },
   {
     category: 'Systems',
     programs: [
-      { label: 'Computer Networks', slug: 'computer-networking' },
-      { label: 'Operating Systems', slug: 'operating-systems' },
+      { label: 'Networks', slug: 'computer-networking' },
+      { label: 'OS', slug: 'operating-systems' },
     ],
   },
 ];

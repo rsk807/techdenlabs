@@ -52,7 +52,7 @@ const teamMembers: TeamMember[] = [
       "Full Stack Dev",
       "AI Systems Dev",
       "Cloud Security",
-      "Digital Forensics",
+      "Forensics",
       "SecOps Strategy",
     ],
     description:
@@ -74,7 +74,7 @@ const teamMembers: TeamMember[] = [
         icon: <Brain className="w-5 h-5 text-primary-blue" />,
       },
       {
-        title: "Digital Forensics",
+        title: "Forensics",
         description:
           "Conducting complex incident response, malware analysis, and forensic investigations while preserving critical evidence to secure operations against breaches.",
         icon: <HardDrive className="w-5 h-5 text-accent-sky" />,
