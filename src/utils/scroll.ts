@@ -1,13 +1,8 @@
 /**
- * Shared scroll utilities — replaces copy-pasted scroll logic in Header, Footer, MarketingFooter,
- * DomainStickyNav, Hero, and DomainHero.
+ * Shared scroll utilities — handles smooth programmatic navigation and leak-proof scroll locking.
  *
- * All programmatic scrolling routes through the global Lenis instance (see
- * SmoothScrollProvider) so every nav bar and CTA shares the same fluid,
- * eased "flutter-like" momentum scroll. If Lenis hasn't mounted yet (or the
- * user prefers reduced motion, in which case SmoothScrollProvider never
- * creates it), we fall back to the browser's native smooth scroll so nothing
- * ever breaks.
+ * Programmatic scrolling routes through Lenis when available for unified momentum,
+ * and gracefully falls back to native browser smooth scrolling.
  */
 
 const FLOATING_HEADER_OFFSET = -90; // Offset for floating header
@@ -15,22 +10,33 @@ const FLOATING_HEADER_OFFSET = -90; // Offset for floating header
 function smoothScrollTo(y: number): void {
   const lenis = typeof window !== "undefined" ? window.__lenisInstance : undefined;
   if (lenis) {
-    lenis.scrollTo(y, { duration: 1.1, easing: (t: number) => 1 - Math.pow(1 - t, 3) });
-  } else {
+    try {
+      lenis.scrollTo(y, {
+        duration: 1.0,
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      });
+      return;
+    } catch {
+      // Fall back to native if lenis fails
+    }
+  }
+  if (typeof window !== "undefined") {
     window.scrollTo({ top: y, behavior: "smooth" });
   }
 }
 
 /**
  * Smoothly scrolls to a section by its CSS selector id (e.g. '#home' or '/#about').
- * Takes floating navbar height (-90px) into account for perfect alignment.
+ * Takes floating navbar height into account for alignment.
  */
 export function scrollToSection(id: string, offset: number = FLOATING_HEADER_OFFSET): void {
-  const selector = id.startsWith('/#') ? id.slice(1) : id;
-  const element = document.querySelector(selector);
+  if (typeof window === "undefined") return;
+
+  const cleanId = id.startsWith('/#') ? id.slice(1) : id;
+  const element = document.querySelector(cleanId);
   if (element) {
-    const y = element.getBoundingClientRect().top + window.pageYOffset + offset;
-    smoothScrollTo(y);
+    const y = element.getBoundingClientRect().top + window.scrollY + offset;
+    smoothScrollTo(Math.max(0, y));
   } else {
     window.location.href = id.startsWith('/') ? id : `/${id}`;
   }
@@ -46,13 +52,15 @@ export function handleNavClick(
   onBeforeScroll?: () => void,
   offset: number = FLOATING_HEADER_OFFSET
 ): void {
-  const selector = href.startsWith('/#') ? href.slice(1) : href;
-  const element = document.querySelector(selector);
+  if (typeof window === "undefined") return;
+
+  const cleanId = href.startsWith('/#') ? href.slice(1) : href;
+  const element = document.querySelector(cleanId);
   if (element) {
     e.preventDefault();
     onBeforeScroll?.();
-    const y = element.getBoundingClientRect().top + window.pageYOffset + offset;
-    smoothScrollTo(y);
+    const y = element.getBoundingClientRect().top + window.scrollY + offset;
+    smoothScrollTo(Math.max(0, y));
   } else {
     onBeforeScroll?.();
     window.location.href = href.startsWith('/') ? href : `/${href}`;
@@ -67,19 +75,62 @@ export function scrollToTop(): void {
 }
 
 /**
- * Locks/unlocks background scrolling for modals, drawers, and the mobile
- * nav menu. Pauses the Lenis instance too — Lenis drives scroll via its own
- * rAF loop, so `overflow: hidden` on <body> alone isn't enough to stop the
- * page scrolling underneath an open overlay.
+ * Reference counter for modal/drawer scroll locks.
+ * Prevents multiple nested or overlapping modals from prematurely unlocking
+ * or permanently trapping page scroll.
+ */
+let activeLockCount = 0;
+
+/**
+ * Locks/unlocks background scrolling for modals, drawers, and menus.
+ * Reference-counted to prevent scroll lock leaks.
  */
 export function lockBodyScroll(locked: boolean): void {
-  document.body.style.overflow = locked ? "hidden" : "";
-  const lenis = typeof window !== "undefined" ? window.__lenisInstance : undefined;
-  if (lenis) {
-    if (locked) {
-      lenis.stop();
-    } else {
-      lenis.start();
+  if (typeof window === "undefined" || !document.body) return;
+
+  if (locked) {
+    activeLockCount++;
+    if (activeLockCount === 1) {
+      document.body.style.overflow = "hidden";
+      const lenis = window.__lenisInstance;
+      if (lenis) {
+        try {
+          lenis.stop();
+        } catch {
+          // Ignore
+        }
+      }
+    }
+  } else {
+    activeLockCount = Math.max(0, activeLockCount - 1);
+    if (activeLockCount === 0) {
+      document.body.style.overflow = "";
+      const lenis = window.__lenisInstance;
+      if (lenis) {
+        try {
+          lenis.start();
+        } catch {
+          // Ignore
+        }
+      }
     }
   }
 }
+
+/**
+ * Failsafe unlock to reset any leaked scroll locks (e.g. on route change).
+ */
+export function forceUnlockBodyScroll(): void {
+  if (typeof window === "undefined" || !document.body) return;
+  activeLockCount = 0;
+  document.body.style.overflow = "";
+  const lenis = window.__lenisInstance;
+  if (lenis) {
+    try {
+      lenis.start();
+    } catch {
+      // Ignore
+    }
+  }
+}
+

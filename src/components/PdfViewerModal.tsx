@@ -32,7 +32,9 @@ export default function PdfViewerModal({
       trackEvent("preview_brochure", domainSlug, title);
     }
     return () => {
-      lockBodyScroll(false);
+      if (isOpen) {
+        lockBodyScroll(false);
+      }
       setZoom(100);
       setIsFullscreen(false);
     };

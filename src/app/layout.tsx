@@ -72,7 +72,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${poppins.variable} h-full`}
+      className={`${inter.variable} ${poppins.variable} min-h-full`}
     >
       <body className="min-h-full flex flex-col antialiased" suppressHydrationWarning>
         <SmoothScrollProvider>{children}</SmoothScrollProvider>

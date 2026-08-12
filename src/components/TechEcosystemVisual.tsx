@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import {
   Cloud,
@@ -92,17 +92,39 @@ const outerNodes = [
   },
 ];
 
-
 export default function TechEcosystemVisual() {
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
+  const [isInView, setIsInView] = useState(true);
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  const allNodes = useMemo(() => [
-    ...coreNodes.map((n) => ({ ...n, isCore: true })),
-    ...outerNodes.map((n) => ({ ...n, isCore: false })),
-  ], []);
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInView(entry.isIntersecting);
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const allNodes = useMemo(
+    () => [
+      ...coreNodes.map((n) => ({ ...n, isCore: true })),
+      ...outerNodes.map((n) => ({ ...n, isCore: false })),
+    ],
+    []
+  );
 
   return (
-    <div className="relative w-full max-w-[480px] lg:max-w-[540px] aspect-square flex items-center justify-center select-none">
+    <div
+      ref={containerRef}
+      className="relative w-full max-w-[480px] lg:max-w-[540px] aspect-square flex items-center justify-center select-none gpu-accelerated"
+    >
       {/* SVG Background — Orbits & Connection Lines */}
       <svg
         viewBox="0 0 500 500"
@@ -192,24 +214,28 @@ export default function TechEcosystemVisual() {
                 className="transition-all duration-300 ease-out"
               />
 
-              {/* Flowing data particles (staggered speed, speeds up on hover) */}
-              <circle r={isHovered ? 3 : 2} fill={isHovered ? "#60A5FA" : "#38BDF8"} filter="url(#glow)">
-                <animateMotion
-                  dur={isHovered ? "3.2s" : isCore ? "7.5s" : "9.5s"}
-                  repeatCount="indefinite"
-                  path={`M 250 250 L ${targetX} ${targetY}`}
-                />
-              </circle>
+              {/* Flowing data particles (only active when in view) */}
+              {isInView && (
+                <>
+                  <circle r={isHovered ? 3 : 2} fill={isHovered ? "#60A5FA" : "#38BDF8"} filter="url(#glow)">
+                    <animateMotion
+                      dur={isHovered ? "3.2s" : isCore ? "7.5s" : "9.5s"}
+                      repeatCount="indefinite"
+                      path={`M 250 250 L ${targetX} ${targetY}`}
+                    />
+                  </circle>
 
-              {/* Second staggered packet */}
-              <circle r={isHovered ? 2.5 : 1.5} fill={isHovered ? "#93C5FD" : "#38BDF8"} opacity="0.7">
-                <animateMotion
-                  dur={isHovered ? "3.2s" : isCore ? "7.5s" : "9.5s"}
-                  begin={isHovered ? "1.6s" : isCore ? "3.75s" : "4.75s"}
-                  repeatCount="indefinite"
-                  path={`M 250 250 L ${targetX} ${targetY}`}
-                />
-              </circle>
+                  {/* Second staggered packet */}
+                  <circle r={isHovered ? 2.5 : 1.5} fill={isHovered ? "#93C5FD" : "#38BDF8"} opacity="0.7">
+                    <animateMotion
+                      dur={isHovered ? "3.2s" : isCore ? "7.5s" : "9.5s"}
+                      begin={isHovered ? "1.6s" : isCore ? "3.75s" : "4.75s"}
+                      repeatCount="indefinite"
+                      path={`M 250 250 L ${targetX} ${targetY}`}
+                    />
+                  </circle>
+                </>
+              )}
             </g>
           );
         })}
@@ -219,14 +245,14 @@ export default function TechEcosystemVisual() {
       <div className="relative z-20 flex flex-col items-center justify-center pointer-events-auto">
         {/* Breathing Inner Halo */}
         <motion.div
-          animate={{ scale: [1, 1.08, 1], opacity: [0.45, 0.75, 0.45] }}
+          animate={isInView ? { scale: [1, 1.08, 1], opacity: [0.45, 0.75, 0.45] } : { scale: 1, opacity: 0.45 }}
           transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
           className="absolute w-24 h-24 rounded-full bg-primary-blue/20 blur-xl pointer-events-none"
         />
 
         {/* Breathing Outer Low-Opacity Halo */}
         <motion.div
-          animate={{ scale: [0.96, 1.12, 0.96], opacity: [0.12, 0.32, 0.12] }}
+          animate={isInView ? { scale: [0.96, 1.12, 0.96], opacity: [0.12, 0.32, 0.12] } : { scale: 1, opacity: 0.12 }}
           transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
           className="absolute w-36 h-36 rounded-full bg-sky-500/8 blur-2xl pointer-events-none"
         />
@@ -254,16 +280,21 @@ export default function TechEcosystemVisual() {
           <motion.div
             key={node.id}
             initial={{ x: node.x, y: node.y, opacity: 0 }}
-            animate={{
-              x: [node.x, node.x + 3, node.x],
-              y: [node.y, node.y - 5, node.y],
-              opacity: 1,
-            }}
+            animate={
+              isInView
+                ? {
+                    x: [node.x, node.x + 3, node.x],
+                    y: [node.y, node.y - 5, node.y],
+                    opacity: 1,
+                  }
+                : { x: node.x, y: node.y, opacity: 1 }
+            }
             transition={{
               y: { duration: 4.5 + node.delay, repeat: Infinity, ease: "easeInOut" },
               x: { duration: 5 + node.delay, repeat: Infinity, ease: "easeInOut" },
               opacity: { duration: 0.5 },
             }}
+            style={{ willChange: "transform" }}
             className="absolute z-30 pointer-events-auto"
             onMouseEnter={() => setHoveredNode(node.id)}
             onMouseLeave={() => setHoveredNode(null)}
@@ -301,16 +332,21 @@ export default function TechEcosystemVisual() {
           <motion.div
             key={node.id}
             initial={{ x: node.x, y: node.y, opacity: 0 }}
-            animate={{
-              x: [node.x, node.x - 2, node.x],
-              y: [node.y, node.y + 4, node.y],
-              opacity: 1,
-            }}
+            animate={
+              isInView
+                ? {
+                    x: [node.x, node.x - 2, node.x],
+                    y: [node.y, node.y + 4, node.y],
+                    opacity: 1,
+                  }
+                : { x: node.x, y: node.y, opacity: 1 }
+            }
             transition={{
               y: { duration: 5.5 + node.delay, repeat: Infinity, ease: "easeInOut" },
               x: { duration: 6 + node.delay, repeat: Infinity, ease: "easeInOut" },
               opacity: { duration: 0.5 },
             }}
+            style={{ willChange: "transform" }}
             className="absolute z-20 hidden sm:block pointer-events-auto"
             onMouseEnter={() => setHoveredNode(node.id)}
             onMouseLeave={() => setHoveredNode(null)}
@@ -339,3 +375,4 @@ export default function TechEcosystemVisual() {
     </div>
   );
 }
+

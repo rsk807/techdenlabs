@@ -10,14 +10,12 @@ declare global {
 }
 
 /**
- * Drives a buttery, inertia-based smooth scroll across the entire site
- * (desktop wheel, trackpad, and touch) so every page and every nav bar
- * shares the same fluid "eased momentum" feel instead of the browser's
- * default instant/step scroll.
- *
- * The Lenis instance is exposed on `window.__lenisInstance` so utils/scroll.ts and
- * any nav component can drive programmatic scrolling (anchor links,
- * "back to top", sticky sub-nav tabs, etc.) through the same smooth engine.
+ * High-performance, resilient smooth scroll provider.
+ * Uses Lenis for momentum wheel scrolling on desktop while preserving
+ * native 120Hz/60Hz compositor-driven touch scrolling on mobile and tablet devices.
+ * 
+ * Safely falls back to native browser scrolling if reduced motion is requested,
+ * if on mobile touch, or if Lenis fails to initialize.
  */
 export default function SmoothScrollProvider({
   children,
@@ -27,8 +25,7 @@ export default function SmoothScrollProvider({
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    // Respect users who've asked for reduced motion — skip the custom
-    // easing entirely and let the browser handle native (instant) scroll.
+    // Respect users who've asked for reduced motion
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -37,32 +34,80 @@ export default function SmoothScrollProvider({
       return;
     }
 
-    const lenis = new Lenis({
-      duration: 1.1, // higher = smoother/floatier momentum, mirrors Flutter's eased scroll physics
-      easing: (t: number) => 1 - Math.pow(1 - t, 3), // easeOutCubic — gentle deceleration
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.35, // slightly livelier on touch devices, still natural
-      autoRaf: false, // we drive the rAF loop ourselves below
-    });
+    let lenis: Lenis | null = null;
+    let rafId: number | null = null;
+    let isRunning = false;
 
-    lenisRef.current = lenis;
-    window.__lenisInstance = lenis;
+    try {
+      lenis = new Lenis({
+        duration: 1.0,
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Snappy, natural deceleration curve
+        smoothWheel: true,
+        syncTouch: false, // DO NOT hijack touch events — allows 100% native mobile touch scrolling
+        wheelMultiplier: 1.0,
+        touchMultiplier: 1.0,
+        autoRaf: false,
+      });
 
-    let rafId: number;
-    function raf(time: number) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-    rafId = requestAnimationFrame(raf);
+      lenisRef.current = lenis;
+      window.__lenisInstance = lenis;
 
-    return () => {
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
+      const animate = (time: number) => {
+        if (lenis && isRunning) {
+          lenis.raf(time);
+          rafId = requestAnimationFrame(animate);
+        }
+      };
+
+      const startRaf = () => {
+        if (!isRunning) {
+          isRunning = true;
+          rafId = requestAnimationFrame(animate);
+        }
+      };
+
+      const stopRaf = () => {
+        isRunning = false;
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      };
+
+      // Start the render loop
+      startRaf();
+
+      // Pause RAF when tab is hidden to save GPU/CPU and prevent drift
+      const handleVisibilityChange = () => {
+        if (document.hidden) {
+          stopRaf();
+        } else {
+          startRaf();
+        }
+      };
+
+      document.addEventListener("visibilitychange", handleVisibilityChange);
+
+      return () => {
+        document.removeEventListener("visibilitychange", handleVisibilityChange);
+        stopRaf();
+        if (lenis) {
+          try {
+            lenis.destroy();
+          } catch {
+            // Ignore destruction errors
+          }
+        }
+        lenisRef.current = null;
+        window.__lenisInstance = undefined;
+      };
+    } catch {
+      // Graceful fallback to native browser scrolling
       lenisRef.current = null;
       window.__lenisInstance = undefined;
-    };
+    }
   }, []);
 
   return <>{children}</>;
 }
+

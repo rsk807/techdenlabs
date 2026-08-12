@@ -10,22 +10,43 @@ const AnoAI = () => {
     const container = containerRef.current;
     if (!container) return;
 
+    // Check reduced motion preference
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const isMobile = window.innerWidth < 768;
+    let renderer: THREE.WebGLRenderer | null = null;
+    let frameId: number | null = null;
+    let isRendering = false;
+    let isVisible = true;
+    let isTabActive = !document.hidden;
+
     const scene = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    const isMobile = window.innerWidth < 768;
-    const renderer = new THREE.WebGLRenderer({ antialias: !isMobile, alpha: true, powerPreference: 'low-power' });
 
-    // Set standard size matching viewport or container
-    const width = container.clientWidth || window.innerWidth;
-    const height = container.clientHeight || window.innerHeight;
-    renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-    container.appendChild(renderer.domElement);
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: false,
+        alpha: true,
+        powerPreference: "low-power",
+      });
+
+      const width = container.clientWidth || window.innerWidth;
+      const height = container.clientHeight || window.innerHeight;
+      renderer.setSize(width, height);
+      // Cap pixel ratio to save GPU load (1.0 on mobile, max 1.25 on desktop)
+      renderer.setPixelRatio(isMobile ? 1.0 : Math.min(window.devicePixelRatio || 1, 1.25));
+      container.appendChild(renderer.domElement);
+    } catch {
+      // If WebGL fails, gracefully exit
+      return;
+    }
 
     const material = new THREE.ShaderMaterial({
       uniforms: {
         iTime: { value: 0 },
-        iResolution: { value: new THREE.Vector2(width, height) },
+        iResolution: { value: new THREE.Vector2(container.clientWidth || window.innerWidth, container.clientHeight || window.innerHeight) },
       },
       vertexShader: `
         void main() {
@@ -56,7 +77,7 @@ const AnoAI = () => {
         float fbm(vec2 x) {
           float v = 0.0;
           float a = 0.3;
-          vec2 shift = vec2(100);
+          vec2 shift = vec2(100.0);
           mat2 rot = mat2(cos(0.5), sin(0.5), -sin(0.5), cos(0.5));
           for (int i = 0; i < NUM_OCTAVES; ++i) {
             v += a * noise(x);
@@ -98,41 +119,96 @@ const AnoAI = () => {
     const mesh = new THREE.Mesh(geometry, material);
     scene.add(mesh);
 
-    let frameId: number;
-    const animate = () => {
-      material.uniforms.iTime.value += 0.004; // Slower speed for more professional, calm corporate background
+    const render = () => {
+      if (!renderer) return;
+      material.uniforms.iTime.value += 0.004;
       renderer.render(scene, camera);
+    };
+
+    const animate = () => {
+      if (!isRendering || !isVisible || !isTabActive || prefersReducedMotion) return;
+      render();
       frameId = requestAnimationFrame(animate);
     };
-    animate();
 
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        cancelAnimationFrame(frameId);
-      } else {
-        animate();
+    const startLoop = () => {
+      if (!isRendering && isVisible && isTabActive && !prefersReducedMotion) {
+        isRendering = true;
+        frameId = requestAnimationFrame(animate);
       }
     };
-    document.addEventListener('visibilitychange', handleVisibilityChange);
 
-    const handleResize = () => {
-      const w = container.clientWidth || window.innerWidth;
-      const h = container.clientHeight || window.innerHeight;
-      renderer.setSize(w, h);
-      material.uniforms.iResolution.value.set(w, h);
+    const stopLoop = () => {
+      isRendering = false;
+      if (frameId !== null) {
+        cancelAnimationFrame(frameId);
+        frameId = null;
+      }
     };
-    window.addEventListener("resize", handleResize);
+
+    // Render initial static frame immediately
+    render();
+
+    if (!prefersReducedMotion) {
+      startLoop();
+    }
+
+    // Pause when Hero container scrolls out of view
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const [entry] = entries;
+        isVisible = entry.isIntersecting;
+        if (isVisible) {
+          startLoop();
+        } else {
+          stopLoop();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(container);
+
+    // Pause when tab is not visible
+    const handleVisibilityChange = () => {
+      isTabActive = !document.hidden;
+      if (isTabActive && isVisible) {
+        startLoop();
+      } else {
+        stopLoop();
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    // Debounced resize handler
+    let resizeTimer: NodeJS.Timeout;
+    const handleResize = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (!container || !renderer) return;
+        const w = container.clientWidth || window.innerWidth;
+        const h = container.clientHeight || window.innerHeight;
+        renderer.setSize(w, h);
+        material.uniforms.iResolution.value.set(w, h);
+        render();
+      }, 150);
+    };
+    window.addEventListener("resize", handleResize, { passive: true });
 
     return () => {
-      cancelAnimationFrame(frameId);
+      stopLoop();
+      observer.disconnect();
       window.removeEventListener("resize", handleResize);
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-      if (container.contains(renderer.domElement)) {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      clearTimeout(resizeTimer);
+
+      if (renderer && container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
       }
       geometry.dispose();
       material.dispose();
-      renderer.dispose();
+      if (renderer) {
+        renderer.dispose();
+      }
     };
   }, []);
 
@@ -145,3 +221,4 @@ const AnoAI = () => {
 };
 
 export default AnoAI;
+

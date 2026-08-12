@@ -54,19 +54,32 @@
  * on top of it would fight the JS-driven animation and cause jank.
  */
 
-html,
+html {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  overflow-x: hidden;
   width: 100%;
   max-width: 100%;
   position: relative;
-  overscroll-behavior-y: none;
+  overflow-x: hidden;
 }
 
 /* Lenis smooth-scroll wrapper elements */
+html.lenis {
+  scroll-behavior: auto !important;
+}
+
 html.lenis,
 html.lenis body {
   height: auto;
@@ -84,13 +97,21 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Touch devices: comfortable minimum tap targets everywhere for a more
-   device-friendly experience (also enforced per-component with min-h-[44px]) */
+/* Touch devices: comfortable minimum tap targets everywhere */
 @media (hover: none) and (pointer: coarse) {
   button,
   a {
     touch-action: manipulation;
   }
+}
+
+/* Touch action helpers */
+.touch-pan-y {
+  touch-action: pan-y;
+}
+
+.touch-pan-x {
+  touch-action: pan-x;
 }
 
 /* Premium VisionOS / macOS Glass Navigation */
@@ -185,9 +206,58 @@ html.lenis body {
   scrollbar-width: none;
 }
 
+/* Custom dropdown scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
 /* GPU Hardware Acceleration & Smooth Render Optimization Utilities */
 .gpu-accelerated {
   will-change: transform, opacity;
   transform: translateZ(0);
   backface-visibility: hidden;
 }
+
+/* Highly efficient GPU keyframe animation for background ambient particles */
+@keyframes bg-particle-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate3d(var(--drift-x, 15px), -50px, 0);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.2;
+  }
+}
+
+.animate-bg-particle {
+  animation: bg-particle-drift var(--particle-duration, 20s) ease-in-out infinite;
+  animation-delay: var(--particle-delay, 0s);
+  will-change: transform, opacity;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

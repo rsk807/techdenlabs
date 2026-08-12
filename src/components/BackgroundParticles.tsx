@@ -1,8 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useState } from "react";
-
 interface Particle {
   id: number;
   x: number;
@@ -24,8 +21,6 @@ const STATIC_PARTICLES: Particle[] = Array.from({ length: 12 }).map((_, i) => ({
 }));
 
 export default function BackgroundParticles() {
-  const [particles] = useState<Particle[]>(STATIC_PARTICLES);
-
   return (
     <div className="fixed inset-0 overflow-hidden pointer-events-none -z-20">
       {/* Radial Glass Glow Spots */}
@@ -42,31 +37,26 @@ export default function BackgroundParticles() {
         style={{ animationDuration: "15s" }}
       />
 
-      {/* Floating Micro-Particles */}
-      {particles.map((p) => (
-        <motion.div
+      {/* Floating Micro-Particles (Driven by compositor-thread CSS keyframe animation) */}
+      {STATIC_PARTICLES.map((p) => (
+        <div
           key={p.id}
-          className="absolute rounded-full bg-white/20 backdrop-blur-sm"
+          className="absolute rounded-full bg-white/20 backdrop-blur-sm animate-bg-particle"
           style={{
             left: `${p.x}%`,
             top: `${p.y}%`,
             width: p.size,
             height: p.size,
             boxShadow: "0 0 8px rgba(255, 255, 255, 0.3)",
-          }}
-          animate={{
-            y: [0, -80, 0],
-            x: [0, p.drift, 0],
-            opacity: [0.2, 0.8, 0.2],
-          }}
-          transition={{
-            duration: p.duration,
-            repeat: Infinity,
-            delay: p.delay,
-            ease: "easeInOut",
+            // CSS custom properties for hardware-accelerated drift
+            // @ts-expect-error CSS custom properties
+            "--particle-duration": `${p.duration}s`,
+            "--particle-delay": `${p.delay}s`,
+            "--drift-x": `${p.drift}px`,
           }}
         />
       ))}
     </div>
   );
 }
+

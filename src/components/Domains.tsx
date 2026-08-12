@@ -28,8 +28,19 @@ export default function Domains() {
 
   useEffect(() => {
     lockBodyScroll(!!selectedDomain);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && selectedDomain) {
+        setSelectedDomain(null);
+      }
+    };
+    if (selectedDomain) {
+      window.addEventListener("keydown", handleKeyDown);
+    }
     return () => {
-      lockBodyScroll(false);
+      if (selectedDomain) {
+        lockBodyScroll(false);
+      }
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [selectedDomain]);
 

@@ -27,7 +27,7 @@ export default function DomainStickyNav({
 
   const activeDomain = getDomainBySlug(currentSlug);
 
-  // Close dropdown when clicking outside
+  // Close dropdown on Escape key or outside click
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       const isInsideDesktop = desktopDropdownRef.current?.contains(event.target as Node);
@@ -36,33 +36,30 @@ export default function DomainStickyNav({
         setIsDropdownOpen(false);
       }
     };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsDropdownOpen(false);
+      }
+    };
+
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
-  // Track scrolling to adjust navigation blur, contrast, and active tab highlights with rAF throttling
+  // Track scrolling state with passive listener and RAF throttling
   useEffect(() => {
     let ticking = false;
 
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          setIsScrolled(window.scrollY > 40);
-
-          // ScrollSpy logic: highlight link based on viewport scroll position
-          const scrollPosition = window.scrollY + 200; // Offset for header + safety margin
-          let active = "overview";
-
-          for (const link of domainSectionLinks) {
-            const el = document.getElementById(link.targetId);
-            if (el) {
-              const top = el.offsetTop;
-              if (scrollPosition >= top - 10) {
-                active = link.targetId;
-              }
-            }
-          }
-          setActiveSection(active);
+          const shouldBeScrolled = window.scrollY > 40;
+          setIsScrolled((prev) => (prev !== shouldBeScrolled ? shouldBeScrolled : prev));
           ticking = false;
         });
         ticking = true;
@@ -73,6 +70,47 @@ export default function DomainStickyNav({
     handleScroll();
 
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // High-performance IntersectionObserver ScrollSpy (Zero forced synchronous reflows)
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+
+    const sectionIds = domainSectionLinks.map((l) => l.targetId);
+    const visibleSections = new Map<string, number>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            visibleSections.set(entry.target.id, entry.intersectionRatio);
+          } else {
+            visibleSections.delete(entry.target.id);
+          }
+        });
+
+        // Find the section that appears highest or has largest visibility
+        if (visibleSections.size > 0) {
+          for (const id of sectionIds) {
+            if (visibleSections.has(id)) {
+              setActiveSection(id);
+              break;
+            }
+          }
+        }
+      },
+      {
+        rootMargin: "-90px 0px -40% 0px",
+        threshold: [0, 0.2, 0.5],
+      }
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
   }, []);
 
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
@@ -119,7 +157,7 @@ export default function DomainStickyNav({
 
               {/* Logically Grouped Glassmorphic Dropdown */}
               {isDropdownOpen && (
-                <div className="absolute top-full left-0 mt-3 rounded-2xl bg-[#090d16]/95 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-4.5 w-68 z-50 flex flex-col gap-4.5 animate-fade-in pointer-events-auto max-h-[85vh] overflow-y-auto custom-scrollbar">
+                <div data-lenis-prevent className="absolute top-full left-0 mt-3 rounded-2xl bg-[#090d16]/95 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-4.5 w-68 z-50 flex flex-col gap-4.5 animate-fade-in pointer-events-auto max-h-[85vh] overflow-y-auto custom-scrollbar">
                   {/* Current Program Section */}
                   <div className="space-y-2 pb-3 border-b border-white/10">
                     <span className="text-[9px] font-bold text-slate-500 uppercase tracking-[0.15em] block select-none">
@@ -173,7 +211,7 @@ export default function DomainStickyNav({
           </div>
 
           {/* Center Column: Navigation links — Fully fluid & visible across all laptop resolutions */}
-          <nav className="flex-1 min-w-0 flex items-center justify-center space-x-0.5 lg:space-x-1 xl:space-x-1.5 py-0.5 overflow-x-auto no-scrollbar">
+          <nav data-lenis-prevent className="flex-1 min-w-0 flex items-center justify-center space-x-0.5 lg:space-x-1 xl:space-x-1.5 py-0.5 overflow-x-auto no-scrollbar">
             {domainSectionLinks.map((link) => {
               const isActive = activeSection === link.targetId;
               return (
@@ -238,7 +276,7 @@ export default function DomainStickyNav({
 
                 {/* Mobile Glassmorphic Dropdown */}
                 {isDropdownOpen && (
-                  <div className="absolute top-full left-0 mt-3 rounded-2xl bg-[#090d16]/98 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.75)] p-4 w-64 z-50 flex flex-col gap-4 animate-fade-in pointer-events-auto max-h-[75vh] overflow-y-auto custom-scrollbar">
+                  <div data-lenis-prevent className="absolute top-full left-0 mt-3 rounded-2xl bg-[#090d16]/98 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.75)] p-4 w-64 z-50 flex flex-col gap-4 animate-fade-in pointer-events-auto max-h-[75vh] overflow-y-auto custom-scrollbar">
                     {/* Current Program */}
                     <div className="space-y-1.5 pb-2.5 border-b border-white/10">
                       <span className="text-[8px] font-bold text-slate-500 uppercase tracking-[0.15em] block select-none">
@@ -312,7 +350,7 @@ export default function DomainStickyNav({
           </div>
 
           {/* Mobile Bottom Row: Scrollable Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 -mx-1 px-1">
+          <div data-lenis-prevent className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 -mx-1 px-1">
             {domainSectionLinks.map((link) => {
               const isActive = activeSection === link.targetId;
               return (

@@ -76,7 +76,7 @@ export function proxy(request: NextRequest) {
     base-uri 'self';
     form-action 'self' https://forms.gle https://docs.google.com;
     frame-ancestors 'self';
-    upgrade-insecure-requests;
+    ${!isDev ? "upgrade-insecure-requests;" : ""}
   `.replace(/\s{2,}/g, " ").trim();
 
   response.headers.set("Content-Security-Policy", cspHeader);

@@ -316,7 +316,7 @@ export default function AboutMentor() {
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
-          className="relative max-w-5xl mx-auto px-2 sm:px-12"
+          className="relative max-w-5xl mx-auto px-2 sm:px-12 touch-pan-y"
         >
           {/* Navigation Arrows (Desktop) */}
           <button
