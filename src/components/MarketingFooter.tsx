@@ -48,10 +48,6 @@ export default function MarketingFooter() {
               Empowering the next generation of Cloud Engineers, DevOps Professionals, Cyber Security Analysts, and Emerging Technology Specialists.
             </p>
 
-            <p className="text-[11px] text-slate-500 leading-relaxed max-w-xs">
-              A Specialized Learning Initiative by <span className="text-slate-300 font-medium">TechnophilesDen</span>.
-            </p>
-
             {/* Social Icons */}
             <div className="flex items-center gap-3 pt-1">
               {isValidSecureUrl(siteConfig.COMPANY_LINKEDIN_URL) && (
@@ -225,9 +221,7 @@ export default function MarketingFooter() {
 
           {/* Copyright */}
           <div className="flex flex-col sm:flex-row items-center justify-center text-center gap-1.5 text-[11px] text-slate-650 pt-2">
-            <span>© {new Date().getFullYear()} TechDenLab.</span>
-            <span className="hidden sm:inline text-slate-700">·</span>
-            <span>A Specialized Training Initiative Powered By TechnophilesDen.</span>
+            <span>© {new Date().getFullYear()} TechDenLab. All rights reserved.</span>
           </div>
         </div>
       </div>
